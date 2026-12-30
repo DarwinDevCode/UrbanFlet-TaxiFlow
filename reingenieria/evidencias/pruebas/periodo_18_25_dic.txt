@@ -1,0 +1,4 @@
+Periodo 18/12/2026 - 25/12/2026
+Liquidaciones con el codigo original (copia de la base): 24
+Liquidaciones generadas desde la aplicacion con el codigo nuevo: 24
+Con bruto, comisiones, neto y detalle por viaje iguales: 24
