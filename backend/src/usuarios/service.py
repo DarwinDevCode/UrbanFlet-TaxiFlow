@@ -17,7 +17,7 @@ UNA sesión puntual sin tocar el resto de la cuenta.
 import uuid
 from datetime import datetime, UTC
 
-from motor.motor_asyncio import AsyncIOMotorDatabase
+from pymongo.asynchronous.database import AsyncDatabase as AsyncIOMotorDatabase
 from pymongo.errors import DuplicateKeyError
 
 from src.auth.service import EmailAlreadyRegisteredError, PhoneAlreadyRegisteredError

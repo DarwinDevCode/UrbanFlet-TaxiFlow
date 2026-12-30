@@ -5,7 +5,9 @@ WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends gcc && rm -rf /var/lib/apt/lists/*
 
 COPY pyproject.toml requirements.lock ./
-RUN pip install --no-cache-dir -r requirements.lock
+# --no-deps: el archivo ya incluye todas las dependencias, salvo Motor, que
+# mongomock-motor declara pero no necesita para funcionar.
+RUN pip install --no-cache-dir --no-deps -r requirements.lock
 COPY src ./src
 COPY tests ./tests
 COPY scripts ./scripts

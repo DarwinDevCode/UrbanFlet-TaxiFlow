@@ -11,7 +11,7 @@ del mecanismo (por qué se reusa el mismo cliente Mongo que la app).
 from datetime import date
 
 import pytest
-from motor.motor_asyncio import AsyncIOMotorClient
+from pymongo import AsyncMongoClient
 from pymongo.errors import PyMongoError
 
 from src.core import db_mongo
@@ -26,11 +26,11 @@ _DB_NAME = "urbanflet_test_rollback_mantenimiento"
 @pytest.fixture
 async def real_db(monkeypatch):
     uri = get_settings().mongo_uri
-    client = AsyncIOMotorClient(uri, serverSelectionTimeoutMS=2000)
+    client = AsyncMongoClient(uri, serverSelectionTimeoutMS=2000)
     try:
         await client.admin.command("ping")
     except Exception:  # noqa: BLE001 — cualquier fallo de conexión debe saltar la prueba, no propagar
-        client.close()
+        await client.close()
         pytest.skip(
             f"No hay un Mongo con replica set alcanzable en {uri} — corre esta prueba "
             "dentro de la red docker-compose: "
@@ -45,7 +45,7 @@ async def real_db(monkeypatch):
     await db.usuarios.delete_many({})
     await db.bitacora.delete_many({})
     await db.counters.delete_many({})
-    client.close()
+    await client.close()
 
 
 async def test_rollback_real_de_creacion_de_orden_con_retiro(real_db, monkeypatch):
@@ -62,7 +62,7 @@ async def test_rollback_real_de_creacion_de_orden_con_retiro(real_db, monkeypatc
         }
     )
 
-    # Motor usa una sola clase (AsyncIOMotorCollection) para TODAS las
+    # PyMongo usa una sola clase (AsyncCollection) para TODAS las
     # colecciones — parchear insert_one a nivel de clase intercepta también
     # el insert_one de `ordenes`, no solo el de `bitacora`. Se filtra por
     # `self.name` para que el contador de "segunda llamada" cuente

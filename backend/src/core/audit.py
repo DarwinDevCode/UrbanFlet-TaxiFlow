@@ -15,7 +15,8 @@ from datetime import datetime, UTC
 from enum import StrEnum
 from typing import Any
 
-from motor.motor_asyncio import AsyncIOMotorClientSession, AsyncIOMotorDatabase
+from pymongo.asynchronous.client_session import AsyncClientSession
+from pymongo.asynchronous.database import AsyncDatabase as AsyncIOMotorDatabase
 from pymongo import ReturnDocument
 from pymongo.errors import PyMongoError
 
@@ -271,7 +272,7 @@ ACCIONES_ADMINISTRATIVAS: frozenset[AccionAuditoria] = frozenset(
 )
 
 
-async def _next_evento_id(db: AsyncIOMotorDatabase, session: AsyncIOMotorClientSession | None) -> int:
+async def _next_evento_id(db: AsyncIOMotorDatabase, session: AsyncClientSession | None) -> int:
     counter = await db.counters.find_one_and_update(
         {"_id": "evento_auditoria"},
         {"$inc": {"seq": 1}},
@@ -295,7 +296,7 @@ async def write_audit_event(
     dispositivo: str | None = None,
     datos_previos: dict[str, Any] | None = None,
     datos_posteriores: dict[str, Any] | None = None,
-    session: AsyncIOMotorClientSession | None = None,
+    session: AsyncClientSession | None = None,
 ) -> dict[str, Any]:
     """`session`: para que esta escritura participe en una transacción
     multi-documento (ver core/db_transaction.with_transaction), pásala tal

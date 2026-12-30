@@ -20,7 +20,7 @@ Se salta automáticamente si no hay Mongo alcanzable.
 """
 
 import pytest
-from motor.motor_asyncio import AsyncIOMotorClient
+from pymongo import AsyncMongoClient
 from pymongo.errors import PyMongoError
 
 from src.captacion import service as captacion_service
@@ -35,11 +35,11 @@ _DB_NAME = "urbanflet_test_rollback_captacion"
 @pytest.fixture
 async def real_db(monkeypatch):
     uri = get_settings().mongo_uri
-    client = AsyncIOMotorClient(uri, serverSelectionTimeoutMS=2000)
+    client = AsyncMongoClient(uri, serverSelectionTimeoutMS=2000)
     try:
         await client.admin.command("ping")
     except Exception:  # noqa: BLE001 — cualquier fallo de conexión debe saltar la prueba, no propagar
-        client.close()
+        await client.close()
         pytest.skip(
             f"No hay un Mongo con replica set alcanzable en {uri} — corre esta prueba "
             "dentro de la red docker-compose: "
@@ -48,7 +48,7 @@ async def real_db(monkeypatch):
 
     # Crítico: `captacion.service.decidir_solicitud` arranca la sesión con
     # `core.db_mongo.get_mongo_client()` (el singleton real de la app). Si
-    # `db` viniera de un cliente Motor distinto, la sesión de la transacción
+    # `db` viniera de un cliente distinto, la sesión de la transacción
     # sería inválida para esas operaciones y no gobernaría nada — exactamente
     # el bug que tenía la primera versión de esta prueba. Se parchea el
     # singleton para que sea EL MISMO cliente que el código de producción usaría.
@@ -61,7 +61,7 @@ async def real_db(monkeypatch):
     await db.documentos.delete_many({})
     await db.bitacora.delete_many({})
     await db.counters.delete_many({})
-    client.close()
+    await client.close()
 
 
 async def test_rollback_real_de_la_cadena_de_aprobacion(real_db, monkeypatch):
@@ -98,7 +98,7 @@ async def test_rollback_real_de_la_cadena_de_aprobacion(real_db, monkeypatch):
 
     # Exactamente el mismo mecanismo de fallo que en la versión mongomock:
     # la PRIMERA escritura de auditoría (decisión) tiene éxito, la SEGUNDA
-    # (habilitación de vehículo) falla. Motor usa una sola clase para TODAS
+    # (habilitación de vehículo) falla. PyMongo usa una sola clase para TODAS
     # las colecciones, así que se filtra por `self.name` — si no, el
     # contador también contaría el insert_one de otras colecciones que
     # ocurran entre medio (ver el mismo comentario en

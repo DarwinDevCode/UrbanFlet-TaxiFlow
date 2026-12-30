@@ -25,7 +25,7 @@ todavía en el stack, no son huecos de la spec):
 import uuid
 from datetime import UTC, datetime, timedelta
 
-from motor.motor_asyncio import AsyncIOMotorDatabase
+from pymongo.asynchronous.database import AsyncDatabase as AsyncIOMotorDatabase
 from pymongo import ReturnDocument
 
 from src.configuracion.service import obtener_parametro_sistema_vigente

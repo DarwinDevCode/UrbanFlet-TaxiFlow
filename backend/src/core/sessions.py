@@ -16,7 +16,7 @@ suspende TODA la cuenta, ver core/rbac.py), solo invalida ese jti concreto.
 import json
 from datetime import datetime, UTC
 
-from motor.motor_asyncio import AsyncIOMotorDatabase
+from pymongo.asynchronous.database import AsyncDatabase as AsyncIOMotorDatabase
 
 from src.core.db_redis import get_redis
 

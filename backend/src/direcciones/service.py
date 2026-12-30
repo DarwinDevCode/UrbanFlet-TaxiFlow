@@ -7,7 +7,7 @@ también las purga (Módulo 8.2, gobernanza de datos).
 
 import uuid
 
-from motor.motor_asyncio import AsyncIOMotorDatabase
+from pymongo.asynchronous.database import AsyncDatabase as AsyncIOMotorDatabase
 
 from src.core.exceptions import DomainError
 

@@ -17,7 +17,7 @@ Se salta automáticamente si no hay Mongo alcanzable.
 """
 
 import pytest
-from motor.motor_asyncio import AsyncIOMotorClient
+from pymongo import AsyncMongoClient
 from pymongo.errors import PyMongoError
 
 from src.core import db_mongo
@@ -31,11 +31,11 @@ _DB_NAME = "urbanflet_test_rollback_despacho"
 @pytest.fixture
 async def real_db(monkeypatch):
     uri = get_settings().mongo_uri
-    client = AsyncIOMotorClient(uri, serverSelectionTimeoutMS=2000)
+    client = AsyncMongoClient(uri, serverSelectionTimeoutMS=2000)
     try:
         await client.admin.command("ping")
     except Exception:  # noqa: BLE001 — cualquier fallo de conexión debe saltar la prueba, no propagar
-        client.close()
+        await client.close()
         pytest.skip(
             f"No hay un Mongo con replica set alcanzable en {uri} — corre esta prueba "
             "dentro de la red docker-compose: "
@@ -55,7 +55,7 @@ async def real_db(monkeypatch):
     await db.vehiculos.delete_many({})
     await db.bitacora.delete_many({})
     await db.counters.delete_many({})
-    client.close()
+    await client.close()
 
 
 async def test_rollback_real_si_falla_la_ultima_escritura_al_aceptar_oferta(real_db, monkeypatch):

@@ -24,7 +24,7 @@ Cortes de alcance explícitos en este slice:
 
 from datetime import datetime
 
-from motor.motor_asyncio import AsyncIOMotorDatabase
+from pymongo.asynchronous.database import AsyncDatabase as AsyncIOMotorDatabase
 
 # Historial = viajes ya cerrados, nunca los activos (esos viven en
 # GET /viajes/activo y /viajes/conductor/activo).

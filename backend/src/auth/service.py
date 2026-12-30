@@ -27,7 +27,7 @@ import uuid
 from datetime import datetime, UTC
 
 import jwt
-from motor.motor_asyncio import AsyncIOMotorDatabase
+from pymongo.asynchronous.database import AsyncDatabase as AsyncIOMotorDatabase
 from pymongo.errors import DuplicateKeyError
 
 from src.core import sessions as core_sessions

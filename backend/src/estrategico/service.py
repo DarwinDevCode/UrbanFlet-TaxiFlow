@@ -23,7 +23,7 @@ from __future__ import annotations
 
 import logging
 
-from motor.motor_asyncio import AsyncIOMotorDatabase
+from pymongo.asynchronous.database import AsyncDatabase as AsyncIOMotorDatabase
 
 from src.core.agregacion_estrategica import agrupar, promedio_ponderado, ultimos_periodos, variacion_pct
 from src.core.db_clickhouse import fetch_latest_snapshot, get_clickhouse_client

@@ -13,7 +13,7 @@ exigencia que ya tiene `POST /auth/cambiar-password`.
 
 from datetime import UTC, datetime, timedelta
 
-from motor.motor_asyncio import AsyncIOMotorDatabase
+from pymongo.asynchronous.database import AsyncDatabase as AsyncIOMotorDatabase
 
 from src.archivos import service as archivos_service
 from src.core import sessions as core_sessions
