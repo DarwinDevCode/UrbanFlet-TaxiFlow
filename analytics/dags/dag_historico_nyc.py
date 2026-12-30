@@ -1,6 +1,6 @@
 """CU-O15 / A5 -- dag_historico_nyc
 
-Carga bajo demanda (schedule_interval=None) del dataset crudo NYC Yellow
+Carga bajo demanda (schedule=None) del dataset crudo NYC Yellow
 Taxi **2021 real, ~1.36M filas** (`data/nyc_taxi/yellow_tripdata.csv`,
 montado en `/opt/airflow/nyc_data/` -- ver `docker-compose.yml`) a
 `fact_viaje_historico`, patrón Medallion Bronze -> Silver/Cuarentena -> Gold.
@@ -58,8 +58,8 @@ import sys
 import time
 from datetime import datetime, timedelta
 
-from airflow import DAG
-from airflow.operators.python import PythonOperator
+from airflow.sdk import DAG
+from airflow.providers.standard.operators.python import PythonOperator
 
 sys.path.append("/opt/airflow/plugins")
 import medallion  # noqa: E402
@@ -264,7 +264,7 @@ default_args = {
 with DAG(
     dag_id=DAG_ID,
     description="CU-O15/A5: carga bajo demanda del dataset histórico NYC 2021 real (~1.36M filas) a fact_viaje_historico.",
-    schedule_interval=None,
+    schedule=None,
     start_date=datetime(2024, 1, 1),
     catchup=False,
     max_active_runs=1,

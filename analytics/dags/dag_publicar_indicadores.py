@@ -1,6 +1,6 @@
 """CU-O16 -- dag_publicar_indicadores
 
-`schedule_interval=None`: este DAG no corre por cron, corre por evento --
+`schedule=None`: este DAG no corre por cron, corre por evento --
 dos caminos posibles para dispararlo:
 
 1. **Automático (CU-O16 P1, "con la carga Gold confirmada, el sistema
@@ -33,8 +33,8 @@ from __future__ import annotations
 import sys
 from datetime import datetime
 
-from airflow import DAG
-from airflow.operators.python import PythonOperator
+from airflow.sdk import DAG
+from airflow.providers.standard.operators.python import PythonOperator
 
 sys.path.append("/opt/airflow/plugins")
 import indicadores  # noqa: E402
@@ -44,7 +44,7 @@ DAG_ID = "dag_publicar_indicadores"
 with DAG(
     dag_id=DAG_ID,
     description="CU-O16 P1/A2: regenera los informes tácticos (rpt_*) desde el estado actual de Gold -- disparado automáticamente por los DAGs de dominio al terminar OK/WARN, o manualmente (A2) sin re-ejecutar los DAGs fuente.",
-    schedule_interval=None,
+    schedule=None,
     start_date=datetime(2024, 1, 1),
     catchup=False,
     max_active_runs=1,

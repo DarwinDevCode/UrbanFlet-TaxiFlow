@@ -9,7 +9,7 @@ estratégicos.
 - **Backend:** Python 3.11 + FastAPI (monolito modular por dominio)
 - **Bases de datos:** MongoDB 7 (operativa, replica set), Redis (tiempo real),
   ClickHouse (capa analítica Gold)
-- **ETL:** Apache Airflow 2.9 (pipeline Bronze → Silver → Gold)
+- **ETL:** Apache Airflow 3.4 (pipeline Bronze → Silver → Gold)
 - **Frontends:** 3 SPA React 18 + TypeScript + Vite (pasajero y conductor como
   PWA, portal interno responsivo), mapa con Leaflet + OpenStreetMap
 

@@ -20,9 +20,9 @@ import sys
 import time
 from datetime import datetime, timedelta
 
-from airflow import DAG
-from airflow.operators.python import PythonOperator
-from airflow.operators.trigger_dagrun import TriggerDagRunOperator
+from airflow.sdk import DAG
+from airflow.providers.standard.operators.python import PythonOperator
+from airflow.providers.standard.operators.trigger_dagrun import TriggerDagRunOperator
 
 sys.path.append("/opt/airflow/plugins")
 import medallion  # noqa: E402
@@ -174,7 +174,7 @@ default_args = {
 with DAG(
     dag_id=DAG_ID,
     description="CU-O15: Bronze->Silver->Gold horario de posiciones de flota (fact_ubicacion_flota).",
-    schedule_interval="@hourly",
+    schedule="@hourly",
     start_date=datetime(2024, 1, 1),
     catchup=False,
     max_active_runs=1,

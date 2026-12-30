@@ -5911,3 +5911,29 @@ falla con evidencia, referidos y eventos de seguridad. Idempotente (`_meta_seed`
 pantallas operativas con datos, 10 paneles tácticos con gráficos, 10 endpoints estratégicos con
 datos (`disponible=true` en las 8 tarjetas del tablero), pasajero y conductor en móvil (historial
 con traza en mapa, liquidaciones), sin errores en los logs.
+
+## 38. Mantenimiento NM-01 a NM-10 (30 de diciembre de 2026)
+
+Corrige las diez necesidades del análisis del sistema heredado. Detalle, pruebas y capturas en
+`reingenieria/informe` y `reingenieria/evidencias/mantenimiento`. Lo que cambia respecto a las
+secciones anteriores:
+
+- **Airflow 3.4.1** (antes 2.9.3). El servicio `airflow-webserver` conserva su nombre pero ejecuta
+  `api-server`, y hay un servicio nuevo, `airflow-dag-processor`. El fallo por `airflow-webserver.pid`
+  (§3, §8.6) ya no ocurre. Los DAGs usan `airflow.sdk` y `airflow.providers.standard`, y `schedule` en vez
+  de `schedule_interval`. `AIRFLOW__SCHEDULER__CREATE_CRON_DATA_INTERVALS=true` hace que cada corrida
+  procese el día anterior: no quitarlo.
+- **Publicación de indicadores**: cada DAG de dominio envía `conf={"dominio": DAG_ID}` y solo se publican
+  sus informes (`indicadores.INFORMES_POR_DOMINIO`). Las tablas `rpt_*` guardan una versión por día.
+- **Zonas**: `backend/src/viajes/zonas.py` define siete sectores de Quevedo, los asigna al crear el viaje y
+  los publica en la colección `zonas`, que lee `dag_viajes_core`. Viajes antiguos:
+  `python -m scripts.asignar_zonas_viajes`.
+- **Fechas**: el cliente de MongoDB usa `tz_aware=True`; la API siempre devuelve las horas con zona. En los
+  portales, `diaLocal`, `inicioDelDia` y `finDelDia` (`shared-ui/src/fechas.ts`).
+- **PyMongo Async** en lugar de Motor. `AsyncIOMotorDatabase` se mantiene solo como alias de
+  `AsyncDatabase` en las anotaciones; `aggregate` ahora lleva `await`.
+- **Versiones fijas** en `backend/requirements.lock`, instaladas con `--no-deps`.
+- **Portal interno**: cada pantalla se descarga al abrirla (`alAbrir` en `App.tsx`). En las pruebas hay que
+  esperar a que aparezca la pantalla antes de interactuar.
+- **CI**: además de `backend-ci`, `web-ci` y `analytics-ci`. Esta última ejecuta
+  `bash analytics/tests/ejecutar.sh`, que también sirve en local.
