@@ -1,0 +1,1022 @@
+C:\Users\djsan\AppData\Local\Temp\claude\s\073424421577\scratchpad\venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+C:\Users\djsan\AppData\Local\Temp\claude\s\073424421577\scratchpad\venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+C:\Users\djsan\AppData\Local\Temp\claude\s\073424421577\scratchpad\venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+C:\Users\djsan\AppData\Local\Temp\claude\s\073424421577\scratchpad\venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+C:\Users\djsan\AppData\Local\Temp\claude\s\073424421577\scratchpad\venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+C:\Users\djsan\AppData\Local\Temp\claude\s\073424421577\scratchpad\venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts =============================
+platform win32 -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\djsan\AppData\Local\Temp\claude\s\073424421577\scratchpad\venv\Scripts\python.exe
+rootdir: C:\Users\djsan\AppData\Local\Temp\claude\s\073424421577\scratchpad\antes\backend
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.17.0, asyncio-1.5.0, cov-7.1.0, xdist-3.9.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 5/5 workers
+5 workers [414 items]
+
+scheduling tests via LoadFileScheduling
+
+tests/core/test_caracterizacion_lectura_clickhouse.py::test_informe_simple_ordena_y_cierra_la_conexion[obtener_conversion_captacion] 
+tests/recaudacion/test_caracterizacion_liquidaciones.py::test_generar_construye_el_documento_completo_y_enlaza_movimientos 
+tests/estrategico/test_nivel_estrategico.py::test_rol_sin_acceso_recibe_403[/captacion/panel-estrategico/crecimiento-_roles0] 
+tests/flota/test_flota.py::test_iniciar_turno_bloqueado_por_bandera_cumplimiento 
+tests/recaudacion/test_liquidaciones.py::test_generar_liquidaciones_consolida_un_socio_del_periodo_cerrado 
+[gw0] [  0%] PASSED tests/core/test_caracterizacion_lectura_clickhouse.py::test_informe_simple_ordena_y_cierra_la_conexion[obtener_conversion_captacion] 
+tests/core/test_caracterizacion_lectura_clickhouse.py::test_informe_simple_ordena_y_cierra_la_conexion[obtener_altas_retencion_canal] 
+[gw0] [  0%] PASSED tests/core/test_caracterizacion_lectura_clickhouse.py::test_informe_simple_ordena_y_cierra_la_conexion[obtener_altas_retencion_canal] 
+tests/core/test_caracterizacion_lectura_clickhouse.py::test_informe_simple_ordena_y_cierra_la_conexion[obtener_documentacion_vigente] 
+[gw0] [  0%] PASSED tests/core/test_caracterizacion_lectura_clickhouse.py::test_informe_simple_ordena_y_cierra_la_conexion[obtener_documentacion_vigente] 
+tests/core/test_caracterizacion_lectura_clickhouse.py::test_informe_simple_ordena_y_cierra_la_conexion[obtener_documentacion_tendencia] 
+[gw0] [  0%] PASSED tests/core/test_caracterizacion_lectura_clickhouse.py::test_informe_simple_ordena_y_cierra_la_conexion[obtener_documentacion_tendencia] 
+tests/core/test_caracterizacion_lectura_clickhouse.py::test_informe_simple_ordena_y_cierra_la_conexion[obtener_flota_activa_franja] 
+[gw0] [  1%] PASSED tests/core/test_caracterizacion_lectura_clickhouse.py::test_informe_simple_ordena_y_cierra_la_conexion[obtener_flota_activa_franja] 
+tests/core/test_caracterizacion_lectura_clickhouse.py::test_informe_simple_ordena_y_cierra_la_conexion[obtener_cumplimiento_plan_preventivo] 
+[gw0] [  1%] PASSED tests/core/test_caracterizacion_lectura_clickhouse.py::test_informe_simple_ordena_y_cierra_la_conexion[obtener_cumplimiento_plan_preventivo] 
+tests/core/test_caracterizacion_lectura_clickhouse.py::test_informe_simple_ordena_y_cierra_la_conexion[obtener_cuarentena_dominio] 
+[gw0] [  1%] PASSED tests/core/test_caracterizacion_lectura_clickhouse.py::test_informe_simple_ordena_y_cierra_la_conexion[obtener_cuarentena_dominio] 
+tests/core/test_caracterizacion_lectura_clickhouse.py::test_informe_simple_ordena_y_cierra_la_conexion[obtener_tasa_discrepancias] 
+[gw0] [  1%] PASSED tests/core/test_caracterizacion_lectura_clickhouse.py::test_informe_simple_ordena_y_cierra_la_conexion[obtener_tasa_discrepancias] 
+tests/core/test_caracterizacion_lectura_clickhouse.py::test_informe_simple_ordena_y_cierra_la_conexion[obtener_margen_comision] 
+[gw0] [  2%] PASSED tests/core/test_caracterizacion_lectura_clickhouse.py::test_informe_simple_ordena_y_cierra_la_conexion[obtener_margen_comision] 
+[gw1] [  2%] PASSED tests/recaudacion/test_caracterizacion_liquidaciones.py::test_generar_construye_el_documento_completo_y_enlaza_movimientos 
+tests/core/test_caracterizacion_lectura_clickhouse.py::test_informe_simple_ordena_y_cierra_la_conexion[obtener_tiempo_asignacion] 
+tests/recaudacion/test_caracterizacion_liquidaciones.py::test_ajuste_de_un_viaje_ya_liquidado_solo_afecta_ajustes_y_saldo 
+[gw0] [  2%] PASSED tests/core/test_caracterizacion_lectura_clickhouse.py::test_informe_simple_ordena_y_cierra_la_conexion[obtener_tiempo_asignacion] 
+tests/core/test_caracterizacion_lectura_clickhouse.py::test_informe_simple_ordena_y_cierra_la_conexion[obtener_tasa_cancelacion] 
+[gw0] [  2%] PASSED tests/core/test_caracterizacion_lectura_clickhouse.py::test_informe_simple_ordena_y_cierra_la_conexion[obtener_tasa_cancelacion] 
+tests/core/test_caracterizacion_lectura_clickhouse.py::test_informes_asincronos_ordenan_y_cierran_la_conexion 
+[gw1] [  3%] PASSED tests/recaudacion/test_caracterizacion_liquidaciones.py::test_ajuste_de_un_viaje_ya_liquidado_solo_afecta_ajustes_y_saldo 
+tests/recaudacion/test_caracterizacion_liquidaciones.py::test_socio_que_solo_tiene_ajustes_recibe_liquidacion_sin_detalle 
+[gw1] [  3%] PASSED tests/recaudacion/test_caracterizacion_liquidaciones.py::test_socio_que_solo_tiene_ajustes_recibe_liquidacion_sin_detalle 
+tests/recaudacion/test_caracterizacion_liquidaciones.py::test_ignora_movimientos_sin_viaje_o_sin_pago 
+[gw1] [  3%] PASSED tests/recaudacion/test_caracterizacion_liquidaciones.py::test_ignora_movimientos_sin_viaje_o_sin_pago 
+[gw0] [  3%] PASSED tests/core/test_caracterizacion_lectura_clickhouse.py::test_informes_asincronos_ordenan_y_cierran_la_conexion 
+tests/recaudacion/test_caracterizacion_liquidaciones.py::test_sin_movimientos_devuelve_listas_vacias 
+tests/core/test_caracterizacion_lectura_clickhouse.py::test_panel_abre_y_cierra_una_sola_conexion[obtener_panel_crecimiento] 
+[gw0] [  4%] PASSED tests/core/test_caracterizacion_lectura_clickhouse.py::test_panel_abre_y_cierra_una_sola_conexion[obtener_panel_crecimiento] 
+[gw1] [  4%] PASSED tests/recaudacion/test_caracterizacion_liquidaciones.py::test_sin_movimientos_devuelve_listas_vacias 
+tests/core/test_caracterizacion_lectura_clickhouse.py::test_panel_abre_y_cierra_una_sola_conexion[obtener_panel_cumplimiento_normativo] 
+tests/recaudacion/test_caracterizacion_liquidaciones.py::test_transicion_valida_persiste_y_audita[aprobar] 
+[gw0] [  4%] PASSED tests/core/test_caracterizacion_lectura_clickhouse.py::test_panel_abre_y_cierra_una_sola_conexion[obtener_panel_cumplimiento_normativo] 
+tests/core/test_caracterizacion_lectura_clickhouse.py::test_panel_abre_y_cierra_una_sola_conexion[obtener_panel_rentabilidad] 
+[gw0] [  4%] PASSED tests/core/test_caracterizacion_lectura_clickhouse.py::test_panel_abre_y_cierra_una_sola_conexion[obtener_panel_rentabilidad] 
+[gw1] [  5%] PASSED tests/recaudacion/test_caracterizacion_liquidaciones.py::test_transicion_valida_persiste_y_audita[aprobar] 
+tests/core/test_caracterizacion_lectura_clickhouse.py::test_panel_abre_y_cierra_una_sola_conexion[obtener_panel_capacidades] 
+tests/recaudacion/test_caracterizacion_liquidaciones.py::test_transicion_valida_persiste_y_audita[pagar] 
+[gw0] [  5%] PASSED tests/core/test_caracterizacion_lectura_clickhouse.py::test_panel_abre_y_cierra_una_sola_conexion[obtener_panel_capacidades] 
+tests/core/test_caracterizacion_lectura_clickhouse.py::test_panel_abre_y_cierra_una_sola_conexion[obtener_catalogo_indicadores] 
+[gw0] [  5%] PASSED tests/core/test_caracterizacion_lectura_clickhouse.py::test_panel_abre_y_cierra_una_sola_conexion[obtener_catalogo_indicadores] 
+tests/core/test_caracterizacion_lectura_clickhouse.py::test_panel_abre_y_cierra_una_sola_conexion[listar_corridas] 
+[gw1] [  5%] PASSED tests/recaudacion/test_caracterizacion_liquidaciones.py::test_transicion_valida_persiste_y_audita[pagar] 
+tests/recaudacion/test_caracterizacion_liquidaciones.py::test_transicion_valida_persiste_y_audita[observar] 
+[gw0] [  6%] PASSED tests/core/test_caracterizacion_lectura_clickhouse.py::test_panel_abre_y_cierra_una_sola_conexion[listar_corridas] 
+tests/core/test_caracterizacion_lectura_clickhouse.py::test_panel_abre_y_cierra_una_sola_conexion[obtener_panel_integridad_financiera] 
+[gw0] [  6%] PASSED tests/core/test_caracterizacion_lectura_clickhouse.py::test_panel_abre_y_cierra_una_sola_conexion[obtener_panel_integridad_financiera] 
+tests/core/test_caracterizacion_lectura_clickhouse.py::test_panel_abre_y_cierra_una_sola_conexion[obtener_panel_confiabilidad] 
+[gw1] [  6%] PASSED tests/recaudacion/test_caracterizacion_liquidaciones.py::test_transicion_valida_persiste_y_audita[observar] 
+[gw0] [  6%] PASSED tests/core/test_caracterizacion_lectura_clickhouse.py::test_panel_abre_y_cierra_una_sola_conexion[obtener_panel_confiabilidad] 
+tests/recaudacion/test_caracterizacion_liquidaciones.py::test_transicion_valida_persiste_y_audita[ratificar] 
+tests/core/test_caracterizacion_lectura_clickhouse.py::test_panel_de_costo_de_flota_abre_y_cierra_una_sola_conexion 
+[gw0] [  7%] PASSED tests/core/test_caracterizacion_lectura_clickhouse.py::test_panel_de_costo_de_flota_abre_y_cierra_una_sola_conexion 
+[gw1] [  7%] PASSED tests/recaudacion/test_caracterizacion_liquidaciones.py::test_transicion_valida_persiste_y_audita[ratificar] 
+tests/core/test_caracterizacion_lectura_clickhouse.py::test_la_conexion_se_cierra_aunque_la_consulta_falle 
+tests/recaudacion/test_caracterizacion_liquidaciones.py::test_transicion_valida_persiste_y_audita[ajustar] 
+[gw0] [  7%] PASSED tests/core/test_caracterizacion_lectura_clickhouse.py::test_la_conexion_se_cierra_aunque_la_consulta_falle 
+tests/core/test_caracterizacion_lectura_clickhouse.py::test_panel_integridad_financiera_con_datos_de_dos_anios 
+[gw0] [  7%] PASSED tests/core/test_caracterizacion_lectura_clickhouse.py::test_panel_integridad_financiera_con_datos_de_dos_anios 
+tests/core/test_caracterizacion_lectura_clickhouse.py::test_panel_integridad_financiera_sin_datos 
+[gw1] [  7%] PASSED tests/recaudacion/test_caracterizacion_liquidaciones.py::test_transicion_valida_persiste_y_audita[ajustar] 
+tests/recaudacion/test_caracterizacion_liquidaciones.py::test_transicion_desde_otro_estado_se_rechaza_sin_efectos[aprobar] 
+[gw0] [  8%] PASSED tests/core/test_caracterizacion_lectura_clickhouse.py::test_panel_integridad_financiera_sin_datos 
+tests/captacion/test_captacion.py::test_registrar_pasajero_asigna_rol_y_consentimiento 
+[gw1] [  8%] PASSED tests/recaudacion/test_caracterizacion_liquidaciones.py::test_transicion_desde_otro_estado_se_rechaza_sin_efectos[aprobar] 
+tests/recaudacion/test_caracterizacion_liquidaciones.py::test_transicion_desde_otro_estado_se_rechaza_sin_efectos[pagar] 
+[gw1] [  8%] PASSED tests/recaudacion/test_caracterizacion_liquidaciones.py::test_transicion_desde_otro_estado_se_rechaza_sin_efectos[pagar] 
+tests/recaudacion/test_caracterizacion_liquidaciones.py::test_transicion_desde_otro_estado_se_rechaza_sin_efectos[observar] 
+[gw1] [  8%] PASSED tests/recaudacion/test_caracterizacion_liquidaciones.py::test_transicion_desde_otro_estado_se_rechaza_sin_efectos[observar] 
+tests/recaudacion/test_caracterizacion_liquidaciones.py::test_transicion_desde_otro_estado_se_rechaza_sin_efectos[ratificar] 
+[gw1] [  9%] PASSED tests/recaudacion/test_caracterizacion_liquidaciones.py::test_transicion_desde_otro_estado_se_rechaza_sin_efectos[ratificar] 
+tests/recaudacion/test_caracterizacion_liquidaciones.py::test_transicion_desde_otro_estado_se_rechaza_sin_efectos[ajustar] 
+[gw1] [  9%] PASSED tests/recaudacion/test_caracterizacion_liquidaciones.py::test_transicion_desde_otro_estado_se_rechaza_sin_efectos[ajustar] 
+tests/recaudacion/test_caracterizacion_liquidaciones.py::test_transicion_sobre_liquidacion_inexistente[aprobar] 
+[gw1] [  9%] PASSED tests/recaudacion/test_caracterizacion_liquidaciones.py::test_transicion_sobre_liquidacion_inexistente[aprobar] 
+tests/recaudacion/test_caracterizacion_liquidaciones.py::test_transicion_sobre_liquidacion_inexistente[pagar] 
+[gw1] [  9%] PASSED tests/recaudacion/test_caracterizacion_liquidaciones.py::test_transicion_sobre_liquidacion_inexistente[pagar] 
+tests/recaudacion/test_caracterizacion_liquidaciones.py::test_transicion_sobre_liquidacion_inexistente[observar] 
+[gw1] [ 10%] PASSED tests/recaudacion/test_caracterizacion_liquidaciones.py::test_transicion_sobre_liquidacion_inexistente[observar] 
+tests/recaudacion/test_caracterizacion_liquidaciones.py::test_transicion_sobre_liquidacion_inexistente[ratificar] 
+[gw1] [ 10%] PASSED tests/recaudacion/test_caracterizacion_liquidaciones.py::test_transicion_sobre_liquidacion_inexistente[ratificar] 
+tests/recaudacion/test_caracterizacion_liquidaciones.py::test_transicion_sobre_liquidacion_inexistente[ajustar] 
+[gw1] [ 10%] PASSED tests/recaudacion/test_caracterizacion_liquidaciones.py::test_transicion_sobre_liquidacion_inexistente[ajustar] 
+tests/recaudacion/test_caracterizacion_liquidaciones.py::test_ajustar_sin_monto_no_deja_rastro 
+[gw1] [ 10%] PASSED tests/recaudacion/test_caracterizacion_liquidaciones.py::test_ajustar_sin_monto_no_deja_rastro 
+tests/auth/test_auth.py::test_registro_con_telefono_crea_usuario_activo 
+[gw3] [ 11%] PASSED tests/flota/test_flota.py::test_iniciar_turno_bloqueado_por_bandera_cumplimiento 
+tests/flota/test_flota.py::test_iniciar_turno_bloqueado_por_vehiculo_retirado 
+[gw4] [ 11%] PASSED tests/recaudacion/test_liquidaciones.py::test_generar_liquidaciones_consolida_un_socio_del_periodo_cerrado 
+[gw2] [ 11%] PASSED tests/estrategico/test_nivel_estrategico.py::test_rol_sin_acceso_recibe_403[/captacion/panel-estrategico/crecimiento-_roles0] 
+tests/recaudacion/test_liquidaciones.py::test_generar_liquidaciones_es_idempotente 
+[gw3] [ 11%] PASSED tests/flota/test_flota.py::test_iniciar_turno_bloqueado_por_vehiculo_retirado 
+tests/estrategico/test_nivel_estrategico.py::test_rol_sin_acceso_recibe_403[/viajes/panel-estrategico/confiabilidad-_roles1] 
+tests/flota/test_flota.py::test_iniciar_turno_exitoso_con_banderas_verdes 
+[gw2] [ 12%] PASSED tests/estrategico/test_nivel_estrategico.py::test_rol_sin_acceso_recibe_403[/viajes/panel-estrategico/confiabilidad-_roles1] 
+[gw3] [ 12%] PASSED tests/flota/test_flota.py::test_iniciar_turno_exitoso_con_banderas_verdes 
+tests/flota/test_flota.py::test_terminar_turno_vuelve_a_fuera_de_linea 
+tests/estrategico/test_nivel_estrategico.py::test_rol_sin_acceso_recibe_403[/mantenimiento/panel-estrategico/estado-costo-flota-_roles2] 
+[gw4] [ 12%] PASSED tests/recaudacion/test_liquidaciones.py::test_generar_liquidaciones_es_idempotente 
+tests/recaudacion/test_liquidaciones.py::test_generar_liquidaciones_excluye_viajes_fuera_del_periodo 
+[gw4] [ 12%] PASSED tests/recaudacion/test_liquidaciones.py::test_generar_liquidaciones_excluye_viajes_fuera_del_periodo 
+[gw3] [ 13%] PASSED tests/flota/test_flota.py::test_terminar_turno_vuelve_a_fuera_de_linea 
+[gw2] [ 13%] PASSED tests/estrategico/test_nivel_estrategico.py::test_rol_sin_acceso_recibe_403[/mantenimiento/panel-estrategico/estado-costo-flota-_roles2] 
+tests/flota/test_flota.py::test_terminar_turno_bloqueado_con_viaje_activo 
+tests/recaudacion/test_liquidaciones.py::test_generar_liquidaciones_excluye_discrepancia_sin_resolver 
+tests/estrategico/test_nivel_estrategico.py::test_rol_sin_acceso_recibe_403[/plataforma/panel-estrategico/capacidades-_roles3] 
+[gw3] [ 13%] PASSED tests/flota/test_flota.py::test_terminar_turno_bloqueado_con_viaje_activo 
+[gw4] [ 13%] PASSED tests/recaudacion/test_liquidaciones.py::test_generar_liquidaciones_excluye_discrepancia_sin_resolver 
+tests/flota/test_flota.py::test_reportar_posicion_sin_turno_activo_devuelve_409 
+tests/recaudacion/test_liquidaciones.py::test_generar_liquidaciones_agrupa_varios_viajes_del_mismo_socio 
+[gw2] [ 14%] PASSED tests/estrategico/test_nivel_estrategico.py::test_rol_sin_acceso_recibe_403[/plataforma/panel-estrategico/capacidades-_roles3] 
+tests/estrategico/test_nivel_estrategico.py::test_rol_sin_acceso_recibe_403[/liquidaciones/panel-estrategico/integridad-financiera-_roles4] 
+[gw3] [ 14%] PASSED tests/flota/test_flota.py::test_reportar_posicion_sin_turno_activo_devuelve_409 
+[gw4] [ 14%] PASSED tests/recaudacion/test_liquidaciones.py::test_generar_liquidaciones_agrupa_varios_viajes_del_mismo_socio 
+tests/flota/test_flota.py::test_reportar_posicion_aceptada_actualiza_cache 
+tests/recaudacion/test_liquidaciones.py::test_generar_liquidaciones_rol_sin_admin_financiero_devuelve_403 
+[gw2] [ 14%] PASSED tests/estrategico/test_nivel_estrategico.py::test_rol_sin_acceso_recibe_403[/liquidaciones/panel-estrategico/integridad-financiera-_roles4] 
+tests/estrategico/test_nivel_estrategico.py::test_rol_sin_acceso_recibe_403[/cumplimiento/panel-estrategico/cumplimiento-normativo-_roles5] 
+[gw4] [ 14%] PASSED tests/recaudacion/test_liquidaciones.py::test_generar_liquidaciones_rol_sin_admin_financiero_devuelve_403 
+[gw3] [ 15%] PASSED tests/flota/test_flota.py::test_reportar_posicion_aceptada_actualiza_cache 
+tests/recaudacion/test_liquidaciones.py::test_aprobar_y_pagar_liquidacion_transiciona_estados 
+tests/flota/test_flota.py::test_reportar_posicion_con_salto_imposible_se_descarta 
+[gw2] [ 15%] PASSED tests/estrategico/test_nivel_estrategico.py::test_rol_sin_acceso_recibe_403[/cumplimiento/panel-estrategico/cumplimiento-normativo-_roles5] 
+tests/estrategico/test_nivel_estrategico.py::test_rol_sin_acceso_recibe_403[/auditoria/panel-estrategico/gobernanza-_roles6] 
+[gw2] [ 15%] PASSED tests/estrategico/test_nivel_estrategico.py::test_rol_sin_acceso_recibe_403[/auditoria/panel-estrategico/gobernanza-_roles6] 
+[gw3] [ 15%] PASSED tests/flota/test_flota.py::test_reportar_posicion_con_salto_imposible_se_descarta 
+tests/estrategico/test_nivel_estrategico.py::test_rol_sin_acceso_recibe_403[/estrategico/rentabilidad-demanda-_roles7] 
+tests/flota/test_flota.py::test_reportar_posicion_precision_baja_se_marca 
+[gw4] [ 16%] PASSED tests/recaudacion/test_liquidaciones.py::test_aprobar_y_pagar_liquidacion_transiciona_estados 
+tests/recaudacion/test_liquidaciones.py::test_no_se_puede_pagar_una_liquidacion_no_aprobada 
+[gw3] [ 16%] PASSED tests/flota/test_flota.py::test_reportar_posicion_precision_baja_se_marca 
+[gw2] [ 16%] PASSED tests/estrategico/test_nivel_estrategico.py::test_rol_sin_acceso_recibe_403[/estrategico/rentabilidad-demanda-_roles7] 
+tests/flota/test_flota.py::test_tablero_flota_requiere_coordinador 
+tests/estrategico/test_nivel_estrategico.py::test_rol_sin_acceso_recibe_403[/estrategico/tablero-ejecutivo-_roles8] 
+[gw4] [ 16%] PASSED tests/recaudacion/test_liquidaciones.py::test_no_se_puede_pagar_una_liquidacion_no_aprobada 
+[gw3] [ 17%] PASSED tests/flota/test_flota.py::test_tablero_flota_requiere_coordinador 
+tests/recaudacion/test_liquidaciones.py::test_no_se_puede_aprobar_una_liquidacion_ya_aprobada 
+tests/flota/test_flota.py::test_tablero_flota_lista_vehiculos_en_servicio 
+[gw2] [ 17%] PASSED tests/estrategico/test_nivel_estrategico.py::test_rol_sin_acceso_recibe_403[/estrategico/tablero-ejecutivo-_roles8] 
+tests/estrategico/test_nivel_estrategico.py::test_admin_sistema_no_ve_el_panel_de_gobernanza 
+[gw3] [ 17%] PASSED tests/flota/test_flota.py::test_tablero_flota_lista_vehiculos_en_servicio 
+[gw2] [ 17%] PASSED tests/estrategico/test_nivel_estrategico.py::test_admin_sistema_no_ve_el_panel_de_gobernanza 
+tests/flota/test_flota.py::test_cercanos_requiere_autenticacion 
+tests/estrategico/test_nivel_estrategico.py::test_gobernanza_cuenta_solo_lo_que_corresponde 
+[gw4] [ 18%] PASSED tests/recaudacion/test_liquidaciones.py::test_no_se_puede_aprobar_una_liquidacion_ya_aprobada 
+tests/recaudacion/test_liquidaciones.py::test_aprobar_liquidacion_inexistente_devuelve_404 
+[gw3] [ 18%] PASSED tests/flota/test_flota.py::test_cercanos_requiere_autenticacion 
+tests/flota/test_flota.py::test_cercanos_devuelve_posiciones_anonimizadas_dentro_del_radio 
+[gw2] [ 18%] PASSED tests/estrategico/test_nivel_estrategico.py::test_gobernanza_cuenta_solo_lo_que_corresponde 
+tests/estrategico/test_nivel_estrategico.py::test_gobernanza_sin_ventana_previa_no_fabrica_variacion 
+[gw4] [ 18%] PASSED tests/recaudacion/test_liquidaciones.py::test_aprobar_liquidacion_inexistente_devuelve_404 
+tests/recaudacion/test_liquidaciones.py::test_listar_liquidaciones_devuelve_las_generadas 
+[gw3] [ 19%] PASSED tests/flota/test_flota.py::test_cercanos_devuelve_posiciones_anonimizadas_dentro_del_radio 
+[gw2] [ 19%] PASSED tests/estrategico/test_nivel_estrategico.py::test_gobernanza_sin_ventana_previa_no_fabrica_variacion 
+tests/flota/test_flota.py::test_posicion_conductor_requiere_autenticacion 
+tests/estrategico/test_nivel_estrategico.py::test_variacion_pct_nunca_divide_por_cero 
+[gw2] [ 19%] PASSED tests/estrategico/test_nivel_estrategico.py::test_variacion_pct_nunca_divide_por_cero 
+[gw0] [ 19%] PASSED tests/captacion/test_captacion.py::test_registrar_pasajero_asigna_rol_y_consentimiento 
+tests/estrategico/test_nivel_estrategico.py::test_promedio_ponderado_usa_el_peso_y_no_la_media_simple 
+tests/captacion/test_captacion.py::test_crear_solicitud_queda_enviada_y_notifica 
+[gw2] [ 20%] PASSED tests/estrategico/test_nivel_estrategico.py::test_promedio_ponderado_usa_el_peso_y_no_la_media_simple 
+tests/estrategico/test_nivel_estrategico.py::test_promedio_ponderado_sin_peso_devuelve_none 
+[gw2] [ 20%] PASSED tests/estrategico/test_nivel_estrategico.py::test_promedio_ponderado_sin_peso_devuelve_none 
+tests/estrategico/test_nivel_estrategico.py::test_ultimos_periodos_toma_los_mas_recientes_en_orden_ascendente 
+[gw3] [ 20%] PASSED tests/flota/test_flota.py::test_posicion_conductor_requiere_autenticacion 
+[gw4] [ 20%] PASSED tests/recaudacion/test_liquidaciones.py::test_listar_liquidaciones_devuelve_las_generadas 
+tests/flota/test_flota.py::test_posicion_conductor_el_propio_conductor_puede_verla 
+[gw2] [ 21%] PASSED tests/estrategico/test_nivel_estrategico.py::test_ultimos_periodos_toma_los_mas_recientes_en_orden_ascendente 
+tests/estrategico/test_nivel_estrategico.py::test_rentabilidad_prorratea_con_dos_bases_distintas 
+tests/recaudacion/test_liquidaciones.py::test_listar_liquidaciones_pagina_resultados 
+[gw2] [ 21%] PASSED tests/estrategico/test_nivel_estrategico.py::test_rentabilidad_prorratea_con_dos_bases_distintas 
+tests/estrategico/test_nivel_estrategico.py::test_rentabilidad_sin_datos_no_revienta 
+[gw2] [ 21%] PASSED tests/estrategico/test_nivel_estrategico.py::test_rentabilidad_sin_datos_no_revienta 
+tests/estrategico/test_nivel_estrategico.py::test_tablero_ejecutivo_sirve_las_8_tarjetas_aunque_falten_fuentes 
+[gw3] [ 21%] PASSED tests/flota/test_flota.py::test_posicion_conductor_el_propio_conductor_puede_verla 
+tests/flota/test_flota.py::test_posicion_conductor_pasajero_con_viaje_asignado_puede_verla 
+[gw3] [ 21%] PASSED tests/flota/test_flota.py::test_posicion_conductor_pasajero_con_viaje_asignado_puede_verla 
+[gw4] [ 22%] PASSED tests/recaudacion/test_liquidaciones.py::test_listar_liquidaciones_pagina_resultados 
+tests/flota/test_flota.py::test_posicion_conductor_pasajero_sin_viaje_asignado_es_rechazado 
+tests/recaudacion/test_liquidaciones.py::test_conductor_observa_su_liquidacion_y_bloquea_la_aprobacion 
+[gw3] [ 22%] PASSED tests/flota/test_flota.py::test_posicion_conductor_pasajero_sin_viaje_asignado_es_rechazado 
+tests/flota/test_flota.py::test_posicion_conductor_viaje_no_activo_es_rechazado 
+[gw4] [ 22%] PASSED tests/recaudacion/test_liquidaciones.py::test_conductor_observa_su_liquidacion_y_bloquea_la_aprobacion 
+[gw1] [ 22%] PASSED tests/auth/test_auth.py::test_registro_con_telefono_crea_usuario_activo 
+[gw3] [ 23%] PASSED tests/flota/test_flota.py::test_posicion_conductor_viaje_no_activo_es_rechazado 
+tests/recaudacion/test_liquidaciones.py::test_conductor_no_puede_observar_la_liquidacion_de_otro 
+tests/auth/test_auth.py::test_registro_con_solo_email_tambien_funciona 
+tests/flota/test_flota.py::test_posicion_conductor_sin_posicion_reportada_devuelve_404 
+[gw3] [ 23%] PASSED tests/flota/test_flota.py::test_posicion_conductor_sin_posicion_reportada_devuelve_404 
+tests/respaldos/test_respaldos.py::test_disparar_respaldo_requiere_admin_sistema 
+[gw4] [ 23%] PASSED tests/recaudacion/test_liquidaciones.py::test_conductor_no_puede_observar_la_liquidacion_de_otro 
+tests/recaudacion/test_liquidaciones.py::test_admin_ratifica_observacion_y_vuelve_a_emitida 
+[gw3] [ 23%] PASSED tests/respaldos/test_respaldos.py::test_disparar_respaldo_requiere_admin_sistema 
+tests/respaldos/test_respaldos.py::test_disparar_respaldo_crea_dos_registros_en_progreso 
+[gw4] [ 24%] PASSED tests/recaudacion/test_liquidaciones.py::test_admin_ratifica_observacion_y_vuelve_a_emitida 
+tests/recaudacion/test_liquidaciones.py::test_admin_ajusta_observacion_corrige_saldo_y_vuelve_a_emitida 
+[gw3] [ 24%] PASSED tests/respaldos/test_respaldos.py::test_disparar_respaldo_crea_dos_registros_en_progreso 
+tests/respaldos/test_respaldos.py::test_ejecutar_respaldo_mongo_produce_archivo_real_con_hash_valido 
+[gw3] [ 24%] PASSED tests/respaldos/test_respaldos.py::test_ejecutar_respaldo_mongo_produce_archivo_real_con_hash_valido 
+tests/respaldos/test_respaldos.py::test_verificar_respaldo_detecta_archivo_corrompido 
+[gw0] [ 24%] PASSED tests/captacion/test_captacion.py::test_crear_solicitud_queda_enviada_y_notifica 
+tests/captacion/test_captacion.py::test_crear_solicitud_borrador_no_queda_enviada 
+[gw3] [ 25%] PASSED tests/respaldos/test_respaldos.py::test_verificar_respaldo_detecta_archivo_corrompido 
+tests/respaldos/test_respaldos.py::test_restaurar_respaldo_mongo_solo_toca_la_base_de_prueba_aislada 
+[gw4] [ 25%] PASSED tests/recaudacion/test_liquidaciones.py::test_admin_ajusta_observacion_corrige_saldo_y_vuelve_a_emitida 
+tests/recaudacion/test_liquidaciones.py::test_responder_observacion_sin_ajustar_y_sin_monto_devuelve_422 
+[gw3] [ 25%] PASSED tests/respaldos/test_respaldos.py::test_restaurar_respaldo_mongo_solo_toca_la_base_de_prueba_aislada 
+tests/respaldos/test_respaldos.py::test_restaurar_exige_respaldo_completado 
+[gw3] [ 25%] PASSED tests/respaldos/test_respaldos.py::test_restaurar_exige_respaldo_completado 
+[gw4] [ 26%] PASSED tests/recaudacion/test_liquidaciones.py::test_responder_observacion_sin_ajustar_y_sin_monto_devuelve_422 
+tests/recaudacion/test_liquidaciones.py::test_alertas_saldo_negativo_detecta_dos_periodos_consecutivos_impagos 
+tests/respaldos/test_respaldos.py::test_respaldo_clickhouse_solo_incluye_tablas_rpt_y_referencia 
+[gw3] [ 26%] PASSED tests/respaldos/test_respaldos.py::test_respaldo_clickhouse_solo_incluye_tablas_rpt_y_referencia 
+tests/respaldos/test_respaldos.py::test_restaurar_respaldo_clickhouse_crea_en_base_de_prueba 
+[gw4] [ 26%] PASSED tests/recaudacion/test_liquidaciones.py::test_alertas_saldo_negativo_detecta_dos_periodos_consecutivos_impagos 
+tests/recaudacion/test_liquidaciones.py::test_alertas_saldo_negativo_no_dispara_si_una_liquidacion_ya_esta_pagada 
+[gw3] [ 26%] PASSED tests/respaldos/test_respaldos.py::test_restaurar_respaldo_clickhouse_crea_en_base_de_prueba 
+tests/respaldos/test_respaldos.py::test_plan_dr_requiere_admin_sistema_o_gerencia 
+[gw4] [ 27%] PASSED tests/recaudacion/test_liquidaciones.py::test_alertas_saldo_negativo_no_dispara_si_una_liquidacion_ya_esta_pagada 
+[gw1] [ 27%] PASSED tests/auth/test_auth.py::test_registro_con_solo_email_tambien_funciona 
+tests/auth/test_auth.py::test_registro_sin_telefono_ni_email_devuelve_422 
+tests/catalogos/test_catalogos.py::test_solo_admin_sistema_gestiona_tipos_documento 
+[gw3] [ 27%] PASSED tests/respaldos/test_respaldos.py::test_plan_dr_requiere_admin_sistema_o_gerencia 
+[gw1] [ 27%] PASSED tests/auth/test_auth.py::test_registro_sin_telefono_ni_email_devuelve_422 
+tests/respaldos/test_respaldos.py::test_gerencia_puede_ver_y_editar_plan_dr 
+tests/auth/test_auth.py::test_registro_sin_password_devuelve_422 
+[gw4] [ 28%] PASSED tests/catalogos/test_catalogos.py::test_solo_admin_sistema_gestiona_tipos_documento 
+tests/catalogos/test_catalogos.py::test_crear_listar_y_editar_tipo_documento 
+[gw1] [ 28%] PASSED tests/auth/test_auth.py::test_registro_sin_password_devuelve_422 
+tests/auth/test_auth.py::test_registro_telefono_duplicado_devuelve_409 
+[gw3] [ 28%] PASSED tests/respaldos/test_respaldos.py::test_gerencia_puede_ver_y_editar_plan_dr 
+tests/respaldos/test_respaldos.py::test_registrar_y_listar_simulacro 
+[gw4] [ 28%] PASSED tests/catalogos/test_catalogos.py::test_crear_listar_y_editar_tipo_documento 
+tests/catalogos/test_catalogos.py::test_tipo_documento_duplicado_devuelve_409 
+[gw3] [ 28%] PASSED tests/respaldos/test_respaldos.py::test_registrar_y_listar_simulacro 
+tests/mantenimiento/test_mantenimiento.py::test_crear_orden_sin_retiro_no_cambia_estado_del_vehiculo 
+[gw0] [ 29%] PASSED tests/captacion/test_captacion.py::test_crear_solicitud_borrador_no_queda_enviada 
+[gw3] [ 29%] PASSED tests/mantenimiento/test_mantenimiento.py::test_crear_orden_sin_retiro_no_cambia_estado_del_vehiculo 
+[gw4] [ 29%] PASSED tests/catalogos/test_catalogos.py::test_tipo_documento_duplicado_devuelve_409 
+tests/captacion/test_captacion.py::test_crear_solicitud_con_cedula_activa_devuelve_409 
+tests/mantenimiento/test_mantenimiento.py::test_crear_orden_con_retiro_marca_vehiculo_retirado 
+tests/catalogos/test_catalogos.py::test_editar_tipo_documento_inexistente_devuelve_404 
+[gw4] [ 29%] PASSED tests/catalogos/test_catalogos.py::test_editar_tipo_documento_inexistente_devuelve_404 
+[gw3] [ 30%] PASSED tests/mantenimiento/test_mantenimiento.py::test_crear_orden_con_retiro_marca_vehiculo_retirado 
+tests/catalogos/test_catalogos.py::test_crear_listar_y_editar_motivo 
+tests/mantenimiento/test_mantenimiento.py::test_flujo_completo_taller_y_cierre_con_habilitacion 
+[gw4] [ 30%] PASSED tests/catalogos/test_catalogos.py::test_crear_listar_y_editar_motivo 
+[gw3] [ 30%] PASSED tests/mantenimiento/test_mantenimiento.py::test_flujo_completo_taller_y_cierre_con_habilitacion 
+tests/catalogos/test_catalogos.py::test_motivo_duplicado_devuelve_409 
+tests/mantenimiento/test_mantenimiento.py::test_cerrar_orden_no_en_taller_devuelve_409 
+[gw4] [ 30%] PASSED tests/catalogos/test_catalogos.py::test_motivo_duplicado_devuelve_409 
+[gw3] [ 31%] PASSED tests/mantenimiento/test_mantenimiento.py::test_cerrar_orden_no_en_taller_devuelve_409 
+tests/catalogos/test_catalogos.py::test_crear_listar_y_editar_taller 
+tests/mantenimiento/test_mantenimiento.py::test_cerrar_orden_km_salida_menor_sin_ajuste_devuelve_400 
+[gw3] [ 31%] PASSED tests/mantenimiento/test_mantenimiento.py::test_cerrar_orden_km_salida_menor_sin_ajuste_devuelve_400 
+tests/mantenimiento/test_mantenimiento.py::test_buscar_vehiculo_por_placa 
+[gw4] [ 31%] PASSED tests/catalogos/test_catalogos.py::test_crear_listar_y_editar_taller 
+tests/catalogos/test_catalogos.py::test_taller_duplicado_devuelve_409 
+[gw3] [ 31%] PASSED tests/mantenimiento/test_mantenimiento.py::test_buscar_vehiculo_por_placa 
+tests/mantenimiento/test_mantenimiento.py::test_anular_orden_reabilita_vehiculo_si_estaba_retirado 
+[gw4] [ 32%] PASSED tests/catalogos/test_catalogos.py::test_taller_duplicado_devuelve_409 
+tests/catalogos/test_catalogos.py::test_editar_taller_inexistente_devuelve_404 
+[gw3] [ 32%] PASSED tests/mantenimiento/test_mantenimiento.py::test_anular_orden_reabilita_vehiculo_si_estaba_retirado 
+[gw4] [ 32%] PASSED tests/catalogos/test_catalogos.py::test_editar_taller_inexistente_devuelve_404 
+tests/mantenimiento/test_mantenimiento.py::test_listar_ordenes_devuelve_items_y_total 
+tests/catalogos/test_catalogos.py::test_solo_admin_sistema_gestiona_talleres 
+[gw0] [ 32%] PASSED tests/captacion/test_captacion.py::test_crear_solicitud_con_cedula_activa_devuelve_409 
+tests/captacion/test_captacion.py::test_crear_solicitud_marca_revision_reforzada_si_placa_ya_existe 
+[gw4] [ 33%] PASSED tests/catalogos/test_catalogos.py::test_solo_admin_sistema_gestiona_talleres 
+tests/viajes/test_programar_viaje.py::test_solicitar_viaje_programado_queda_en_programado_sin_despachar 
+[gw3] [ 33%] PASSED tests/mantenimiento/test_mantenimiento.py::test_listar_ordenes_devuelve_items_y_total 
+tests/mantenimiento/test_mantenimiento.py::test_listar_ordenes_pagina_resultados 
+[gw4] [ 33%] PASSED tests/viajes/test_programar_viaje.py::test_solicitar_viaje_programado_queda_en_programado_sin_despachar 
+tests/viajes/test_programar_viaje.py::test_solicitar_viaje_programado_muy_pronto_devuelve_422 
+[gw4] [ 33%] PASSED tests/viajes/test_programar_viaje.py::test_solicitar_viaje_programado_muy_pronto_devuelve_422 
+tests/viajes/test_programar_viaje.py::test_solicitar_viaje_programado_muy_lejano_devuelve_422 
+[gw3] [ 34%] PASSED tests/mantenimiento/test_mantenimiento.py::test_listar_ordenes_pagina_resultados 
+[gw4] [ 34%] PASSED tests/viajes/test_programar_viaje.py::test_solicitar_viaje_programado_muy_lejano_devuelve_422 
+tests/viajes/test_programar_viaje.py::test_viaje_programado_aparece_como_activo_y_bloquea_uno_nuevo 
+tests/mantenimiento/test_mantenimiento.py::test_listar_ordenes_filtra_por_placa 
+[gw1] [ 34%] PASSED tests/auth/test_auth.py::test_registro_telefono_duplicado_devuelve_409 
+tests/auth/test_auth.py::test_registro_email_duplicado_devuelve_409 
+[gw3] [ 34%] PASSED tests/mantenimiento/test_mantenimiento.py::test_listar_ordenes_filtra_por_placa 
+tests/usuarios/test_restablecer_password.py::test_solo_admin_sistema_puede_restablecer 
+[gw4] [ 35%] PASSED tests/viajes/test_programar_viaje.py::test_viaje_programado_aparece_como_activo_y_bloquea_uno_nuevo 
+tests/viajes/test_programar_viaje.py::test_cancelar_viaje_programado 
+[gw4] [ 35%] PASSED tests/viajes/test_programar_viaje.py::test_cancelar_viaje_programado 
+tests/viajes/test_programar_viaje.py::test_disparar_programado_sin_token_devuelve_403 
+[gw4] [ 35%] PASSED tests/viajes/test_programar_viaje.py::test_disparar_programado_sin_token_devuelve_403 
+tests/viajes/test_programar_viaje.py::test_disparar_programado_con_token_incorrecto_devuelve_403 
+[gw4] [ 35%] PASSED tests/viajes/test_programar_viaje.py::test_disparar_programado_con_token_incorrecto_devuelve_403 
+tests/viajes/test_programar_viaje.py::test_disparar_programado_transiciona_a_solicitado_y_avanza_despacho 
+[gw0] [ 35%] PASSED tests/captacion/test_captacion.py::test_crear_solicitud_marca_revision_reforzada_si_placa_ya_existe 
+tests/captacion/test_captacion.py::test_listar_solicitudes_requiere_admin_captacion 
+[gw0] [ 36%] PASSED tests/captacion/test_captacion.py::test_listar_solicitudes_requiere_admin_captacion 
+[gw4] [ 36%] PASSED tests/viajes/test_programar_viaje.py::test_disparar_programado_transiciona_a_solicitado_y_avanza_despacho 
+tests/captacion/test_captacion.py::test_flujo_completo_tomar_y_aprobar_solicitud 
+tests/viajes/test_programar_viaje.py::test_disparar_programado_sobre_viaje_no_programado_devuelve_404 
+[gw4] [ 36%] PASSED tests/viajes/test_programar_viaje.py::test_disparar_programado_sobre_viaje_no_programado_devuelve_404 
+tests/viajes/test_programar_viaje.py::test_disparar_programado_es_idempotente_ante_reintento 
+[gw4] [ 36%] PASSED tests/viajes/test_programar_viaje.py::test_disparar_programado_es_idempotente_ante_reintento 
+tests/viajes/test_despacho.py::test_sin_candidatos_en_ningun_radio_pasa_a_sin_conductor 
+[gw4] [ 37%] PASSED tests/viajes/test_despacho.py::test_sin_candidatos_en_ningun_radio_pasa_a_sin_conductor 
+tests/viajes/test_despacho.py::test_candidato_dentro_de_300m_recibe_oferta 
+[gw4] [ 37%] PASSED tests/viajes/test_despacho.py::test_candidato_dentro_de_300m_recibe_oferta 
+tests/viajes/test_despacho.py::test_candidato_solo_dentro_de_1000m_amplia_radio 
+[gw3] [ 37%] PASSED tests/usuarios/test_restablecer_password.py::test_solo_admin_sistema_puede_restablecer 
+tests/usuarios/test_restablecer_password.py::test_restablecer_entrega_temporal_y_fuerza_cambio 
+[gw4] [ 37%] PASSED tests/viajes/test_despacho.py::test_candidato_solo_dentro_de_1000m_amplia_radio 
+tests/viajes/test_despacho.py::test_conductor_con_documentacion_vencida_no_es_candidato 
+[gw4] [ 38%] PASSED tests/viajes/test_despacho.py::test_conductor_con_documentacion_vencida_no_es_candidato 
+tests/viajes/test_despacho.py::test_conductor_acepta_oferta_transiciona_a_asignado 
+[gw4] [ 38%] PASSED tests/viajes/test_despacho.py::test_conductor_acepta_oferta_transiciona_a_asignado 
+tests/viajes/test_despacho.py::test_doble_aceptacion_la_segunda_recibe_offer_no_longer_available 
+[gw1] [ 38%] PASSED tests/auth/test_auth.py::test_registro_email_duplicado_devuelve_409 
+[gw0] [ 38%] PASSED tests/captacion/test_captacion.py::test_flujo_completo_tomar_y_aprobar_solicitud 
+tests/auth/test_auth.py::test_login_con_telefono_correcto 
+tests/captacion/test_captacion.py::test_decidir_solicitud_rechazada_sin_motivo_devuelve_400 
+[gw4] [ 39%] PASSED tests/viajes/test_despacho.py::test_doble_aceptacion_la_segunda_recibe_offer_no_longer_available 
+tests/viajes/test_despacho.py::test_conductor_rechaza_oferta_pasa_al_siguiente_candidato 
+[gw4] [ 39%] PASSED tests/viajes/test_despacho.py::test_conductor_rechaza_oferta_pasa_al_siguiente_candidato 
+tests/viajes/test_despacho.py::test_oferta_expirada_avanza_al_siguiente_candidato_en_el_siguiente_poll 
+[gw4] [ 39%] PASSED tests/viajes/test_despacho.py::test_oferta_expirada_avanza_al_siguiente_candidato_en_el_siguiente_poll 
+tests/viajes/test_despacho.py::test_si_falla_la_auditoria_al_aceptar_no_se_aplica_ningun_efecto 
+[gw4] [ 39%] PASSED tests/viajes/test_despacho.py::test_si_falla_la_auditoria_al_aceptar_no_se_aplica_ningun_efecto 
+tests/viajes/test_finalizacion.py::test_finalizar_viaje_calcula_tarifa_final 
+[gw0] [ 40%] PASSED tests/captacion/test_captacion.py::test_decidir_solicitud_rechazada_sin_motivo_devuelve_400 
+tests/captacion/test_captacion.py::test_decidir_solicitud_rechazada_con_motivo 
+[gw4] [ 40%] PASSED tests/viajes/test_finalizacion.py::test_finalizar_viaje_calcula_tarifa_final 
+tests/viajes/test_finalizacion.py::test_finalizar_viaje_sin_destino_usa_posicion_actual 
+[gw4] [ 40%] PASSED tests/viajes/test_finalizacion.py::test_finalizar_viaje_sin_destino_usa_posicion_actual 
+tests/viajes/test_finalizacion.py::test_finalizar_viaje_marca_revision_si_discrepancia_mayor_30 
+[gw0] [ 40%] PASSED tests/captacion/test_captacion.py::test_decidir_solicitud_rechazada_con_motivo 
+tests/captacion/test_captacion.py::test_tomar_solicitud_en_estado_invalido_devuelve_409 
+[gw4] [ 41%] PASSED tests/viajes/test_finalizacion.py::test_finalizar_viaje_marca_revision_si_discrepancia_mayor_30 
+[gw1] [ 41%] PASSED tests/auth/test_auth.py::test_login_con_telefono_correcto 
+tests/auth/test_auth.py::test_login_con_email_correcto 
+tests/viajes/test_finalizacion.py::test_finalizar_sin_estar_en_curso_devuelve_409 
+[gw4] [ 41%] PASSED tests/viajes/test_finalizacion.py::test_finalizar_sin_estar_en_curso_devuelve_409 
+tests/viajes/test_finalizacion.py::test_calificar_viaje_ambas_direcciones_actualiza_promedio 
+[gw4] [ 41%] PASSED tests/viajes/test_finalizacion.py::test_calificar_viaje_ambas_direcciones_actualiza_promedio 
+tests/viajes/test_finalizacion.py::test_calificar_dos_veces_devuelve_409 
+[gw0] [ 42%] PASSED tests/captacion/test_captacion.py::test_tomar_solicitud_en_estado_invalido_devuelve_409 
+tests/captacion/test_captacion.py::test_listar_solicitudes_devuelve_items_y_total 
+[gw3] [ 42%] PASSED tests/usuarios/test_restablecer_password.py::test_restablecer_entrega_temporal_y_fuerza_cambio 
+tests/usuarios/test_restablecer_password.py::test_la_bitacora_registra_el_evento_sin_la_contrasena 
+[gw4] [ 42%] PASSED tests/viajes/test_finalizacion.py::test_calificar_dos_veces_devuelve_409 
+tests/viajes/test_finalizacion.py::test_calificar_viaje_no_finalizado_devuelve_409 
+[gw4] [ 42%] PASSED tests/viajes/test_finalizacion.py::test_calificar_viaje_no_finalizado_devuelve_409 
+tests/viajes/test_finalizacion.py::test_obtener_viaje_por_id_tras_finalizar 
+[gw1] [ 42%] PASSED tests/auth/test_auth.py::test_login_con_email_correcto 
+tests/auth/test_auth.py::test_login_con_password_incorrecta_devuelve_401 
+[gw0] [ 43%] PASSED tests/captacion/test_captacion.py::test_listar_solicitudes_devuelve_items_y_total 
+tests/captacion/test_captacion.py::test_listar_solicitudes_pagina_resultados 
+[gw4] [ 43%] PASSED tests/viajes/test_finalizacion.py::test_obtener_viaje_por_id_tras_finalizar 
+tests/viajes/test_finalizacion.py::test_ruta_dinamica_viaje_id_no_sombrea_oferta_actual 
+[gw4] [ 43%] PASSED tests/viajes/test_finalizacion.py::test_ruta_dinamica_viaje_id_no_sombrea_oferta_actual 
+tests/notificaciones/test_bandeja.py::test_notify_user_persiste_en_la_bandeja 
+[gw4] [ 43%] PASSED tests/notificaciones/test_bandeja.py::test_notify_user_persiste_en_la_bandeja 
+tests/notificaciones/test_bandeja.py::test_listar_mias_devuelve_items_y_contador_no_leidas 
+[gw4] [ 44%] PASSED tests/notificaciones/test_bandeja.py::test_listar_mias_devuelve_items_y_contador_no_leidas 
+tests/notificaciones/test_bandeja.py::test_marcar_leida_actualiza_el_contador 
+[gw4] [ 44%] PASSED tests/notificaciones/test_bandeja.py::test_marcar_leida_actualiza_el_contador 
+tests/notificaciones/test_bandeja.py::test_marcar_leida_de_notificacion_ajena_devuelve_404 
+[gw4] [ 44%] PASSED tests/notificaciones/test_bandeja.py::test_marcar_leida_de_notificacion_ajena_devuelve_404 
+tests/notificaciones/test_bandeja.py::test_notificaciones_requiere_autenticacion 
+[gw4] [ 44%] PASSED tests/notificaciones/test_bandeja.py::test_notificaciones_requiere_autenticacion 
+tests/notificaciones/test_bandeja.py::test_listar_categorias_no_incluye_seguridad 
+[gw4] [ 45%] PASSED tests/notificaciones/test_bandeja.py::test_listar_categorias_no_incluye_seguridad 
+tests/notificaciones/test_bandeja.py::test_categoria_seguridad_nunca_se_apaga_por_preferencia 
+[gw4] [ 45%] PASSED tests/notificaciones/test_bandeja.py::test_categoria_seguridad_nunca_se_apaga_por_preferencia 
+tests/notificaciones/test_bandeja.py::test_preferencia_desactivada_bloquea_el_push_de_esa_categoria 
+[gw4] [ 45%] PASSED tests/notificaciones/test_bandeja.py::test_preferencia_desactivada_bloquea_el_push_de_esa_categoria 
+tests/perfil/test_perfil.py::test_obtener_perfil_devuelve_los_datos_propios 
+[gw3] [ 45%] PASSED tests/usuarios/test_restablecer_password.py::test_la_bitacora_registra_el_evento_sin_la_contrasena 
+tests/usuarios/test_restablecer_password.py::test_invalida_access_y_refresh_emitidos_antes 
+[gw1] [ 46%] PASSED tests/auth/test_auth.py::test_login_con_password_incorrecta_devuelve_401 
+tests/auth/test_auth.py::test_login_con_identificador_inexistente_devuelve_401 
+[gw1] [ 46%] PASSED tests/auth/test_auth.py::test_login_con_identificador_inexistente_devuelve_401 
+tests/auth/test_auth.py::test_login_registra_evento_de_auditoria_antes_de_la_sesion 
+[gw0] [ 46%] PASSED tests/captacion/test_captacion.py::test_listar_solicitudes_pagina_resultados 
+tests/captacion/test_captacion.py::test_listar_solicitudes_filtra_por_cedula 
+[gw4] [ 46%] PASSED tests/perfil/test_perfil.py::test_obtener_perfil_devuelve_los_datos_propios 
+tests/perfil/test_perfil.py::test_editar_perfil_requiere_password_actual_correcta 
+[gw1] [ 47%] PASSED tests/auth/test_auth.py::test_login_registra_evento_de_auditoria_antes_de_la_sesion 
+tests/auth/test_auth.py::test_login_bloquea_tras_intentos_fallidos_consecutivos 
+[gw3] [ 47%] PASSED tests/usuarios/test_restablecer_password.py::test_invalida_access_y_refresh_emitidos_antes 
+tests/usuarios/test_restablecer_password.py::test_cierra_las_sesiones_registradas 
+[gw0] [ 47%] PASSED tests/captacion/test_captacion.py::test_listar_solicitudes_filtra_por_cedula 
+tests/captacion/test_captacion.py::test_crear_solicitud_con_tipo_documento_no_reconocido_devuelve_422 
+[gw0] [ 47%] PASSED tests/captacion/test_captacion.py::test_crear_solicitud_con_tipo_documento_no_reconocido_devuelve_422 
+tests/captacion/test_captacion.py::test_crear_solicitud_con_tipo_documento_inactivo_devuelve_422 
+[gw0] [ 48%] PASSED tests/captacion/test_captacion.py::test_crear_solicitud_con_tipo_documento_inactivo_devuelve_422 
+tests/captacion/test_captacion.py::test_crear_solicitud_con_tipo_documento_activo_es_aceptado 
+[gw4] [ 48%] PASSED tests/perfil/test_perfil.py::test_editar_perfil_requiere_password_actual_correcta 
+tests/perfil/test_perfil.py::test_editar_perfil_cambia_nombre_y_queda_auditado 
+[gw0] [ 48%] PASSED tests/captacion/test_captacion.py::test_crear_solicitud_con_tipo_documento_activo_es_aceptado 
+tests/sistema/test_monitoreo.py::test_solo_admin_sistema_ve_el_panel_de_salud 
+[gw0] [ 48%] PASSED tests/sistema/test_monitoreo.py::test_solo_admin_sistema_ve_el_panel_de_salud 
+tests/sistema/test_monitoreo.py::test_salud_reporta_los_5_componentes_con_disponibilidad_real 
+[gw0] [ 49%] PASSED tests/sistema/test_monitoreo.py::test_salud_reporta_los_5_componentes_con_disponibilidad_real 
+tests/sistema/test_monitoreo.py::test_umbrales_por_defecto_y_actualizacion_con_efecto_en_el_panel 
+[gw0] [ 49%] PASSED tests/sistema/test_monitoreo.py::test_umbrales_por_defecto_y_actualizacion_con_efecto_en_el_panel 
+tests/sistema/test_monitoreo.py::test_componente_invalido_devuelve_422 
+[gw0] [ 49%] PASSED tests/sistema/test_monitoreo.py::test_componente_invalido_devuelve_422 
+tests/sistema/test_monitoreo.py::test_indicadores_degradan_a_no_disponible_cuando_el_driver_no_soporta_el_comando 
+[gw3] [ 49%] PASSED tests/usuarios/test_restablecer_password.py::test_cierra_las_sesiones_registradas 
+tests/usuarios/test_restablecer_password.py::test_el_servidor_exige_el_cambio_antes_de_cualquier_otra_cosa 
+[gw4] [ 50%] PASSED tests/perfil/test_perfil.py::test_editar_perfil_cambia_nombre_y_queda_auditado 
+tests/perfil/test_perfil.py::test_editar_perfil_nunca_expone_roles_en_el_schema 
+[gw1] [ 50%] PASSED tests/auth/test_auth.py::test_login_bloquea_tras_intentos_fallidos_consecutivos 
+tests/auth/test_auth.py::test_login_bloquea_identificador_inexistente_tras_intentos_fallidos 
+[gw1] [ 50%] PASSED tests/auth/test_auth.py::test_login_bloquea_identificador_inexistente_tras_intentos_fallidos 
+tests/auth/test_auth.py::test_login_correcto_resetea_contador_de_fallos 
+[gw4] [ 50%] PASSED tests/perfil/test_perfil.py::test_editar_perfil_nunca_expone_roles_en_el_schema 
+tests/perfil/test_perfil.py::test_editar_telefono_duplicado_devuelve_409 
+[gw3] [ 50%] PASSED tests/usuarios/test_restablecer_password.py::test_el_servidor_exige_el_cambio_antes_de_cualquier_otra_cosa 
+tests/usuarios/test_restablecer_password.py::test_quita_el_bloqueo_por_intentos_fallidos 
+[gw3] [ 51%] PASSED tests/usuarios/test_restablecer_password.py::test_quita_el_bloqueo_por_intentos_fallidos 
+tests/usuarios/test_restablecer_password.py::test_no_permite_restablecer_la_propia_ni_una_cuenta_de_baja 
+[gw4] [ 51%] PASSED tests/perfil/test_perfil.py::test_editar_telefono_duplicado_devuelve_409 
+tests/perfil/test_perfil.py::test_listar_y_cerrar_una_segunda_sesion_propia 
+[gw0] [ 51%] FAILED tests/sistema/test_monitoreo.py::test_indicadores_degradan_a_no_disponible_cuando_el_driver_no_soporta_el_comando 
+tests/sistema/test_monitoreo.py::test_solo_admin_sistema_ve_los_indicadores 
+[gw0] [ 51%] PASSED tests/sistema/test_monitoreo.py::test_solo_admin_sistema_ve_los_indicadores 
+tests/sistema/test_monitoreo.py::test_historial_latencia_se_registra_en_cada_consulta_de_salud 
+[gw3] [ 52%] PASSED tests/usuarios/test_restablecer_password.py::test_no_permite_restablecer_la_propia_ni_una_cuenta_de_baja 
+tests/usuarios/test_restablecer_password.py::test_sin_restablecimiento_los_tokens_viejos_siguen_validos 
+[gw3] [ 52%] PASSED tests/usuarios/test_restablecer_password.py::test_sin_restablecimiento_los_tokens_viejos_siguen_validos 
+tests/viajes/test_solicitar_viaje.py::test_solicitar_viaje_sin_destino_no_calcula_tarifa 
+[gw0] [ 52%] PASSED tests/sistema/test_monitoreo.py::test_historial_latencia_se_registra_en_cada_consulta_de_salud 
+tests/sistema/test_monitoreo.py::test_historial_latencia_filtra_por_ventana_de_horas 
+[gw3] [ 52%] PASSED tests/viajes/test_solicitar_viaje.py::test_solicitar_viaje_sin_destino_no_calcula_tarifa 
+[gw0] [ 53%] PASSED tests/sistema/test_monitoreo.py::test_historial_latencia_filtra_por_ventana_de_horas 
+tests/viajes/test_solicitar_viaje.py::test_solicitar_viaje_con_destino_calcula_tarifa_estimada 
+tests/auditoria/test_auditoria.py::test_acciones_administrativas_expone_el_catalogo_real 
+[gw0] [ 53%] PASSED tests/auditoria/test_auditoria.py::test_acciones_administrativas_expone_el_catalogo_real 
+tests/auditoria/test_auditoria.py::test_listar_eventos_sin_rol_de_auditoria_devuelve_403 
+[gw3] [ 53%] PASSED tests/viajes/test_solicitar_viaje.py::test_solicitar_viaje_con_destino_calcula_tarifa_estimada 
+tests/viajes/test_solicitar_viaje.py::test_solicitar_segundo_viaje_activo_devuelve_409 
+[gw0] [ 53%] PASSED tests/auditoria/test_auditoria.py::test_listar_eventos_sin_rol_de_auditoria_devuelve_403 
+tests/auditoria/test_auditoria.py::test_supervisor_cumplimiento_puede_listar_y_filtrar_eventos 
+[gw3] [ 54%] PASSED tests/viajes/test_solicitar_viaje.py::test_solicitar_segundo_viaje_activo_devuelve_409 
+tests/viajes/test_solicitar_viaje.py::test_obtener_viaje_activo 
+[gw0] [ 54%] PASSED tests/auditoria/test_auditoria.py::test_supervisor_cumplimiento_puede_listar_y_filtrar_eventos 
+tests/auditoria/test_auditoria.py::test_filtros_por_entidad_accion_y_rango_de_fechas 
+[gw3] [ 54%] PASSED tests/viajes/test_solicitar_viaje.py::test_obtener_viaje_activo 
+tests/viajes/test_solicitar_viaje.py::test_sin_viaje_activo_devuelve_200_vacio 
+[gw3] [ 54%] PASSED tests/viajes/test_solicitar_viaje.py::test_sin_viaje_activo_devuelve_200_vacio 
+tests/viajes/test_solicitar_viaje.py::test_estimacion_ruta_sin_key_configurada_usa_linea_recta 
+[gw0] [ 55%] PASSED tests/auditoria/test_auditoria.py::test_filtros_por_entidad_accion_y_rango_de_fechas 
+tests/auditoria/test_auditoria.py::test_filtro_por_multiples_acciones_usa_in 
+[gw3] [ 55%] PASSED tests/viajes/test_solicitar_viaje.py::test_estimacion_ruta_sin_key_configurada_usa_linea_recta 
+tests/viajes/test_solicitar_viaje.py::test_estimacion_ruta_con_respuesta_real_de_google 
+[gw0] [ 55%] PASSED tests/auditoria/test_auditoria.py::test_filtro_por_multiples_acciones_usa_in 
+tests/auditoria/test_auditoria.py::test_eventos_exponen_datos_previos_y_posteriores 
+[gw3] [ 55%] PASSED tests/viajes/test_solicitar_viaje.py::test_estimacion_ruta_con_respuesta_real_de_google 
+tests/viajes/test_solicitar_viaje.py::test_estimacion_ruta_google_falla_cae_a_linea_recta 
+[gw0] [ 56%] PASSED tests/auditoria/test_auditoria.py::test_eventos_exponen_datos_previos_y_posteriores 
+tests/auditoria/test_auditoria.py::test_paginacion_respeta_tamanio_de_pagina 
+[gw1] [ 56%] PASSED tests/auth/test_auth.py::test_login_correcto_resetea_contador_de_fallos 
+tests/auth/test_auth.py::test_flujo_completo_registro_login_refresh 
+[gw3] [ 56%] PASSED tests/viajes/test_solicitar_viaje.py::test_estimacion_ruta_google_falla_cae_a_linea_recta 
+tests/cumplimiento/test_cumplimiento.py::test_control_vigencia_marca_vencido_y_bloquea_bandera 
+[gw0] [ 56%] PASSED tests/auditoria/test_auditoria.py::test_paginacion_respeta_tamanio_de_pagina 
+tests/direcciones/test_direcciones.py::test_listar_direcciones_vacio_por_defecto 
+[gw3] [ 57%] PASSED tests/cumplimiento/test_cumplimiento.py::test_control_vigencia_marca_vencido_y_bloquea_bandera 
+tests/cumplimiento/test_cumplimiento.py::test_control_vigencia_notifica_por_vencer_en_umbrales 
+[gw0] [ 57%] PASSED tests/direcciones/test_direcciones.py::test_listar_direcciones_vacio_por_defecto 
+tests/direcciones/test_direcciones.py::test_crear_y_listar_direccion 
+[gw3] [ 57%] PASSED tests/cumplimiento/test_cumplimiento.py::test_control_vigencia_notifica_por_vencer_en_umbrales 
+tests/cumplimiento/test_cumplimiento.py::test_control_vigencia_no_repite_efecto_si_ya_estaba_vencido 
+[gw0] [ 57%] PASSED tests/direcciones/test_direcciones.py::test_crear_y_listar_direccion 
+[gw3] [ 57%] PASSED tests/cumplimiento/test_cumplimiento.py::test_control_vigencia_no_repite_efecto_si_ya_estaba_vencido 
+tests/direcciones/test_direcciones.py::test_eliminar_direccion_propia 
+tests/cumplimiento/test_cumplimiento.py::test_renovacion_aprobada_restaura_bandera 
+[gw0] [ 58%] PASSED tests/direcciones/test_direcciones.py::test_eliminar_direccion_propia 
+tests/direcciones/test_direcciones.py::test_no_puede_eliminar_direccion_de_otro_pasajero 
+[gw3] [ 58%] PASSED tests/cumplimiento/test_cumplimiento.py::test_renovacion_aprobada_restaura_bandera 
+tests/cumplimiento/test_cumplimiento.py::test_renovacion_rechazada_no_cambia_bandera 
+[gw3] [ 58%] PASSED tests/cumplimiento/test_cumplimiento.py::test_renovacion_rechazada_no_cambia_bandera 
+[gw0] [ 58%] PASSED tests/direcciones/test_direcciones.py::test_no_puede_eliminar_direccion_de_otro_pasajero 
+tests/direcciones/test_direcciones.py::test_limite_de_direcciones_favoritas 
+tests/cumplimiento/test_cumplimiento.py::test_listar_renovaciones_pendientes 
+[gw3] [ 59%] PASSED tests/cumplimiento/test_cumplimiento.py::test_listar_renovaciones_pendientes 
+tests/cumplimiento/test_cumplimiento.py::test_verificar_sin_renovacion_pendiente_devuelve_409 
+[gw3] [ 59%] PASSED tests/cumplimiento/test_cumplimiento.py::test_verificar_sin_renovacion_pendiente_devuelve_409 
+tests/recaudacion/test_discrepancias.py::test_bandeja_lista_discrepancias_no_resueltas 
+[gw0] [ 59%] PASSED tests/direcciones/test_direcciones.py::test_limite_de_direcciones_favoritas 
+tests/direcciones/test_direcciones.py::test_solo_pasajero_puede_usar_direcciones_favoritas 
+[gw3] [ 59%] PASSED tests/recaudacion/test_discrepancias.py::test_bandeja_lista_discrepancias_no_resueltas 
+tests/recaudacion/test_discrepancias.py::test_bandeja_lista_viajes_sin_pago_tras_24h 
+[gw4] [ 60%] PASSED tests/perfil/test_perfil.py::test_listar_y_cerrar_una_segunda_sesion_propia 
+[gw0] [ 60%] PASSED tests/direcciones/test_direcciones.py::test_solo_pasajero_puede_usar_direcciones_favoritas 
+[gw3] [ 60%] PASSED tests/recaudacion/test_discrepancias.py::test_bandeja_lista_viajes_sin_pago_tras_24h 
+tests/perfil/test_perfil.py::test_perfil_requiere_autenticacion 
+tests/direcciones/test_direcciones.py::test_anonimizar_cuenta_purga_direcciones_favoritas 
+tests/recaudacion/test_discrepancias.py::test_viaje_sin_pago_con_discrepancia_no_aparece_como_sin_pago 
+[gw4] [ 60%] PASSED tests/perfil/test_perfil.py::test_perfil_requiere_autenticacion 
+tests/perfil/test_perfil.py::test_cuenta_de_personal_interno_tambien_ve_su_propio_perfil 
+[gw0] [ 61%] PASSED tests/direcciones/test_direcciones.py::test_anonimizar_cuenta_purga_direcciones_favoritas 
+[gw4] [ 61%] PASSED tests/perfil/test_perfil.py::test_cuenta_de_personal_interno_tambien_ve_su_propio_perfil 
+tests/recaudacion/test_pago.py::test_registrar_pago_efectivo_monto_correcto_valida_y_paga 
+tests/viajes/test_historial.py::test_pasajero_lista_su_historial_excluye_viajes_activos 
+[gw3] [ 61%] PASSED tests/recaudacion/test_discrepancias.py::test_viaje_sin_pago_con_discrepancia_no_aparece_como_sin_pago 
+tests/recaudacion/test_discrepancias.py::test_resolver_discrepancia_aceptando_paga_sobre_el_monto_cobrado 
+[gw0] [ 61%] PASSED tests/recaudacion/test_pago.py::test_registrar_pago_efectivo_monto_correcto_valida_y_paga 
+tests/recaudacion/test_pago.py::test_registrar_pago_efectivo_monto_incorrecto_entra_en_discrepancia 
+[gw3] [ 62%] PASSED tests/recaudacion/test_discrepancias.py::test_resolver_discrepancia_aceptando_paga_sobre_el_monto_cobrado 
+tests/recaudacion/test_discrepancias.py::test_resolver_discrepancia_rechazando_no_pasa_a_liquidacion 
+[gw0] [ 62%] PASSED tests/recaudacion/test_pago.py::test_registrar_pago_efectivo_monto_incorrecto_entra_en_discrepancia 
+tests/recaudacion/test_pago.py::test_registrar_pago_sin_viaje_finalizado_devuelve_409 
+[gw4] [ 62%] PASSED tests/viajes/test_historial.py::test_pasajero_lista_su_historial_excluye_viajes_activos 
+tests/viajes/test_historial.py::test_filtrar_historial_por_estado 
+[gw1] [ 62%] PASSED tests/auth/test_auth.py::test_flujo_completo_registro_login_refresh 
+[gw0] [ 63%] PASSED tests/recaudacion/test_pago.py::test_registrar_pago_sin_viaje_finalizado_devuelve_409 
+tests/viajes/test_compartir.py::test_generar_token_compartir_viaje_en_camino 
+[gw3] [ 63%] PASSED tests/recaudacion/test_discrepancias.py::test_resolver_discrepancia_rechazando_no_pasa_a_liquidacion 
+[gw4] [ 63%] PASSED tests/viajes/test_historial.py::test_filtrar_historial_por_estado 
+tests/recaudacion/test_discrepancias.py::test_resolver_discrepancia_ya_resuelta_devuelve_404 
+tests/recaudacion/test_pago.py::test_registrar_pago_duplicado_devuelve_409 
+tests/viajes/test_historial.py::test_filtrar_historial_por_rango_de_fechas 
+[gw4] [ 63%] PASSED tests/viajes/test_historial.py::test_filtrar_historial_por_rango_de_fechas 
+tests/viajes/test_historial.py::test_paginacion_de_historial 
+[gw0] [ 64%] PASSED tests/recaudacion/test_pago.py::test_registrar_pago_duplicado_devuelve_409 
+tests/recaudacion/test_pago.py::test_registrar_pago_con_multiples_viajes_finalizados_paga_el_correcto 
+[gw4] [ 64%] PASSED tests/viajes/test_historial.py::test_paginacion_de_historial 
+tests/viajes/test_historial.py::test_conductor_lista_historial_ve_nombre_de_pila_del_pasajero 
+[gw3] [ 64%] PASSED tests/recaudacion/test_discrepancias.py::test_resolver_discrepancia_ya_resuelta_devuelve_404 
+tests/recaudacion/test_discrepancias.py::test_rol_sin_admin_financiero_no_puede_ver_bandeja 
+[gw4] [ 64%] PASSED tests/viajes/test_historial.py::test_conductor_lista_historial_ve_nombre_de_pila_del_pasajero 
+[gw3] [ 64%] PASSED tests/recaudacion/test_discrepancias.py::test_rol_sin_admin_financiero_no_puede_ver_bandeja 
+tests/viajes/test_historial.py::test_detalle_de_viaje_para_conductor_incluye_pasajero 
+[gw1] [ 65%] PASSED tests/viajes/test_compartir.py::test_generar_token_compartir_viaje_en_camino 
+tests/integraciones/test_credenciales.py::test_solo_admin_sistema_gestiona_credenciales 
+tests/viajes/test_compartir.py::test_generar_token_compartir_es_idempotente_mientras_siga_vigente 
+[gw0] [ 65%] PASSED tests/recaudacion/test_pago.py::test_registrar_pago_con_multiples_viajes_finalizados_paga_el_correcto 
+tests/recaudacion/test_pago.py::test_no_se_puede_pagar_el_viaje_de_otro_conductor 
+[gw4] [ 65%] PASSED tests/viajes/test_historial.py::test_detalle_de_viaje_para_conductor_incluye_pasajero 
+tests/viajes/test_historial.py::test_solicitar_historial_con_rol_no_disponible_devuelve_403 
+[gw3] [ 65%] PASSED tests/integraciones/test_credenciales.py::test_solo_admin_sistema_gestiona_credenciales 
+tests/integraciones/test_credenciales.py::test_crear_credencial_devuelve_el_secreto_una_sola_vez 
+[gw0] [ 66%] PASSED tests/recaudacion/test_pago.py::test_no_se_puede_pagar_el_viaje_de_otro_conductor 
+[gw4] [ 66%] PASSED tests/viajes/test_historial.py::test_solicitar_historial_con_rol_no_disponible_devuelve_403 
+tests/recaudacion/test_pago.py::test_sin_comision_vigente_no_registra_pago_en_mongomock 
+tests/notificaciones/test_alertas_config.py::test_solo_admin_sistema_puede_ver_o_editar 
+[gw1] [ 66%] PASSED tests/viajes/test_compartir.py::test_generar_token_compartir_es_idempotente_mientras_siga_vigente 
+tests/viajes/test_compartir.py::test_generar_token_compartir_sin_viaje_activo_devuelve_409 
+[gw0] [ 66%] PASSED tests/recaudacion/test_pago.py::test_sin_comision_vigente_no_registra_pago_en_mongomock 
+[gw4] [ 67%] PASSED tests/notificaciones/test_alertas_config.py::test_solo_admin_sistema_puede_ver_o_editar 
+tests/plataforma/test_indicadores.py::test_rol_sin_acceso_recibe_403 
+tests/notificaciones/test_alertas_config.py::test_listar_devuelve_las_3_alertas_con_defaults 
+[gw1] [ 67%] PASSED tests/viajes/test_compartir.py::test_generar_token_compartir_sin_viaje_activo_devuelve_409 
+tests/viajes/test_compartir.py::test_token_invalido_devuelve_404_generico 
+[gw4] [ 67%] PASSED tests/notificaciones/test_alertas_config.py::test_listar_devuelve_las_3_alertas_con_defaults 
+[gw0] [ 67%] PASSED tests/plataforma/test_indicadores.py::test_rol_sin_acceso_recibe_403 
+tests/notificaciones/test_alertas_config.py::test_actualizar_desactiva_una_alerta_y_lo_audita 
+tests/plataforma/test_indicadores.py::test_responsable_plataforma_puede_consultar_indicadores 
+[gw1] [ 68%] PASSED tests/viajes/test_compartir.py::test_token_invalido_devuelve_404_generico 
+tests/viajes/test_compartir.py::test_token_se_limpia_al_finalizar_viaje 
+[gw0] [ 68%] PASSED tests/plataforma/test_indicadores.py::test_responsable_plataforma_puede_consultar_indicadores 
+tests/plataforma/test_indicadores.py::test_gerencia_tambien_tiene_acceso 
+[gw4] [ 68%] PASSED tests/notificaciones/test_alertas_config.py::test_actualizar_desactiva_una_alerta_y_lo_audita 
+tests/notificaciones/test_alertas_config.py::test_disparar_alerta_respeta_activo_false 
+[gw4] [ 68%] PASSED tests/notificaciones/test_alertas_config.py::test_disparar_alerta_respeta_activo_false 
+tests/notificaciones/test_alertas_config.py::test_disparar_alerta_notifica_rol_default_y_destinatarios_adicionales 
+[gw0] [ 69%] PASSED tests/plataforma/test_indicadores.py::test_gerencia_tambien_tiene_acceso 
+[gw4] [ 69%] PASSED tests/notificaciones/test_alertas_config.py::test_disparar_alerta_notifica_rol_default_y_destinatarios_adicionales 
+tests/plataforma/test_indicadores.py::test_snapshot_informe_hoy_no_esta_retrasado 
+tests/notificaciones/test_alertas_config.py::test_reportar_posicion_con_salto_imposible_dispara_alerta_real 
+[gw0] [ 69%] PASSED tests/plataforma/test_indicadores.py::test_snapshot_informe_hoy_no_esta_retrasado 
+tests/plataforma/test_indicadores.py::test_snapshot_informe_de_ayer_queda_marcado_retrasado 
+[gw0] [ 69%] PASSED tests/plataforma/test_indicadores.py::test_snapshot_informe_de_ayer_queda_marcado_retrasado 
+tests/plataforma/test_indicadores.py::test_snapshot_informe_sin_datos_todavia 
+[gw0] [ 70%] PASSED tests/plataforma/test_indicadores.py::test_snapshot_informe_sin_datos_todavia 
+tests/viajes/test_caracterizacion_responder_oferta.py::test_aceptar_copia_los_datos_del_conductor_y_audita 
+[gw4] [ 70%] PASSED tests/notificaciones/test_alertas_config.py::test_reportar_posicion_con_salto_imposible_dispara_alerta_real 
+tests/preferencias/test_preferencias.py::test_preferencias_por_defecto_sin_documento_previo 
+[gw4] [ 70%] PASSED tests/preferencias/test_preferencias.py::test_preferencias_por_defecto_sin_documento_previo 
+[gw0] [ 70%] PASSED tests/viajes/test_caracterizacion_responder_oferta.py::test_aceptar_copia_los_datos_del_conductor_y_audita 
+tests/preferencias/test_preferencias.py::test_editar_preferencias_aplica_solo_los_campos_enviados 
+tests/viajes/test_caracterizacion_responder_oferta.py::test_rechazar_sin_mas_candidatos_audita_y_deja_libre_al_conductor 
+[gw1] [ 71%] PASSED tests/viajes/test_compartir.py::test_token_se_limpia_al_finalizar_viaje 
+tests/viajes/test_compartir.py::test_token_se_limpia_al_cancelar_por_conductor 
+[gw0] [ 71%] PASSED tests/viajes/test_caracterizacion_responder_oferta.py::test_rechazar_sin_mas_candidatos_audita_y_deja_libre_al_conductor 
+tests/viajes/test_caracterizacion_responder_oferta.py::test_oferta_que_expira_durante_la_respuesta_no_deja_efectos[aceptar] 
+[gw4] [ 71%] PASSED tests/preferencias/test_preferencias.py::test_editar_preferencias_aplica_solo_los_campos_enviados 
+tests/preferencias/test_preferencias.py::test_editar_notificaciones_push_por_categoria 
+[gw0] [ 71%] PASSED tests/viajes/test_caracterizacion_responder_oferta.py::test_oferta_que_expira_durante_la_respuesta_no_deja_efectos[aceptar] 
+[gw4] [ 71%] PASSED tests/preferencias/test_preferencias.py::test_editar_notificaciones_push_por_categoria 
+tests/viajes/test_caracterizacion_responder_oferta.py::test_oferta_que_expira_durante_la_respuesta_no_deja_efectos[rechazar] 
+tests/preferencias/test_preferencias.py::test_recordatorio_turno_hora_valida_formato 
+[gw1] [ 72%] PASSED tests/viajes/test_compartir.py::test_token_se_limpia_al_cancelar_por_conductor 
+[gw0] [ 72%] PASSED tests/viajes/test_caracterizacion_responder_oferta.py::test_oferta_que_expira_durante_la_respuesta_no_deja_efectos[rechazar] 
+tests/viajes/test_compartir.py::test_rate_limit_bloquea_tras_umbral_de_fallos 
+tests/viajes/test_caracterizacion_responder_oferta.py::test_responder_sin_oferta_activa[aceptar] 
+[gw0] [ 72%] PASSED tests/viajes/test_caracterizacion_responder_oferta.py::test_responder_sin_oferta_activa[aceptar] 
+[gw4] [ 72%] PASSED tests/preferencias/test_preferencias.py::test_recordatorio_turno_hora_valida_formato 
+tests/viajes/test_caracterizacion_responder_oferta.py::test_responder_sin_oferta_activa[rechazar] 
+tests/preferencias/test_preferencias.py::test_preferencias_son_por_cuenta_no_compartidas 
+[gw3] [ 73%] PASSED tests/integraciones/test_credenciales.py::test_crear_credencial_devuelve_el_secreto_una_sola_vez 
+tests/integraciones/test_credenciales.py::test_revocar_credencial_es_inmediata_y_no_se_puede_revocar_dos_veces 
+[gw0] [ 73%] PASSED tests/viajes/test_caracterizacion_responder_oferta.py::test_responder_sin_oferta_activa[rechazar] 
+tests/viajes/test_historial_global.py::test_historial_global_requiere_rol_autorizado 
+[gw4] [ 73%] PASSED tests/preferencias/test_preferencias.py::test_preferencias_son_por_cuenta_no_compartidas 
+tests/preferencias/test_preferencias.py::test_preferencias_requiere_autenticacion 
+[gw0] [ 73%] PASSED tests/viajes/test_historial_global.py::test_historial_global_requiere_rol_autorizado 
+[gw4] [ 74%] PASSED tests/preferencias/test_preferencias.py::test_preferencias_requiere_autenticacion 
+tests/viajes/test_historial_global.py::test_historial_global_incluye_viajes_de_cualquier_pasajero 
+tests/configuracion/test_feature_flags.py::test_crear_listar_y_actualizar_flag 
+[gw0] [ 74%] PASSED tests/viajes/test_historial_global.py::test_historial_global_incluye_viajes_de_cualquier_pasajero 
+tests/viajes/test_historial_global.py::test_historial_global_filtra_por_estado 
+[gw0] [ 74%] PASSED tests/viajes/test_historial_global.py::test_historial_global_filtra_por_estado 
+tests/viajes/test_historial_global.py::test_historial_global_busca_por_texto_de_pasajero_o_conductor 
+[gw4] [ 74%] PASSED tests/configuracion/test_feature_flags.py::test_crear_listar_y_actualizar_flag 
+tests/configuracion/test_feature_flags.py::test_crear_flag_duplicado_devuelve_409 
+[gw1] [ 75%] PASSED tests/viajes/test_compartir.py::test_rate_limit_bloquea_tras_umbral_de_fallos 
+tests/viajes/test_compartir.py::test_consulta_valida_no_incrementa_contador_de_fallos 
+[gw0] [ 75%] PASSED tests/viajes/test_historial_global.py::test_historial_global_busca_por_texto_de_pasajero_o_conductor 
+tests/viajes/test_historial_global.py::test_historial_global_nunca_expone_telefono_del_pasajero 
+[gw4] [ 75%] PASSED tests/configuracion/test_feature_flags.py::test_crear_flag_duplicado_devuelve_409 
+tests/configuracion/test_feature_flags.py::test_actualizar_flag_inexistente_devuelve_404 
+[gw0] [ 75%] PASSED tests/viajes/test_historial_global.py::test_historial_global_nunca_expone_telefono_del_pasajero 
+tests/viajes/test_historial_global.py::test_supervisor_cumplimiento_y_gerencia_tambien_pueden_ver 
+[gw4] [ 76%] PASSED tests/configuracion/test_feature_flags.py::test_actualizar_flag_inexistente_devuelve_404 
+tests/configuracion/test_feature_flags.py::test_is_enabled_flag_inexistente_es_false 
+[gw4] [ 76%] PASSED tests/configuracion/test_feature_flags.py::test_is_enabled_flag_inexistente_es_false 
+tests/configuracion/test_feature_flags.py::test_is_enabled_respeta_activo_roles_y_porcentaje 
+[gw0] [ 76%] PASSED tests/viajes/test_historial_global.py::test_supervisor_cumplimiento_y_gerencia_tambien_pueden_ver 
+tests/recaudacion/test_ajuste_movimiento.py::test_crear_ajuste_movimiento_sobre_viaje_pagado 
+[gw4] [ 76%] PASSED tests/configuracion/test_feature_flags.py::test_is_enabled_respeta_activo_roles_y_porcentaje 
+tests/seguridad/test_politica_auth.py::test_politica_default_antes_de_publicar_ninguna 
+[gw0] [ 77%] PASSED tests/recaudacion/test_ajuste_movimiento.py::test_crear_ajuste_movimiento_sobre_viaje_pagado 
+tests/recaudacion/test_ajuste_movimiento.py::test_crear_ajuste_sobre_viaje_sin_pago_validado_devuelve_409 
+[gw4] [ 77%] PASSED tests/seguridad/test_politica_auth.py::test_politica_default_antes_de_publicar_ninguna 
+tests/seguridad/test_politica_auth.py::test_solo_admin_sistema_puede_publicar_politica 
+[gw0] [ 77%] PASSED tests/recaudacion/test_ajuste_movimiento.py::test_crear_ajuste_sobre_viaje_sin_pago_validado_devuelve_409 
+tests/recaudacion/test_ajuste_movimiento.py::test_crear_ajuste_requiere_motivo_no_vacio 
+[gw4] [ 77%] PASSED tests/seguridad/test_politica_auth.py::test_solo_admin_sistema_puede_publicar_politica 
+tests/seguridad/test_politica_auth.py::test_publicar_politica_endurece_longitud_minima_de_password 
+[gw3] [ 78%] PASSED tests/integraciones/test_credenciales.py::test_revocar_credencial_es_inmediata_y_no_se_puede_revocar_dos_veces 
+tests/integraciones/test_credenciales.py::test_revocar_credencial_inexistente_devuelve_404 
+[gw0] [ 78%] PASSED tests/recaudacion/test_ajuste_movimiento.py::test_crear_ajuste_requiere_motivo_no_vacio 
+tests/recaudacion/test_ajuste_movimiento.py::test_crear_ajuste_rol_no_admin_financiero_devuelve_403 
+[gw3] [ 78%] PASSED tests/integraciones/test_credenciales.py::test_revocar_credencial_inexistente_devuelve_404 
+tests/integraciones/test_credenciales.py::test_servicios_externos_google_maps_sin_configurar 
+[gw0] [ 78%] PASSED tests/recaudacion/test_ajuste_movimiento.py::test_crear_ajuste_rol_no_admin_financiero_devuelve_403 
+tests/recaudacion/test_ajuste_movimiento.py::test_ajuste_se_refleja_en_liquidacion_generada 
+[gw3] [ 78%] PASSED tests/integraciones/test_credenciales.py::test_servicios_externos_google_maps_sin_configurar 
+tests/integraciones/test_credenciales.py::test_rotar_google_maps_key_tiene_efecto_real_sin_reiniciar 
+[gw2] [ 79%] PASSED tests/estrategico/test_nivel_estrategico.py::test_tablero_ejecutivo_sirve_las_8_tarjetas_aunque_falten_fuentes 
+tests/usuarios/test_usuarios.py::test_crear_cuenta_staff_requiere_admin_sistema 
+[gw1] [ 79%] PASSED tests/viajes/test_compartir.py::test_consulta_valida_no_incrementa_contador_de_fallos 
+tests/viajes/test_ejecucion.py::test_flujo_completo_en_camino_llegada_iniciar 
+[gw0] [ 79%] PASSED tests/recaudacion/test_ajuste_movimiento.py::test_ajuste_se_refleja_en_liquidacion_generada 
+[gw3] [ 79%] PASSED tests/integraciones/test_credenciales.py::test_rotar_google_maps_key_tiene_efecto_real_sin_reiniciar 
+tests/seguridad/test_politica_seguridad.py::test_default_antes_de_publicar_ninguna 
+tests/usuarios/test_gobernanza_datos.py::test_anonimizar_requiere_admin_sistema 
+[gw2] [ 80%] PASSED tests/usuarios/test_usuarios.py::test_crear_cuenta_staff_requiere_admin_sistema 
+[gw0] [ 80%] PASSED tests/seguridad/test_politica_seguridad.py::test_default_antes_de_publicar_ninguna 
+tests/usuarios/test_usuarios.py::test_crear_cuenta_staff_rechaza_rol_pasajero_o_conductor 
+tests/seguridad/test_politica_seguridad.py::test_solo_admin_sistema_puede_publicar 
+[gw2] [ 80%] PASSED tests/usuarios/test_usuarios.py::test_crear_cuenta_staff_rechaza_rol_pasajero_o_conductor 
+tests/usuarios/test_usuarios.py::test_crear_cuenta_staff_ok_forza_cambio_password 
+[gw0] [ 80%] PASSED tests/seguridad/test_politica_seguridad.py::test_solo_admin_sistema_puede_publicar 
+[gw1] [ 81%] PASSED tests/viajes/test_ejecucion.py::test_flujo_completo_en_camino_llegada_iniciar 
+tests/seguridad/test_politica_seguridad.py::test_publicar_politica_cambia_el_ttl_real_del_access_token 
+tests/viajes/test_ejecucion.py::test_iniciar_viaje_lejos_del_origen_devuelve_409 
+[gw1] [ 81%] PASSED tests/viajes/test_ejecucion.py::test_iniciar_viaje_lejos_del_origen_devuelve_409 
+tests/viajes/test_ejecucion.py::test_iniciar_viaje_sin_estar_en_camino_devuelve_409 
+[gw4] [ 81%] PASSED tests/seguridad/test_politica_auth.py::test_publicar_politica_endurece_longitud_minima_de_password 
+tests/seguridad/test_politica_auth.py::test_publicar_politica_cambia_umbral_de_bloqueo_de_login 
+[gw1] [ 81%] PASSED tests/viajes/test_ejecucion.py::test_iniciar_viaje_sin_estar_en_camino_devuelve_409 
+tests/viajes/test_ejecucion.py::test_reportar_posicion_durante_en_curso_acumula_traza_y_km 
+[gw1] [ 82%] PASSED tests/viajes/test_ejecucion.py::test_reportar_posicion_durante_en_curso_acumula_traza_y_km 
+[gw3] [ 82%] PASSED tests/usuarios/test_gobernanza_datos.py::test_anonimizar_requiere_admin_sistema 
+tests/viajes/test_ejecucion.py::test_cancelar_por_conductor_antes_de_en_curso_redespacha 
+tests/usuarios/test_gobernanza_datos.py::test_anonimizar_exige_el_texto_de_confirmacion_exacto 
+[gw2] [ 82%] PASSED tests/usuarios/test_usuarios.py::test_crear_cuenta_staff_ok_forza_cambio_password 
+tests/usuarios/test_usuarios.py::test_listar_usuarios_filtra_por_rol_y_texto 
+[gw1] [ 82%] PASSED tests/viajes/test_ejecucion.py::test_cancelar_por_conductor_antes_de_en_curso_redespacha 
+tests/viajes/test_ejecucion.py::test_cancelar_por_conductor_en_curso_no_permitido 
+[gw1] [ 83%] PASSED tests/viajes/test_ejecucion.py::test_cancelar_por_conductor_en_curso_no_permitido 
+tests/auth/test_cambiar_password.py::test_creacion_por_admin_fuerza_cambio_de_password_en_login 
+[gw3] [ 83%] PASSED tests/usuarios/test_gobernanza_datos.py::test_anonimizar_exige_el_texto_de_confirmacion_exacto 
+tests/usuarios/test_gobernanza_datos.py::test_anonimizar_purga_datos_personales_y_es_irreversible 
+[gw0] [ 83%] PASSED tests/seguridad/test_politica_seguridad.py::test_publicar_politica_cambia_el_ttl_real_del_access_token 
+tests/seguridad/test_politica_seguridad.py::test_publicar_politica_reduce_el_umbral_de_suspension_rbac 
+[gw0] [ 83%] PASSED tests/seguridad/test_politica_seguridad.py::test_publicar_politica_reduce_el_umbral_de_suspension_rbac 
+tests/seguridad/test_politica_seguridad.py::test_publicar_politica_registra_antes_y_despues 
+[gw0] [ 84%] PASSED tests/seguridad/test_politica_seguridad.py::test_publicar_politica_registra_antes_y_despues 
+tests/captacion/test_write_ahead.py::test_bitacora_caida_impide_registro_de_pasajero 
+[gw3] [ 84%] PASSED tests/usuarios/test_gobernanza_datos.py::test_anonimizar_purga_datos_personales_y_es_irreversible 
+tests/usuarios/test_gobernanza_datos.py::test_evento_de_anonimizacion_no_expone_el_dato_personal_purgado 
+[gw2] [ 84%] PASSED tests/usuarios/test_usuarios.py::test_listar_usuarios_filtra_por_rol_y_texto 
+tests/usuarios/test_usuarios.py::test_asignar_roles_registra_antes_y_despues 
+[gw1] [ 84%] PASSED tests/auth/test_cambiar_password.py::test_creacion_por_admin_fuerza_cambio_de_password_en_login 
+tests/auth/test_cambiar_password.py::test_login_normal_no_exige_cambio_de_password 
+[gw0] [ 85%] PASSED tests/captacion/test_write_ahead.py::test_bitacora_caida_impide_registro_de_pasajero 
+tests/captacion/test_write_ahead.py::test_bitacora_caida_impide_creacion_de_solicitud 
+[gw3] [ 85%] PASSED tests/usuarios/test_gobernanza_datos.py::test_evento_de_anonimizacion_no_expone_el_dato_personal_purgado 
+tests/usuarios/test_gobernanza_datos.py::test_politica_retencion_reporta_ttl_real_de_posiciones 
+[gw3] [ 85%] PASSED tests/usuarios/test_gobernanza_datos.py::test_politica_retencion_reporta_ttl_real_de_posiciones 
+tests/configuracion/test_parametros_sistema.py::test_default_antes_de_publicar_ninguna 
+[gw4] [ 85%] PASSED tests/seguridad/test_politica_auth.py::test_publicar_politica_cambia_umbral_de_bloqueo_de_login 
+tests/seguridad/test_politica_auth.py::test_publicar_politica_registra_antes_y_despues 
+[gw2] [ 85%] PASSED tests/usuarios/test_usuarios.py::test_asignar_roles_registra_antes_y_despues 
+tests/usuarios/test_usuarios.py::test_suspender_invalida_de_inmediato_una_sesion_ya_emitida 
+[gw3] [ 86%] PASSED tests/configuracion/test_parametros_sistema.py::test_default_antes_de_publicar_ninguna 
+tests/configuracion/test_parametros_sistema.py::test_solo_admin_sistema_puede_publicar 
+[gw4] [ 86%] PASSED tests/seguridad/test_politica_auth.py::test_publicar_politica_registra_antes_y_despues 
+tests/viajes/test_cancelar_pasajero.py::test_cancelar_viaje_solicitado_exitoso 
+[gw3] [ 86%] PASSED tests/configuracion/test_parametros_sistema.py::test_solo_admin_sistema_puede_publicar 
+tests/configuracion/test_parametros_sistema.py::test_publicar_parametro_sistema_registra_antes_y_despues 
+[gw0] [ 86%] PASSED tests/captacion/test_write_ahead.py::test_bitacora_caida_impide_creacion_de_solicitud 
+tests/captacion/test_write_ahead.py::test_bitacora_caida_impide_decision_de_solicitud 
+[gw4] [ 87%] PASSED tests/viajes/test_cancelar_pasajero.py::test_cancelar_viaje_solicitado_exitoso 
+tests/viajes/test_cancelar_pasajero.py::test_cancelar_viaje_ofertado_exitoso 
+[gw3] [ 87%] PASSED tests/configuracion/test_parametros_sistema.py::test_publicar_parametro_sistema_registra_antes_y_despues 
+tests/configuracion/test_parametros_sistema.py::test_radios_publicados_afectan_el_despacho_real 
+[gw4] [ 87%] PASSED tests/viajes/test_cancelar_pasajero.py::test_cancelar_viaje_ofertado_exitoso 
+tests/viajes/test_cancelar_pasajero.py::test_cancelar_viaje_asignado_rechazado 
+[gw3] [ 87%] PASSED tests/configuracion/test_parametros_sistema.py::test_radios_publicados_afectan_el_despacho_real 
+tests/core/test_rbac.py::test_sin_token_devuelve_401 
+[gw3] [ 88%] PASSED tests/core/test_rbac.py::test_sin_token_devuelve_401 
+[gw4] [ 88%] PASSED tests/viajes/test_cancelar_pasajero.py::test_cancelar_viaje_asignado_rechazado 
+tests/core/test_rbac.py::test_rol_insuficiente_devuelve_403_y_queda_en_bitacora 
+tests/viajes/test_cancelar_pasajero.py::test_cancelar_sin_viaje_activo_devuelve_404 
+[gw4] [ 88%] PASSED tests/viajes/test_cancelar_pasajero.py::test_cancelar_sin_viaje_activo_devuelve_404 
+[gw3] [ 88%] PASSED tests/core/test_rbac.py::test_rol_insuficiente_devuelve_403_y_queda_en_bitacora 
+tests/viajes/test_cancelar_pasajero.py::test_cancelar_no_afecta_viaje_de_otro_pasajero 
+tests/core/test_rbac.py::test_rol_admin_plataforma_puede_crear_zona 
+[gw3] [ 89%] PASSED tests/core/test_rbac.py::test_rol_admin_plataforma_puede_crear_zona 
+tests/core/test_rbac.py::test_cinco_denegaciones_suspenden_la_sesion 
+[gw4] [ 89%] PASSED tests/viajes/test_cancelar_pasajero.py::test_cancelar_no_afecta_viaje_de_otro_pasajero 
+tests/core/test_idempotency.py::test_misma_clave_y_cuerpo_no_repite_el_efecto 
+[gw4] [ 89%] PASSED tests/core/test_idempotency.py::test_misma_clave_y_cuerpo_no_repite_el_efecto 
+tests/core/test_idempotency.py::test_misma_clave_con_cuerpo_distinto_devuelve_409 
+[gw1] [ 89%] PASSED tests/auth/test_cambiar_password.py::test_login_normal_no_exige_cambio_de_password 
+tests/auth/test_cambiar_password.py::test_cambiar_password_requiere_password_actual_correcta 
+[gw4] [ 90%] PASSED tests/core/test_idempotency.py::test_misma_clave_con_cuerpo_distinto_devuelve_409 
+tests/core/test_idempotency.py::test_sin_clave_ejecuta_el_efecto_cada_vez 
+[gw3] [ 90%] PASSED tests/core/test_rbac.py::test_cinco_denegaciones_suspenden_la_sesion 
+tests/core/test_validation.py::test_422_de_pydantic_devuelve_codigo_y_mensaje_legible 
+[gw2] [ 90%] PASSED tests/usuarios/test_usuarios.py::test_suspender_invalida_de_inmediato_una_sesion_ya_emitida 
+tests/usuarios/test_usuarios.py::test_reactivar_solo_permite_desde_suspendido 
+[gw4] [ 90%] PASSED tests/core/test_idempotency.py::test_sin_clave_ejecuta_el_efecto_cada_vez 
+tests/sistema/test_version.py::test_solo_admin_sistema_ve_la_version 
+[gw0] [ 91%] PASSED tests/captacion/test_write_ahead.py::test_bitacora_caida_impide_decision_de_solicitud 
+[gw3] [ 91%] PASSED tests/core/test_validation.py::test_422_de_pydantic_devuelve_codigo_y_mensaje_legible 
+tests/captacion/test_write_ahead.py::test_bitacora_caida_impide_habilitacion_de_vehiculo_aunque_la_decision_ya_se_escribiera 
+tests/core/test_validation.py::test_422_con_varios_campos_invalidos_lista_todos 
+[gw4] [ 91%] PASSED tests/sistema/test_version.py::test_solo_admin_sistema_ve_la_version 
+tests/sistema/test_version.py::test_obtener_version_devuelve_backend_y_3_frontends 
+[gw3] [ 91%] PASSED tests/core/test_validation.py::test_422_con_varios_campos_invalidos_lista_todos 
+tests/core/test_validation.py::test_422_por_campo_faltante_dice_obligatorio 
+[gw4] [ 92%] PASSED tests/sistema/test_version.py::test_obtener_version_devuelve_backend_y_3_frontends 
+tests/sistema/test_version.py::test_registrar_y_listar_despliegue 
+[gw3] [ 92%] PASSED tests/core/test_validation.py::test_422_por_campo_faltante_dice_obligatorio 
+tests/core/test_cors.py::test_preflight_permite_origen_de_un_cliente_web 
+[gw3] [ 92%] PASSED tests/core/test_cors.py::test_preflight_permite_origen_de_un_cliente_web 
+tests/core/test_cors.py::test_preflight_rechaza_origen_no_registrado 
+[gw4] [ 92%] PASSED tests/sistema/test_version.py::test_registrar_y_listar_despliegue 
+tests/core/test_db_transaction_integration.py::test_with_transaction_hace_rollback_real_si_el_callback_falla 
+[gw3] [ 92%] PASSED tests/core/test_cors.py::test_preflight_rechaza_origen_no_registrado 
+tests/mantenimiento/test_write_ahead.py::test_bitacora_caida_impide_creacion_de_orden_con_retiro 
+[gw3] [ 93%] PASSED tests/mantenimiento/test_write_ahead.py::test_bitacora_caida_impide_creacion_de_orden_con_retiro 
+tests/mantenimiento/test_write_ahead.py::test_bitacora_caida_impide_cierre_con_habilitacion 
+[gw3] [ 93%] PASSED tests/mantenimiento/test_write_ahead.py::test_bitacora_caida_impide_cierre_con_habilitacion 
+tests/captacion/test_write_ahead_integration.py::test_rollback_real_de_la_cadena_de_aprobacion 
+[gw4] [ 93%] PASSED tests/core/test_db_transaction_integration.py::test_with_transaction_hace_rollback_real_si_el_callback_falla 
+tests/core/test_db_transaction_integration.py::test_with_transaction_confirma_si_el_callback_tiene_exito 
+[gw4] [ 93%] PASSED tests/core/test_db_transaction_integration.py::test_with_transaction_confirma_si_el_callback_tiene_exito 
+tests/parametros/test_parametros.py::test_nueva_version_de_tarifa_cierra_la_anterior 
+[gw0] [ 94%] PASSED tests/captacion/test_write_ahead.py::test_bitacora_caida_impide_habilitacion_de_vehiculo_aunque_la_decision_ya_se_escribiera 
+tests/parametros/test_zonas.py::test_admin_sistema_puede_crear_editar_y_eliminar_zona 
+[gw2] [ 94%] PASSED tests/usuarios/test_usuarios.py::test_reactivar_solo_permite_desde_suspendido 
+tests/usuarios/test_usuarios.py::test_dar_de_baja_es_irreversible_via_reactivar 
+[gw3] [ 94%] PASSED tests/captacion/test_write_ahead_integration.py::test_rollback_real_de_la_cadena_de_aprobacion 
+tests/core/test_write_ahead.py::test_bitacora_caida_impide_el_efecto_de_negocio_en_registro 
+[gw4] [ 94%] PASSED tests/parametros/test_parametros.py::test_nueva_version_de_tarifa_cierra_la_anterior 
+tests/parametros/test_parametros.py::test_obtener_vigente_devuelve_la_version_correcta_por_fecha 
+[gw4] [ 95%] PASSED tests/parametros/test_parametros.py::test_obtener_vigente_devuelve_la_version_correcta_por_fecha 
+tests/mantenimiento/test_write_ahead_integration.py::test_rollback_real_de_creacion_de_orden_con_retiro 
+[gw0] [ 95%] PASSED tests/parametros/test_zonas.py::test_admin_sistema_puede_crear_editar_y_eliminar_zona 
+tests/parametros/test_zonas.py::test_admin_captacion_no_puede_gestionar_zonas 
+[gw4] [ 95%] PASSED tests/mantenimiento/test_write_ahead_integration.py::test_rollback_real_de_creacion_de_orden_con_retiro 
+[gw0] [ 95%] PASSED tests/parametros/test_zonas.py::test_admin_captacion_no_puede_gestionar_zonas 
+tests/parametros/test_zonas.py::test_eliminar_zona_en_uso_devuelve_409 
+tests/recaudacion/test_pago_write_ahead_integration.py::test_rollback_real_si_falla_la_creacion_de_movimientos 
+[gw0] [ 96%] PASSED tests/parametros/test_zonas.py::test_eliminar_zona_en_uso_devuelve_409 
+tests/parametros/test_zonas.py::test_editar_zona_inexistente_devuelve_404 
+[gw0] [ 96%] PASSED tests/parametros/test_zonas.py::test_editar_zona_inexistente_devuelve_404 
+tests/viajes/test_despacho_write_ahead_integration.py::test_rollback_real_si_falla_la_ultima_escritura_al_aceptar_oferta 
+[gw4] [ 96%] PASSED tests/recaudacion/test_pago_write_ahead_integration.py::test_rollback_real_si_falla_la_creacion_de_movimientos 
+tests/recaudacion/test_resolver_discrepancia_write_ahead_integration.py::test_rollback_real_si_falla_la_creacion_de_movimientos_al_aceptar 
+[gw3] [ 96%] PASSED tests/core/test_write_ahead.py::test_bitacora_caida_impide_el_efecto_de_negocio_en_registro 
+tests/cumplimiento/test_write_ahead.py::test_bitacora_caida_impide_aprobacion_de_renovacion 
+[gw2] [ 97%] PASSED tests/usuarios/test_usuarios.py::test_dar_de_baja_es_irreversible_via_reactivar 
+tests/usuarios/test_usuarios.py::test_matriz_permisos_expone_diccionario_estatico 
+[gw3] [ 97%] PASSED tests/cumplimiento/test_write_ahead.py::test_bitacora_caida_impide_aprobacion_de_renovacion 
+tests/recaudacion/test_liquidacion_write_ahead_integration.py::test_rollback_real_si_falla_el_enlace_de_movimientos_a_la_liquidacion 
+[gw2] [ 97%] PASSED tests/usuarios/test_usuarios.py::test_matriz_permisos_expone_diccionario_estatico 
+tests/usuarios/test_usuarios.py::test_sesiones_activas_listar_y_cerrar_remotamente 
+[gw4] [ 97%] PASSED tests/recaudacion/test_resolver_discrepancia_write_ahead_integration.py::test_rollback_real_si_falla_la_creacion_de_movimientos_al_aceptar 
+[gw0] [ 98%] PASSED tests/viajes/test_despacho_write_ahead_integration.py::test_rollback_real_si_falla_la_ultima_escritura_al_aceptar_oferta 
+[gw3] [ 98%] PASSED tests/recaudacion/test_liquidacion_write_ahead_integration.py::test_rollback_real_si_falla_el_enlace_de_movimientos_a_la_liquidacion 
+[gw2] [ 98%] PASSED tests/usuarios/test_usuarios.py::test_sesiones_activas_listar_y_cerrar_remotamente 
+tests/usuarios/test_usuarios.py::test_accesos_incluye_login_ok_y_fallidos 
+[gw1] [ 98%] PASSED tests/auth/test_cambiar_password.py::test_cambiar_password_requiere_password_actual_correcta 
+tests/auth/test_cambiar_password.py::test_cambiar_password_limpia_el_forzar_cambio 
+[gw2] [ 99%] PASSED tests/usuarios/test_usuarios.py::test_accesos_incluye_login_ok_y_fallidos 
+tests/usuarios/test_usuarios.py::test_listar_no_revienta_con_cuenta_legacy_sin_fecha_registro 
+[gw2] [ 99%] PASSED tests/usuarios/test_usuarios.py::test_listar_no_revienta_con_cuenta_legacy_sin_fecha_registro 
+[gw1] [ 99%] PASSED tests/auth/test_cambiar_password.py::test_cambiar_password_limpia_el_forzar_cambio 
+tests/core/test_audit.py::test_write_audit_event_asigna_evento_id_secuencial 
+[gw1] [ 99%] PASSED tests/core/test_audit.py::test_write_audit_event_asigna_evento_id_secuencial 
+tests/core/test_audit.py::test_write_audit_event_falla_propaga_para_abortar_la_operacion 
+[gw1] [100%] PASSED tests/core/test_audit.py::test_write_audit_event_falla_propaga_para_abortar_la_operacion 
+
+================================== FAILURES ===================================
+_ test_indicadores_degradan_a_no_disponible_cuando_el_driver_no_soporta_el_comando _
+[gw0] win32 -- Python 3.11.18 C:\Users\djsan\AppData\Local\Temp\claude\s\073424421577\scratchpad\venv\Scripts\python.exe
+
+client = <httpx.AsyncClient object at 0x00000226440E7CD0>
+db = <motor.motor_asyncio.AsyncIOMotorDatabase object at 0x00000226440CA550>
+
+    async def test_indicadores_degradan_a_no_disponible_cuando_el_driver_no_soporta_el_comando(client, db):
+        # mongomock/fakeredis (ver conftest.py) no implementan serverStatus/dbStats
+        # ni INFO -- exactamente el mismo criterio de degradación que _medir():
+        # nunca debe reventar el endpoint, solo reportar disponible=False.
+        headers = await _admin(db)
+    
+        resp = await client.get("/sistema/indicadores", headers=headers)
+    
+        assert resp.status_code == 200
+        body = resp.json()
+        assert set(body) == {"mongo", "redis", "clickhouse"}
+        assert body["mongo"]["disponible"] is False
+>       assert body["redis"]["disponible"] is False
+E       assert True is False
+
+tests\sistema\test_monitoreo.py:119: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  urllib3.connectionpool:connectionpool.py:864 Retrying (Retry(total=0, connect=None, read=None, redirect=0, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=8123): Failed to establish a new connection: [WinError 10061] No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión")': /?query_id=96447561-cf52-4ec2-9a3e-437b5b430994
+WARNING  clickhouse_connect.driver._backend.http_sync:http_sync.py:390 Unexpected Http Driver Exception
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.11.18-final-0 _______________
+
+Name                                       Stmts   Miss  Cover
+--------------------------------------------------------------
+src\__init__.py                                0      0   100%
+src\auditoria\__init__.py                      0      0   100%
+src\auditoria\router.py                       48      0   100%
+src\auditoria\schemas.py                      44      0   100%
+src\auditoria\service.py                      43      1    98%
+src\auth\__init__.py                           0      0   100%
+src\auth\router.py                            28      0   100%
+src\auth\schemas.py                           29      0   100%
+src\auth\service.py                          121     21    83%
+src\captacion\__init__.py                      0      0   100%
+src\captacion\router.py                       46      7    85%
+src\captacion\schemas.py                     122      2    98%
+src\captacion\service.py                     162     10    94%
+src\catalogos\__init__.py                      0      0   100%
+src\catalogos\router.py                       52      0   100%
+src\catalogos\schemas.py                      50      0   100%
+src\catalogos\service.py                      93     11    88%
+src\configuracion\__init__.py                  0      0   100%
+src\configuracion\router.py                   39      0   100%
+src\configuracion\schemas.py                  33      0   100%
+src\configuracion\service.py                  22      0   100%
+src\core\__init__.py                           0      0   100%
+src\core\agregacion_estrategica.py            26      0   100%
+src\core\audit.py                             80      0   100%
+src\core\config.py                            41      0   100%
+src\core\db_clickhouse.py                     38      5    87%
+src\core\db_mongo.py                          58      4    93%
+src\core\db_redis.py                          11      4    64%
+src\core\db_transaction.py                    11      0   100%
+src\core\exceptions.py                        30      1    97%
+src\core\feature_flags.py                     45      1    98%
+src\core\geo.py                                8      0   100%
+src\core\idempotency.py                       38      2    95%
+src\core\notifications.py                     10      2    80%
+src\core\rbac.py                              80      5    94%
+src\core\security.py                          30      0   100%
+src\core\sessions.py                          54      4    93%
+src\core\tiempo.py                             3      0   100%
+src\core\validation.py                        22      2    91%
+src\cumplimiento\__init__.py                   0      0   100%
+src\cumplimiento\router.py                    41      7    83%
+src\cumplimiento\schemas.py                   58      0   100%
+src\cumplimiento\service.py                  156     22    86%
+src\direcciones\__init__.py                    0      0   100%
+src\direcciones\router.py                     20      0   100%
+src\direcciones\schemas.py                    14      0   100%
+src\direcciones\service.py                    24      0   100%
+src\estrategico\__init__.py                    0      0   100%
+src\estrategico\router.py                     13      1    92%
+src\estrategico\schemas.py                    59      0   100%
+src\estrategico\service.py                   128      8    94%
+src\flota\__init__.py                          0      0   100%
+src\flota\router.py                           36      2    94%
+src\flota\schemas.py                          38      0   100%
+src\flota\service.py                         146      9    94%
+src\integraciones\__init__.py                  0      0   100%
+src\integraciones\router.py                   27      0   100%
+src\integraciones\schemas.py                  27      0   100%
+src\integraciones\service.py                  54      1    98%
+src\main.py                                   86      6    93%
+src\mantenimiento\__init__.py                  0      0   100%
+src\mantenimiento\router.py                   57      8    86%
+src\mantenimiento\schemas.py                 103      0   100%
+src\mantenimiento\service.py                 186     34    82%
+src\notificaciones\__init__.py                 0      0   100%
+src\notificaciones\connection_manager.py      27     10    63%
+src\notificaciones\router.py                  95     52    45%
+src\notificaciones\schemas.py                 29      0   100%
+src\notificaciones\service.py                 99      8    92%
+src\notificaciones\webpush.py                 16     10    38%
+src\parametros\__init__.py                     0      0   100%
+src\parametros\router.py                      41      0   100%
+src\parametros\schemas.py                     26      0   100%
+src\parametros\service.py                     70      1    99%
+src\perfil\__init__.py                         0      0   100%
+src\perfil\router.py                          24      0   100%
+src\perfil\schemas.py                         21      0   100%
+src\perfil\service.py                         26      4    85%
+src\plataforma\__init__.py                     0      0   100%
+src\plataforma\router.py                      22      5    77%
+src\plataforma\schemas.py                     50      0   100%
+src\plataforma\service.py                     72     12    83%
+src\preferencias\__init__.py                   0      0   100%
+src\preferencias\router.py                    15      0   100%
+src\preferencias\schemas.py                   18      0   100%
+src\preferencias\service.py                   11      0   100%
+src\recaudacion\__init__.py                    0      0   100%
+src\recaudacion\router.py                     94      8    91%
+src\recaudacion\schemas.py                   142      0   100%
+src\recaudacion\service.py                   306      9    97%
+src\respaldos\__init__.py                      0      0   100%
+src\respaldos\router.py                       52     12    77%
+src\respaldos\schemas.py                      56      0   100%
+src\respaldos\service.py                     207     26    87%
+src\seguridad\__init__.py                      0      0   100%
+src\seguridad\router.py                       29      0   100%
+src\seguridad\schemas.py                      38      0   100%
+src\seguridad\service.py                      42      0   100%
+src\sistema\__init__.py                        0      0   100%
+src\sistema\router.py                         44      0   100%
+src\sistema\schemas.py                        68      0   100%
+src\sistema\service.py                       124     19    85%
+src\usuarios\__init__.py                       0      0   100%
+src\usuarios\permisos_matriz.py                3      0   100%
+src\usuarios\router.py                        66      5    92%
+src\usuarios\schemas.py                       55      1    98%
+src\usuarios\service.py                      162     14    91%
+src\viajes\__init__.py                         0      0   100%
+src\viajes\router_dispatch.py                 23      0   100%
+src\viajes\router_ejecucion.py                36      0   100%
+src\viajes\router_finalizacion.py             38      2    95%
+src\viajes\router_publico.py                  20      1    95%
+src\viajes\router_trips.py                    83      9    89%
+src\viajes\schemas.py                        154      0   100%
+src\viajes\service.py                        197      8    96%
+src\viajes\service_compartir.py               63      2    97%
+src\viajes\service_dispatch.py               162      8    95%
+src\viajes\service_ejecucion.py               86      4    95%
+src\viajes\service_finalizacion.py           101      4    96%
+src\viajes\service_historial.py               47      8    83%
+--------------------------------------------------------------
+TOTAL                                       5950    422    93%
+Coverage JSON written to file C:/Users/djsan/AppData/Local/Temp/claude/s/073424421577/scratchpad/cov_antes.json
+=========================== short test summary info ===========================
+FAILED tests/sistema/test_monitoreo.py::test_indicadores_degradan_a_no_disponible_cuando_el_driver_no_soporta_el_comando
+================== 1 failed, 413 passed in 217.68s (0:03:37) ==================

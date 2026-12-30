@@ -1,0 +1,27 @@
+función                                        líneas de código  complejidad
+--- src/recaudacion/service.py
+_movimientos_por_liquidar                                    11            4
+_agrupar_movimientos_por_conductor                           17            8
+_sumar_por_tipo                                               2            3
+_detallar_viaje                                              10            4
+_calcular_montos_liquidacion                                 13            7
+_emitir_liquidacion                                          27            1
+generar_liquidaciones                                        37            3
+_obtener_liquidacion_en_estado                                7            3
+_transicionar_liquidacion                                    24            1
+aprobar_liquidacion                                          11            1
+pagar_liquidacion                                            11            1
+observar_liquidacion                                         15            1
+responder_observacion                                        25            4
+_tendencia_conciliacion                                      12            6
+_resumir_margen_periodo                                       8            5
+_tendencia_margen                                             3            3
+_comparacion_interanual                                      12            5
+_valor_y_variacion                                            4            3
+_margen_promedio                                              4            3
+obtener_panel_integridad_financiera                          36            8
+--- src/viajes/service_dispatch.py
+_resolver_oferta                                             41            1
+_aceptar_oferta                                              25            2
+_rechazar_oferta                                             10            1
+responder_oferta                                              8            3

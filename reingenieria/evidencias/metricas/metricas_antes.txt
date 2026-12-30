@@ -1,0 +1,10 @@
+función                                        líneas de código  complejidad
+--- src/recaudacion/service.py
+generar_liquidaciones                                       115           25
+aprobar_liquidacion                                          24            3
+pagar_liquidacion                                            21            3
+observar_liquidacion                                         26            3
+responder_observacion                                        34            6
+obtener_panel_integridad_financiera                          88           34
+--- src/viajes/service_dispatch.py
+responder_oferta                                             86            5
