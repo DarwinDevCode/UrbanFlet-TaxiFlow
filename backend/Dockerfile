@@ -4,11 +4,12 @@ WORKDIR /app
 
 RUN apt-get update && apt-get install -y --no-install-recommends gcc && rm -rf /var/lib/apt/lists/*
 
-COPY pyproject.toml ./
+COPY pyproject.toml requirements.lock ./
+RUN pip install --no-cache-dir -r requirements.lock
 COPY src ./src
 COPY tests ./tests
 COPY scripts ./scripts
-RUN pip install --no-cache-dir -e ".[dev]"
+RUN pip install --no-cache-dir --no-deps -e .
 
 EXPOSE 8000
 

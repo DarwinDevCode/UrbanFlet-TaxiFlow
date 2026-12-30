@@ -65,7 +65,9 @@ jobs:
           '
 
       - name: Instalar dependencias
-        run: pip install -e ".[dev]"
+        run: |
+          pip install -r requirements.lock
+          pip install --no-deps -e .
 
       - name: Lint (ruff)
         run: ruff check src tests
