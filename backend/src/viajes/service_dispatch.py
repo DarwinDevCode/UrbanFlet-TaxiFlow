@@ -290,90 +290,28 @@ async def construir_oferta_out(db: AsyncIOMotorDatabase, viaje: dict, conductor_
     }
 
 
-class _OfertaYaNoDisponible(Exception):
-    """Señal interna para abortar la transacción cuando la CAS (A4) no
-    encuentra coincidencia — nunca escapa de `responder_oferta`."""
+async def _resolver_oferta(
+    db: AsyncIOMotorDatabase,
+    viaje: dict,
+    *,
+    conductor_id: str,
+    resultado_oferta: str,
+    ts_respuesta: datetime,
+    cambios_viaje: dict,
+    estado_servicio: str | None = None,
+) -> dict:
+    """Cierra la oferta vigente en una sola transacción: bitácora, viaje, oferta y,
+    si se indica `estado_servicio`, el estado de turno del conductor."""
 
-
-async def responder_oferta(db: AsyncIOMotorDatabase, *, conductor_id: str, aceptar: bool) -> dict:
-    resultado = await obtener_oferta_actual(db, conductor_id=conductor_id)
-    if resultado is None:
-        raise SinOfertaActivaError()
-    viaje, _oferta = resultado
-
-    ahora = datetime.now(UTC)
-
-    if aceptar:
-        usuario = await db.usuarios.find_one({"_id": conductor_id})
-        vehiculo = await db.vehiculos.find_one({"propietario_id": conductor_id})
-
-        async def _en_transaccion(session):
-            # Write-ahead (CU-O17) primero, como en cualquier otra transición
-            # de viaje. La CAS de abajo (A4: protección contra doble
-            # asignación) puede no encontrar coincidencia si el conductor ya
-            # no está ofertado — en ese caso se aborta la transacción entera
-            # (con Mongo real esto también descarta este mismo evento de
-            # auditoría, para que la bitácora nunca declare un efecto que no
-            # ocurrió; ver la nota equivalente sobre el fallback sin sesión en
-            # tests/captacion/test_write_ahead.py).
-            await write_audit_event(
-                db,
-                actor_id=conductor_id,
-                rol="conductor",
-                accion=AccionAuditoria.VIAJE_TRANSICION_ESTADO,
-                entidad="viajes",
-                entidad_id=viaje["_id"],
-                resultado=ResultadoAuditoria.OK,
-                datos_posteriores={"estado": "ASIGNADO"},
-                session=session,
-            )
-
-            # A4: aceptación condicional sobre estado + conductor_ofertado_id
-            # — protege contra doble asignación si dos respuestas llegan casi
-            # simultáneas (el conductor y una expiración concurrente, p. ej.).
-            actualizado = await db.viajes.find_one_and_update(
-                {"_id": viaje["_id"], "estado": "OFERTADO", "conductor_ofertado_id": conductor_id},
-                {
-                    "$set": {
-                        "estado": "ASIGNADO",
-                        "conductor_id": conductor_id,
-                        "vehiculo_id": vehiculo["_id"],
-                        "ts_asignacion": ahora,
-                        "conductor_nombre": usuario["nombre"],
-                        "conductor_calificacion": (usuario.get("conductor") or {}).get("calificacion_promedio"),
-                        # Ronda de foto de perfil: `foto_url` es un campo
-                        # general de `usuarios` (ver perfil/service.py), ya
-                        # no vive anidado en `conductor`.
-                        "conductor_foto_url": usuario.get("foto_url"),
-                        "vehiculo_placa": vehiculo["placa"],
-                        "vehiculo_marca": vehiculo["marca"],
-                        "vehiculo_color": vehiculo["color"],
-                    }
-                },
-                session=session,
-                return_document=ReturnDocument.AFTER,
-            )
-            if actualizado is None:
-                raise _OfertaYaNoDisponible()
-
-            await db.ofertas.update_one(
-                {"viaje_id": viaje["_id"], "conductor_id": conductor_id, "resultado": None},
-                {"$set": {"resultado": "ACEPTADA", "ts_respuesta": ahora}},
-                session=session,
-            )
-            await db.usuarios.update_one(
-                {"_id": conductor_id}, {"$set": {"conductor.estado_servicio": "OCUPADO"}}, session=session
-            )
-            return actualizado
-
-        try:
-            return await with_transaction(get_mongo_client(), _en_transaccion)
-        except _OfertaYaNoDisponible:
-            raise OfertaNoDisponibleError() from None
-
-    # Rechazo explícito: también es una transición de viaje (OFERTADO →
-    # SOLICITADO) — misma regla de write-ahead antes del efecto.
-    async def _en_transaccion_rechazo(session):
+    async def _en_transaccion(session):
+        # Write-ahead (CU-O17) primero, como en cualquier otra transición
+        # de viaje. La CAS de abajo (A4: protección contra doble
+        # asignación) puede no encontrar coincidencia si el conductor ya
+        # no está ofertado — en ese caso se aborta la transacción entera
+        # (con Mongo real esto también descarta este mismo evento de
+        # auditoría, para que la bitácora nunca declare un efecto que no
+        # ocurrió; ver la nota equivalente sobre el fallback sin sesión en
+        # tests/captacion/test_write_ahead.py).
         await write_audit_event(
             db,
             actor_id=conductor_id,
@@ -382,27 +320,84 @@ async def responder_oferta(db: AsyncIOMotorDatabase, *, conductor_id: str, acept
             entidad="viajes",
             entidad_id=viaje["_id"],
             resultado=ResultadoAuditoria.OK,
-            datos_posteriores={"estado": "SOLICITADO"},
+            datos_posteriores={"estado": cambios_viaje["estado"]},
             session=session,
         )
+
+        # A4: escritura condicional sobre estado + conductor_ofertado_id
+        # — protege contra doble asignación si dos respuestas llegan casi
+        # simultáneas (el conductor y una expiración concurrente, p. ej.).
         actualizado = await db.viajes.find_one_and_update(
             {"_id": viaje["_id"], "estado": "OFERTADO", "conductor_ofertado_id": conductor_id},
-            {"$set": {"estado": "SOLICITADO", "conductor_ofertado_id": None}},
+            {"$set": cambios_viaje},
             session=session,
             return_document=ReturnDocument.AFTER,
         )
         if actualizado is None:
-            raise _OfertaYaNoDisponible()
+            raise OfertaNoDisponibleError()
 
         await db.ofertas.update_one(
             {"viaje_id": viaje["_id"], "conductor_id": conductor_id, "resultado": None},
-            {"$set": {"resultado": "RECHAZADA", "ts_respuesta": ahora}},
+            {"$set": {"resultado": resultado_oferta, "ts_respuesta": ts_respuesta}},
             session=session,
         )
+        if estado_servicio is not None:
+            await db.usuarios.update_one(
+                {"_id": conductor_id}, {"$set": {"conductor.estado_servicio": estado_servicio}}, session=session
+            )
         return actualizado
 
-    try:
-        actualizado = await with_transaction(get_mongo_client(), _en_transaccion_rechazo)
-    except _OfertaYaNoDisponible:
-        raise OfertaNoDisponibleError() from None
+    return await with_transaction(get_mongo_client(), _en_transaccion)
+
+
+async def _aceptar_oferta(db: AsyncIOMotorDatabase, viaje: dict, *, conductor_id: str) -> dict:
+    """OFERTADO → ASIGNADO: copia al viaje los datos del conductor y su vehículo."""
+    ahora = datetime.now(UTC)
+    usuario = await db.usuarios.find_one({"_id": conductor_id})
+    vehiculo = await db.vehiculos.find_one({"propietario_id": conductor_id})
+    return await _resolver_oferta(
+        db,
+        viaje,
+        conductor_id=conductor_id,
+        resultado_oferta="ACEPTADA",
+        ts_respuesta=ahora,
+        cambios_viaje={
+            "estado": "ASIGNADO",
+            "conductor_id": conductor_id,
+            "vehiculo_id": vehiculo["_id"],
+            "ts_asignacion": ahora,
+            "conductor_nombre": usuario["nombre"],
+            "conductor_calificacion": (usuario.get("conductor") or {}).get("calificacion_promedio"),
+            # `foto_url` es un campo general de `usuarios` (ver
+            # perfil/service.py), no vive anidado en `conductor`.
+            "conductor_foto_url": usuario.get("foto_url"),
+            "vehiculo_placa": vehiculo["placa"],
+            "vehiculo_marca": vehiculo["marca"],
+            "vehiculo_color": vehiculo["color"],
+        },
+        estado_servicio="OCUPADO",
+    )
+
+
+async def _rechazar_oferta(db: AsyncIOMotorDatabase, viaje: dict, *, conductor_id: str) -> dict:
+    """OFERTADO → SOLICITADO, y se busca de inmediato al siguiente candidato."""
+    actualizado = await _resolver_oferta(
+        db,
+        viaje,
+        conductor_id=conductor_id,
+        resultado_oferta="RECHAZADA",
+        ts_respuesta=datetime.now(UTC),
+        cambios_viaje={"estado": "SOLICITADO", "conductor_ofertado_id": None},
+    )
     return await avanzar_despacho(db, actualizado)
+
+
+async def responder_oferta(db: AsyncIOMotorDatabase, *, conductor_id: str, aceptar: bool) -> dict:
+    resultado = await obtener_oferta_actual(db, conductor_id=conductor_id)
+    if resultado is None:
+        raise SinOfertaActivaError()
+    viaje, _oferta = resultado
+
+    if aceptar:
+        return await _aceptar_oferta(db, viaje, conductor_id=conductor_id)
+    return await _rechazar_oferta(db, viaje, conductor_id=conductor_id)
