@@ -13,6 +13,7 @@ import {
   TextField,
 } from "@urbanflet/shared-ui";
 import { useEffect, useMemo, useState } from "react";
+import { calcularTasaCancelacion } from "./tasaCancelacion";
 
 interface ViajeActivo {
   id: string;
@@ -87,11 +88,7 @@ export function PanelDespacho() {
   const tiempoPromedioGlobal = tiempoAsignacion.length
     ? tiempoAsignacion.reduce((acc, t) => acc + t.segundos_promedio, 0) / tiempoAsignacion.length
     : null;
-  const tasaCancelacionGlobal = useMemo(() => {
-    const totalCancelados = tasaCancelacion.reduce((acc, t) => acc + t.cancelados, 0);
-    const totalSolicitados = tasaCancelacion.reduce((acc, t) => acc + t.solicitados, 0);
-    return totalSolicitados > 0 ? totalCancelados / totalSolicitados : null;
-  }, [tasaCancelacion]);
+  const tasaCancelacionGlobal = useMemo(() => calcularTasaCancelacion(tasaCancelacion), [tasaCancelacion]);
 
   const zonasDisponibles = useMemo(() => Array.from(new Set(tiempoAsignacion.map((t) => t.zona_origen_id))).sort(), [tiempoAsignacion]);
   const tiempoFiltrado = useMemo(() => {
