@@ -459,6 +459,123 @@ def _periodo_cerrado_mas_reciente(ahora_utc: datetime) -> tuple[datetime, dateti
     return inicio_local.astimezone(UTC), fin_local.astimezone(UTC)
 
 
+async def _movimientos_por_liquidar(
+    db: AsyncIOMotorDatabase, *, periodo_inicio: datetime, periodo_fin: datetime
+) -> list[dict]:
+    """Movimientos del periodo más los AJUSTE pendientes de cualquier fecha.
+
+    Sin filtrar por `liquidacion_id` aquí a propósito para COMISION/NETO_SOCIO:
+    si se filtrara, reintentar generar() para un periodo ya procesado no
+    encontraría NADA (todos sus movimientos ya están enlazados) y el reporte
+    `ya_existian` quedaría siempre vacío en un reintento — el chequeo de
+    "¿ya existe?" por conductor es el que de verdad decide si se salta. Los
+    AJUSTE pendientes se agregan aparte (ver `generar_liquidaciones`): no se
+    filtran por `ts`, solo por no estar ya enlazados a una liquidación."""
+    movimientos = await db.movimientos.find({"ts": {"$gte": periodo_inicio, "$lt": periodo_fin}}).to_list(
+        length=10000
+    )
+    ajustes_pendientes = await db.movimientos.find({"tipo": "AJUSTE", "liquidacion_id": None}).to_list(
+        length=10000
+    )
+    ids_ya_incluidos = {m["_id"] for m in movimientos}
+    return movimientos + [m for m in ajustes_pendientes if m["_id"] not in ids_ya_incluidos]
+
+
+async def _agrupar_movimientos_por_conductor(
+    db: AsyncIOMotorDatabase, movimientos: list[dict]
+) -> tuple[dict[str, list[dict]], dict[str, dict]]:
+    """Reparte los movimientos entre los socios dueños de cada viaje.
+
+    Devuelve también los pagos indexados por viaje. Los movimientos cuyo viaje
+    o pago no existe se descartan: no hay a quién liquidarlos."""
+    if not movimientos:
+        return {}, {}
+
+    viaje_ids = list({m["viaje_id"] for m in movimientos})
+    viajes = await db.viajes.find({"_id": {"$in": viaje_ids}}).to_list(length=len(viaje_ids))
+    viaje_por_id = {v["_id"]: v for v in viajes}
+    pagos = await db.pagos.find({"viaje_id": {"$in": viaje_ids}}).to_list(length=len(viaje_ids))
+    pago_por_viaje = {p["viaje_id"]: p for p in pagos}
+
+    movs_por_conductor: dict[str, list[dict]] = {}
+    for m in movimientos:
+        viaje = viaje_por_id.get(m["viaje_id"])
+        if viaje is None or m["viaje_id"] not in pago_por_viaje:
+            continue
+        movs_por_conductor.setdefault(viaje["conductor_id"], []).append(m)
+    return movs_por_conductor, pago_por_viaje
+
+
+def _sumar_por_tipo(movs: list[dict], tipo: str) -> float:
+    return sum(m["monto_firmado"] for m in movs if m["tipo"] == tipo)
+
+
+def _detallar_viaje(viaje_id: str, movs: list[dict], pago: dict) -> dict:
+    movs_viaje = [m for m in movs if m["viaje_id"] == viaje_id]
+    return {
+        "viaje_id": viaje_id,
+        "metodo": pago["metodo"],
+        "monto": pago["monto"],
+        "comision": round(-_sumar_por_tipo(movs_viaje, "COMISION"), 2),
+        "neto_socio": round(_sumar_por_tipo(movs_viaje, "NETO_SOCIO"), 2),
+        "ts": max(m["ts"] for m in movs_viaje),
+    }
+
+
+def _calcular_montos_liquidacion(movs: list[dict], pago_por_viaje: dict[str, dict]) -> dict:
+    """Montos y detalle por viaje de la liquidación de un socio.
+
+    Solo los viajes con su propio COMISION/NETO_SOCIO en ESTE periodo entran
+    al detalle / bruto — un AJUSTE puede apuntar a un viaje cuyo
+    COMISION/NETO_SOCIO ya se liquidó en un periodo anterior (ver
+    `generar_liquidaciones`), y ese viaje no debe re-sumar su `pago["monto"]`
+    aquí de nuevo."""
+    viajes_con_movimiento_principal = {m["viaje_id"] for m in movs if m["tipo"] in ("COMISION", "NETO_SOCIO")}
+    detalle = [_detallar_viaje(v, movs, pago_por_viaje[v]) for v in viajes_con_movimiento_principal]
+    comisiones = round(sum((fila["comision"] for fila in detalle), 0.0), 2)
+    ajustes = round(_sumar_por_tipo(movs, "AJUSTE"), 2)
+    return {
+        "bruto": round(sum((fila["monto"] for fila in detalle), 0.0), 2),
+        "comisiones": comisiones,
+        "ajustes": ajustes,
+        "neto": round(sum((fila["neto_socio"] for fila in detalle), 0.0), 2),
+        "saldo": round(ajustes - comisiones, 2),
+        "detalle": detalle,
+    }
+
+
+async def _emitir_liquidacion(
+    db: AsyncIOMotorDatabase, *, liquidacion: dict, movs: list[dict], autorizador_id: str
+) -> None:
+    """Bitácora, liquidación y enlace de sus movimientos como una sola unidad atómica."""
+
+    async def _en_transaccion(session):
+        await write_audit_event(
+            db,
+            actor_id=autorizador_id,
+            rol="admin_financiero",
+            accion=AccionAuditoria.LIQUIDACION_EMISION,
+            entidad="liquidaciones",
+            entidad_id=liquidacion["_id"],
+            resultado=ResultadoAuditoria.OK,
+            datos_posteriores={
+                "conductor_id": liquidacion["conductor_id"],
+                "saldo": liquidacion["saldo"],
+                "periodo_fin": liquidacion["periodo_fin"],
+            },
+            session=session,
+        )
+        await db.liquidaciones.insert_one(liquidacion, session=session)
+        await db.movimientos.update_many(
+            {"_id": {"$in": [m["_id"] for m in movs]}},
+            {"$set": {"liquidacion_id": liquidacion["_id"]}},
+            session=session,
+        )
+        return session
+
+    await with_transaction(get_mongo_client(), _en_transaccion)
+
+
 async def generar_liquidaciones(db: AsyncIOMotorDatabase, *, autorizador_id: str) -> dict:
     """CU-O11 pasos 1-2: al cierre del periodo, consolida por socio los
     viajes PAGADOS del periodo y emite la liquidación en EMITIDA. Pasos 3-4
@@ -507,37 +624,8 @@ async def generar_liquidaciones(db: AsyncIOMotorDatabase, *, autorizador_id: str
     ahora = datetime.now(UTC)
     periodo_inicio, periodo_fin = _periodo_cerrado_mas_reciente(ahora)
 
-    # Sin filtrar por `liquidacion_id` aquí a propósito para COMISION/NETO_SOCIO:
-    # si se filtrara, reintentar generar() para un periodo ya procesado no
-    # encontraría NADA (todos sus movimientos ya están enlazados) y el reporte
-    # `ya_existian` quedaría siempre vacío en un reintento — el chequeo de
-    # "¿ya existe?" de abajo, por conductor, es el que de verdad decide si se
-    # salta. Los AJUSTE pendientes se agregan aparte (ver docstring): no se
-    # filtran por `ts`, solo por no estar ya enlazados a una liquidación.
-    movimientos = await db.movimientos.find({"ts": {"$gte": periodo_inicio, "$lt": periodo_fin}}).to_list(
-        length=10000
-    )
-    ajustes_pendientes = await db.movimientos.find({"tipo": "AJUSTE", "liquidacion_id": None}).to_list(
-        length=10000
-    )
-    ids_ya_incluidos = {m["_id"] for m in movimientos}
-    movimientos += [m for m in ajustes_pendientes if m["_id"] not in ids_ya_incluidos]
-
-    if not movimientos:
-        return {"periodo_inicio": periodo_inicio, "periodo_fin": periodo_fin, "generadas": [], "ya_existian": []}
-
-    viaje_ids = list({m["viaje_id"] for m in movimientos})
-    viajes = await db.viajes.find({"_id": {"$in": viaje_ids}}).to_list(length=len(viaje_ids))
-    viaje_por_id = {v["_id"]: v for v in viajes}
-    pagos = await db.pagos.find({"viaje_id": {"$in": viaje_ids}}).to_list(length=len(viaje_ids))
-    pago_por_viaje = {p["viaje_id"]: p for p in pagos}
-
-    movs_por_conductor: dict[str, list[dict]] = {}
-    for m in movimientos:
-        viaje = viaje_por_id.get(m["viaje_id"])
-        if viaje is None or m["viaje_id"] not in pago_por_viaje:
-            continue
-        movs_por_conductor.setdefault(viaje["conductor_id"], []).append(m)
+    movimientos = await _movimientos_por_liquidar(db, periodo_inicio=periodo_inicio, periodo_fin=periodo_fin)
+    movs_por_conductor, pago_por_viaje = await _agrupar_movimientos_por_conductor(db, movimientos)
 
     ya_existian: list[str] = []
     generadas: list[dict] = []
@@ -550,56 +638,13 @@ async def generar_liquidaciones(db: AsyncIOMotorDatabase, *, autorizador_id: str
             ya_existian.append(conductor_id)
             continue
 
-        bruto = 0.0
-        comisiones = 0.0
-        neto = 0.0
-        detalle = []
-        # Solo los viajes con su propio COMISION/NETO_SOCIO en ESTE periodo
-        # entran al detalle por viaje / bruto — un AJUSTE puede apuntar a un
-        # viaje cuyo COMISION/NETO_SOCIO ya se liquidó en un periodo anterior
-        # (ver docstring), y ese viaje no debe re-sumar su `pago["monto"]`
-        # aquí de nuevo.
-        viajes_con_movimiento_principal = {
-            m["viaje_id"] for m in movs if m["tipo"] in ("COMISION", "NETO_SOCIO")
-        }
-        for viaje_id in viajes_con_movimiento_principal:
-            pago = pago_por_viaje[viaje_id]
-            movs_viaje = [m for m in movs if m["viaje_id"] == viaje_id]
-            comision_viaje = round(-sum(m["monto_firmado"] for m in movs_viaje if m["tipo"] == "COMISION"), 2)
-            neto_viaje = round(sum(m["monto_firmado"] for m in movs_viaje if m["tipo"] == "NETO_SOCIO"), 2)
-            bruto += pago["monto"]
-            comisiones += comision_viaje
-            neto += neto_viaje
-            detalle.append(
-                {
-                    "viaje_id": viaje_id,
-                    "metodo": pago["metodo"],
-                    "monto": pago["monto"],
-                    "comision": comision_viaje,
-                    "neto_socio": neto_viaje,
-                    "ts": max(m["ts"] for m in movs_viaje),
-                }
-            )
-
-        bruto = round(bruto, 2)
-        comisiones = round(comisiones, 2)
-        neto = round(neto, 2)
-        ajustes = round(sum(m["monto_firmado"] for m in movs if m["tipo"] == "AJUSTE"), 2)
-        saldo = round(ajustes - comisiones, 2)
-
-        liquidacion_id = str(uuid.uuid4())
         liquidacion = {
-            "_id": liquidacion_id,
+            "_id": str(uuid.uuid4()),
             "conductor_id": conductor_id,
             "periodo_inicio": periodo_inicio,
             "periodo_fin": periodo_fin,
             "estado": "EMITIDA",
-            "bruto": bruto,
-            "comisiones": comisiones,
-            "ajustes": ajustes,
-            "neto": neto,
-            "saldo": saldo,
-            "detalle": detalle,
+            **_calcular_montos_liquidacion(movs, pago_por_viaje),
             "ts_emision": ahora,
             "ts_aprobacion": None,
             "ts_pago": None,
@@ -608,32 +653,7 @@ async def generar_liquidaciones(db: AsyncIOMotorDatabase, *, autorizador_id: str
             "observacion_motivo": None,
             "observacion_ts": None,
         }
-
-        async def _en_transaccion(session, liquidacion=liquidacion, movs=movs):
-            await write_audit_event(
-                db,
-                actor_id=autorizador_id,
-                rol="admin_financiero",
-                accion=AccionAuditoria.LIQUIDACION_EMISION,
-                entidad="liquidaciones",
-                entidad_id=liquidacion["_id"],
-                resultado=ResultadoAuditoria.OK,
-                datos_posteriores={
-                    "conductor_id": liquidacion["conductor_id"],
-                    "saldo": liquidacion["saldo"],
-                    "periodo_fin": liquidacion["periodo_fin"],
-                },
-                session=session,
-            )
-            await db.liquidaciones.insert_one(liquidacion, session=session)
-            await db.movimientos.update_many(
-                {"_id": {"$in": [m["_id"] for m in movs]}},
-                {"$set": {"liquidacion_id": liquidacion["_id"]}},
-                session=session,
-            )
-            return session
-
-        await with_transaction(get_mongo_client(), _en_transaccion)
+        await _emitir_liquidacion(db, liquidacion=liquidacion, movs=movs, autorizador_id=autorizador_id)
         generadas.append(liquidacion)
 
     return {
