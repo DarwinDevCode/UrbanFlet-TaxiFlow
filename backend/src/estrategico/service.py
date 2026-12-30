@@ -22,6 +22,7 @@ estratégico con dominio dueño, va en el router de su dominio, no acá.
 from __future__ import annotations
 
 import logging
+from contextlib import closing
 
 from motor.motor_asyncio import AsyncIOMotorDatabase
 
@@ -144,14 +145,11 @@ def obtener_panel_rentabilidad(*, meses: int = 12) -> dict:
         aproximación: si el reparto por franja cambió mucho en el tiempo, los
         meses viejos lo reflejarán con el mix actual.
     """
-    client = get_clickhouse_client()
-    try:
+    with closing(get_clickhouse_client()) as client:
         margen_rpt = fetch_latest_snapshot(client, "rpt_margen_comision")
         costos = fetch_latest_snapshot(client, "rpt_costo_mantenimiento_vehiculo")
         asignacion = fetch_latest_snapshot(client, "rpt_tiempo_asignacion")
         flota = fetch_latest_snapshot(client, "rpt_flota_activa_franja")
-    finally:
-        client.close()
 
     share_demanda = _share_demanda_por_franja(asignacion)
     share_capacidad = _share_capacidad_por_franja(flota)

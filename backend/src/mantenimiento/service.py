@@ -15,13 +15,14 @@ introducido en Fase 1 para la cadena de aprobación de Captación.
 """
 
 import uuid
+from contextlib import closing
 from datetime import date, datetime, UTC
 
 from motor.motor_asyncio import AsyncIOMotorDatabase
 
 from src.core.audit import AccionAuditoria, ResultadoAuditoria, write_audit_event
 from src.core.agregacion_estrategica import agrupar, promedio_ponderado, ultimos_periodos, variacion_pct
-from src.core.db_clickhouse import fetch_latest_snapshot, get_clickhouse_client
+from src.core.db_clickhouse import fetch_latest_snapshot, get_clickhouse_client, read_latest_snapshot
 from src.core.db_mongo import get_mongo_client
 from src.core.db_transaction import with_transaction
 from src.core.exceptions import DomainError
@@ -472,11 +473,7 @@ async def listar_vehiculos_retirados(db: AsyncIOMotorDatabase) -> list[dict]:
 
 def obtener_cumplimiento_plan_preventivo() -> list[dict]:
     """Informe compuesto (ClickHouse) del panel táctico -- CU-T04/OT7.1."""
-    client = get_clickhouse_client()
-    try:
-        filas = fetch_latest_snapshot(client, "rpt_cumplimiento_plan_preventivo")
-    finally:
-        client.close()
+    filas = read_latest_snapshot("rpt_cumplimiento_plan_preventivo")
     return sorted(filas, key=lambda f: f["periodo"])
 
 
@@ -488,11 +485,7 @@ async def obtener_costo_mantenimiento_top(db: AsyncIOMotorDatabase, *, top: int 
     se toman los `top` de mayor costo. `rpt_costo_mantenimiento_vehiculo` no
     tiene la placa (solo `vehiculo_id`, dimensión Gold) -- se resuelve acá
     mismo con un solo `$in` a Mongo, igual patrón que `obtener_placas_vehiculos`."""
-    client = get_clickhouse_client()
-    try:
-        filas = fetch_latest_snapshot(client, "rpt_costo_mantenimiento_vehiculo")
-    finally:
-        client.close()
+    filas = read_latest_snapshot("rpt_costo_mantenimiento_vehiculo")
 
     acumulado: dict[str, dict] = {}
     for fila in filas:
@@ -540,12 +533,9 @@ async def obtener_panel_estado_costo_flota(
     mismo patrón ya aceptado en `obtener_costo_mantenimiento_top` del nivel
     táctico.
     """
-    client = get_clickhouse_client()
-    try:
+    with closing(get_clickhouse_client()) as client:
         preventivo = fetch_latest_snapshot(client, "rpt_cumplimiento_plan_preventivo")
         costos = fetch_latest_snapshot(client, "rpt_costo_mantenimiento_vehiculo")
-    finally:
-        client.close()
 
     periodos = ultimos_periodos([f["periodo"] for f in preventivo] + [f["periodo"] for f in costos], meses)
     periodos_set = set(periodos)

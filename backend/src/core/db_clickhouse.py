@@ -9,6 +9,8 @@ propias tablas `rpt_*` para sus dashboards tácticos, no solo `plataforma`.
 
 from __future__ import annotations
 
+from contextlib import closing
+
 import clickhouse_connect
 
 from src.core.config import get_settings
@@ -16,8 +18,15 @@ from src.core.config import get_settings
 
 def get_clickhouse_client():
     settings = get_settings()
+    # Usuario/contraseña desde Settings: en docker-compose.yml (demo) van vacíos
+    # y ClickHouse acepta `default` sin contraseña; en docker-compose.prod.yml
+    # el servidor exige contraseña (CLICKHOUSE_PASSWORD).
     return clickhouse_connect.get_client(
-        host=settings.clickhouse_host, port=settings.clickhouse_port, database=settings.clickhouse_db
+        host=settings.clickhouse_host,
+        port=settings.clickhouse_port,
+        database=settings.clickhouse_db,
+        username=settings.clickhouse_user,
+        password=settings.clickhouse_password,
     )
 
 
@@ -49,6 +58,15 @@ def fetch_latest_snapshot(client, tabla: str) -> list[dict]:
         if "fecha_datos" in fila and hasattr(fila["fecha_datos"], "isoformat"):
             fila["fecha_datos"] = fila["fecha_datos"].isoformat()
     return filas
+
+
+def read_latest_snapshot(tabla: str) -> list[dict]:
+    """`fetch_latest_snapshot` para informes que leen una sola tabla: abre y cierra la conexión.
+
+    Los que combinan varias tablas usan `closing(get_clickhouse_client())` para
+    hacer todas sus lecturas con la misma conexión."""
+    with closing(get_clickhouse_client()) as client:
+        return fetch_latest_snapshot(client, tabla)
 
 
 def fetch_snapshot_history(client, tabla: str, limite_dias: int = 6) -> list[dict]:

@@ -31,7 +31,7 @@ from typing import Any
 from motor.motor_asyncio import AsyncIOMotorDatabase
 
 from src.core.audit import AccionAuditoria, ResultadoAuditoria, write_audit_event
-from src.core.db_clickhouse import fetch_latest_snapshot, get_clickhouse_client
+from src.core.db_clickhouse import read_latest_snapshot
 from src.core.db_redis import get_redis
 from src.core.exceptions import DomainError
 from src.core.geo import distancia_km
@@ -345,9 +345,5 @@ def obtener_flota_activa_franja() -> list[dict]:
     horaria de `dag_flota_gold`). Nunca calcula el % en vivo -- ese es el rol
     de `listar_estado_flota` (informe simple); este es estrictamente el dato
     ya agregado y publicado (CU-O16 paso 3)."""
-    client = get_clickhouse_client()
-    try:
-        filas = fetch_latest_snapshot(client, "rpt_flota_activa_franja")
-    finally:
-        client.close()
+    filas = read_latest_snapshot("rpt_flota_activa_franja")
     return sorted(filas, key=lambda f: f["franja"])

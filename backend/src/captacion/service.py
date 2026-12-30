@@ -11,6 +11,7 @@ llamada — para que el próximo módulo (Fase 2) no tenga que adivinar el patr�
 """
 
 import uuid
+from contextlib import closing
 from datetime import datetime, UTC
 
 from motor.motor_asyncio import AsyncIOMotorDatabase
@@ -19,7 +20,12 @@ from src.auth import service as auth_service
 from src.captacion import schemas
 from src.core.audit import AccionAuditoria, ResultadoAuditoria, write_audit_event
 from src.core.agregacion_estrategica import agrupar, promedio_ponderado, ultimos_periodos, variacion_pct
-from src.core.db_clickhouse import fetch_latest_snapshot, fetch_snapshot_history, get_clickhouse_client
+from src.core.db_clickhouse import (
+    fetch_latest_snapshot,
+    fetch_snapshot_history,
+    get_clickhouse_client,
+    read_latest_snapshot,
+)
 from src.core.db_mongo import get_mongo_client
 from src.core.db_transaction import with_transaction
 from src.core.exceptions import DomainError
@@ -503,21 +509,13 @@ async def listar_referidos_pendientes(db: AsyncIOMotorDatabase) -> list[dict]:
 
 def obtener_conversion_captacion() -> list[dict]:
     """Informe compuesto (ClickHouse) del panel táctico -- CU-T01/OT1.1."""
-    client = get_clickhouse_client()
-    try:
-        filas = fetch_latest_snapshot(client, "rpt_conversion_captacion")
-    finally:
-        client.close()
+    filas = read_latest_snapshot("rpt_conversion_captacion")
     return sorted(filas, key=lambda f: (f["periodo"], f["canal"]))
 
 
 def obtener_altas_retencion_canal() -> list[dict]:
     """Informe compuesto (ClickHouse) del panel táctico -- CU-T02/OT1.2."""
-    client = get_clickhouse_client()
-    try:
-        filas = fetch_latest_snapshot(client, "rpt_altas_retencion_canal")
-    finally:
-        client.close()
+    filas = read_latest_snapshot("rpt_altas_retencion_canal")
     return sorted(filas, key=lambda f: (f["periodo"], f["canal"]))
 
 
@@ -555,14 +553,11 @@ def obtener_panel_crecimiento(*, meses: int = 12, cortes: int = 12) -> dict:
        Sección 2 (agregar sobre `rpt_*`, no sobre los hechos Gold). Se
        devuelve `None` en vez de un número que parecería demanda sin serlo.
     """
-    client = get_clickhouse_client()
-    try:
+    with closing(get_clickhouse_client()) as client:
         conversion = fetch_latest_snapshot(client, "rpt_conversion_captacion")
         altas = fetch_latest_snapshot(client, "rpt_altas_retencion_canal")
         onboarding = fetch_latest_snapshot(client, "rpt_conversion_onboarding")
         onboarding_hist = fetch_snapshot_history(client, "rpt_conversion_onboarding", limite_dias=cortes)
-    finally:
-        client.close()
 
     periodos = ultimos_periodos(
         [f["periodo"] for f in conversion] + [f["periodo"] for f in altas], meses

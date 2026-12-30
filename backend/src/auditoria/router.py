@@ -5,7 +5,7 @@ from motor.motor_asyncio import AsyncIOMotorDatabase
 
 from src.auditoria import schemas, service
 from src.core.audit import ACCIONES_ADMINISTRATIVAS
-from src.core.db_clickhouse import fetch_latest_snapshot, get_clickhouse_client
+from src.core.db_clickhouse import read_latest_snapshot
 from src.core.db_mongo import get_database
 from src.core.rbac import require_roles
 
@@ -80,11 +80,7 @@ async def listar_eventos(
 async def obtener_uso_integraciones(
     _actor=Depends(_puede_leer_bitacora),
 ):
-    client = get_clickhouse_client()
-    try:
-        filas = fetch_latest_snapshot(client, "rpt_uso_integraciones")
-    finally:
-        client.close()
+    filas = read_latest_snapshot("rpt_uso_integraciones")
     filas.sort(key=lambda f: f["conteo"], reverse=True)
     return [schemas.UsoIntegracionOut(**f) for f in filas]
 

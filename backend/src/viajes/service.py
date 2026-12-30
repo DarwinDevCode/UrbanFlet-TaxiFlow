@@ -12,6 +12,7 @@ Cortes de alcance explícitos en este slice:
 """
 
 import uuid
+from contextlib import closing
 from datetime import UTC, datetime, timedelta
 from zoneinfo import ZoneInfo
 
@@ -21,7 +22,12 @@ from motor.motor_asyncio import AsyncIOMotorDatabase
 from src.core.audit import AccionAuditoria, ResultadoAuditoria, write_audit_event
 from src.core.config import get_settings
 from src.core.agregacion_estrategica import agrupar, promedio_ponderado, ultimos_periodos, variacion_pct
-from src.core.db_clickhouse import fetch_latest_snapshot, fetch_snapshot_history, get_clickhouse_client
+from src.core.db_clickhouse import (
+    fetch_latest_snapshot,
+    fetch_snapshot_history,
+    get_clickhouse_client,
+    read_latest_snapshot,
+)
 from src.core.exceptions import DomainError
 from src.core.geo import distancia_km
 from src.core.tiempo import como_utc
@@ -455,21 +461,13 @@ async def listar_sin_conductor_y_cancelados_hoy(db: AsyncIOMotorDatabase) -> lis
 
 def obtener_tiempo_asignacion() -> list[dict]:
     """Informe compuesto (ClickHouse) -- `rpt_tiempo_asignacion` (CU-T07/OT4.1)."""
-    client = get_clickhouse_client()
-    try:
-        filas = fetch_latest_snapshot(client, "rpt_tiempo_asignacion")
-    finally:
-        client.close()
+    filas = read_latest_snapshot("rpt_tiempo_asignacion")
     return sorted(filas, key=lambda f: (f["zona_origen_id"], f["franja"]))
 
 
 def obtener_tasa_cancelacion() -> list[dict]:
     """Informe compuesto (ClickHouse) -- `rpt_tasa_cancelacion` (CU-T08/OT4.2)."""
-    client = get_clickhouse_client()
-    try:
-        filas = fetch_latest_snapshot(client, "rpt_tasa_cancelacion")
-    finally:
-        client.close()
+    filas = read_latest_snapshot("rpt_tasa_cancelacion")
     return sorted(filas, key=lambda f: (f["periodo"], f["zona_origen_id"]))
 
 
@@ -512,15 +510,12 @@ def obtener_panel_confiabilidad(*, meses: int = 6, cortes: int = 12) -> dict:
        franja (un join daría 100% de nulos); se devuelven como dos listas
        separadas, cada una con su propia taxonomía.
     """
-    client = get_clickhouse_client()
-    try:
+    with closing(get_clickhouse_client()) as client:
         asignacion = fetch_latest_snapshot(client, "rpt_tiempo_asignacion")
         cancelacion = fetch_latest_snapshot(client, "rpt_tasa_cancelacion")
         flota = fetch_latest_snapshot(client, "rpt_flota_activa_franja")
         asignacion_hist = fetch_snapshot_history(client, "rpt_tiempo_asignacion", limite_dias=cortes)
         flota_hist = fetch_snapshot_history(client, "rpt_flota_activa_franja", limite_dias=cortes)
-    finally:
-        client.close()
 
     # --- KPIs del último corte -------------------------------------------
     segundos_promedio = promedio_ponderado(asignacion, "segundos_promedio", "total_registros")

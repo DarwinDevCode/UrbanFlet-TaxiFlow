@@ -13,13 +13,19 @@ bandera es independiente de `vehiculo.estado_habilitacion` (esa es la
 bandera de Mantenimiento, CU-O12/O13).
 """
 
+from contextlib import closing
 from datetime import date, datetime, timedelta, UTC
 
 from motor.motor_asyncio import AsyncIOMotorDatabase
 
 from src.core.audit import AccionAuditoria, ResultadoAuditoria, write_audit_event
 from src.core.agregacion_estrategica import agrupar, promedio_ponderado, variacion_pct
-from src.core.db_clickhouse import fetch_latest_snapshot, fetch_snapshot_history, get_clickhouse_client
+from src.core.db_clickhouse import (
+    fetch_latest_snapshot,
+    fetch_snapshot_history,
+    get_clickhouse_client,
+    read_latest_snapshot,
+)
 from src.core.db_mongo import get_mongo_client
 from src.core.db_transaction import with_transaction
 from src.core.exceptions import DomainError
@@ -303,11 +309,7 @@ async def listar_documentos_vencidos_y_por_vencer(db: AsyncIOMotorDatabase, *, d
 
 def obtener_documentacion_vigente() -> list[dict]:
     """Informe compuesto (ClickHouse) del panel táctico -- último corte publicado, por tipo."""
-    client = get_clickhouse_client()
-    try:
-        filas = fetch_latest_snapshot(client, "rpt_documentacion_vigente")
-    finally:
-        client.close()
+    filas = read_latest_snapshot("rpt_documentacion_vigente")
     return sorted(filas, key=lambda f: f["tipo"])
 
 
@@ -318,11 +320,8 @@ def obtener_documentacion_tendencia(*, dias: int = 30) -> list[dict]:
     corte por cada `fecha_datos` en que corrió `dag_cumplimiento_gold`, así
     que la tendencia se lee directo del historial ya publicado -- sin tabla
     nueva, sin cambios al DAG."""
-    client = get_clickhouse_client()
-    try:
+    with closing(get_clickhouse_client()) as client:
         filas = fetch_snapshot_history(client, "rpt_documentacion_vigente", limite_dias=dias)
-    finally:
-        client.close()
     return sorted(filas, key=lambda f: (f["fecha_datos"], f["tipo"]))
 
 
@@ -346,12 +345,9 @@ def obtener_panel_cumplimiento_normativo(*, cortes: int = 12) -> dict:
     porcentaje y el total, no el conteo de vencidos -- calcularlo acá es
     aritmética sobre el dato publicado, no una consulta nueva a Mongo.
     """
-    client = get_clickhouse_client()
-    try:
+    with closing(get_clickhouse_client()) as client:
         actual = fetch_latest_snapshot(client, "rpt_documentacion_vigente")
         historial = fetch_snapshot_history(client, "rpt_documentacion_vigente", limite_dias=cortes)
-    finally:
-        client.close()
 
     def _vencidos(filas: list[dict]) -> int:
         return round(sum(f["total_registros"] * (1 - f["pct_vigente"]) for f in filas))
