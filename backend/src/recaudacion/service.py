@@ -961,6 +961,58 @@ def obtener_margen_comision() -> list[dict]:
 # ---------------------------------------------------------------------------
 
 
+def _tendencia_conciliacion(discrepancias: list[dict], periodos: list[str]) -> list[dict]:
+    por_periodo = agrupar(discrepancias, "periodo")
+    return [
+        {
+            "periodo": periodo,
+            "pct_conciliado": promedio_ponderado(por_periodo[periodo], "pct_conciliado", "total_registros") or 0.0,
+            "pct_discrepancia": promedio_ponderado(por_periodo[periodo], "pct_discrepancia", "total_registros") or 0.0,
+            "total_registros": sum(f["total_registros"] for f in por_periodo[periodo]),
+        }
+        for periodo in periodos
+        if periodo in por_periodo
+    ]
+
+
+def _resumir_margen_periodo(periodo: str, filas: list[dict]) -> dict:
+    # Sin recaudación en el periodo no hay peso con qué ponderar: se cae a la media simple.
+    margen = promedio_ponderado(filas, "margen", "bruto_total") or sum(f["margen"] for f in filas) / len(filas)
+    return {
+        "periodo": periodo,
+        "margen": round(margen, 4),
+        "bruto_total": round(sum(f["bruto_total"] for f in filas), 2),
+        "comisiones_total": round(sum(f["comisiones_total"] for f in filas), 2),
+    }
+
+
+def _tendencia_margen(margen: list[dict], periodos: list[str]) -> list[dict]:
+    por_periodo = agrupar(margen, "periodo")
+    return [_resumir_margen_periodo(p, por_periodo[p]) for p in periodos if p in por_periodo]
+
+
+def _comparacion_interanual(discrepancias: list[dict]) -> list[dict]:
+    """Conciliación por año, o `[]` si no hay al menos 2 años que comparar."""
+    por_anio = agrupar(discrepancias, lambda f: f["periodo"][:4])
+    if len(por_anio) < 2:
+        return []
+    return [
+        {
+            "anio": anio,
+            "pct_conciliado": promedio_ponderado(filas, "pct_conciliado", "total_registros") or 0.0,
+            "total_registros": sum(f["total_registros"] for f in filas),
+        }
+        for anio, filas in sorted(por_anio.items())
+    ]
+
+
+def _valor_y_variacion(tendencia: list[dict], campo: str) -> tuple[float | None, float | None]:
+    """Valor del último periodo y su variación respecto del anterior."""
+    actual = tendencia[-1][campo] if tendencia else None
+    previo = tendencia[-2][campo] if len(tendencia) > 1 else None
+    return actual, variacion_pct(actual, previo)
+
+
 def obtener_panel_integridad_financiera(*, meses: int = 12) -> dict:
     """Segunda capa de agregación sobre `rpt_tasa_discrepancias` +
     `rpt_margen_comision`, sin tabla nueva.
@@ -988,101 +1040,43 @@ def obtener_panel_integridad_financiera(*, meses: int = 12) -> dict:
     for fila in discrepancias:
         fila["periodo"] = str(fila["fecha_periodo"])[:7]
 
-    periodos = ultimos_periodos(
-        [f["periodo"] for f in discrepancias] + [f["periodo"] for f in margen], meses
-    )
-    periodos_set = set(periodos)
+    periodos = ultimos_periodos([f["periodo"] for f in discrepancias + margen], meses)
+    discrepancias = [f for f in discrepancias if f["periodo"] in periodos]
 
-    por_periodo_disc = agrupar([f for f in discrepancias if f["periodo"] in periodos_set], "periodo")
-    tendencia_conciliacion = [
-        {
-            "periodo": periodo,
-            "pct_conciliado": promedio_ponderado(por_periodo_disc[periodo], "pct_conciliado", "total_registros")
-            or 0.0,
-            "pct_discrepancia": promedio_ponderado(
-                por_periodo_disc[periodo], "pct_discrepancia", "total_registros"
-            )
-            or 0.0,
-            "total_registros": sum(f["total_registros"] for f in por_periodo_disc[periodo]),
-        }
-        for periodo in periodos
-        if periodo in por_periodo_disc
-    ]
-
-    por_periodo_margen = agrupar([f for f in margen if f["periodo"] in periodos_set], "periodo")
-    tendencia_margen = [
-        {
-            "periodo": periodo,
-            "margen": round(
-                promedio_ponderado(por_periodo_margen[periodo], "margen", "bruto_total")
-                or (sum(f["margen"] for f in por_periodo_margen[periodo]) / len(por_periodo_margen[periodo])),
-                4,
-            ),
-            "bruto_total": round(sum(f["bruto_total"] for f in por_periodo_margen[periodo]), 2),
-            "comisiones_total": round(sum(f["comisiones_total"] for f in por_periodo_margen[periodo]), 2),
-        }
-        for periodo in periodos
-        if periodo in por_periodo_margen
-    ]
-
-    conc_actual = tendencia_conciliacion[-1]["pct_conciliado"] if tendencia_conciliacion else None
-    conc_previo = tendencia_conciliacion[-2]["pct_conciliado"] if len(tendencia_conciliacion) > 1 else None
-    disc_actual = tendencia_conciliacion[-1]["pct_discrepancia"] if tendencia_conciliacion else None
-    disc_previo = tendencia_conciliacion[-2]["pct_discrepancia"] if len(tendencia_conciliacion) > 1 else None
-    # Tier 1, punto 6 (H-T5): `pct_conciliado`/`pct_discrepancia` son promedios
-    # ponderados por `total_registros` -- ambos salen de la MISMA fila
-    # (`tendencia_conciliacion[-2]`), así que comparten el mismo n real.
-    registros_previos_conciliacion = (
-        tendencia_conciliacion[-2]["total_registros"] if len(tendencia_conciliacion) > 1 else None
-    )
-
-    # Tabla: periodos con discrepancia relevante (> 0), del más alto al más bajo.
-    periodos_con_discrepancia = sorted(
-        (p for p in tendencia_conciliacion if p["pct_discrepancia"] > 0),
-        key=lambda p: p["pct_discrepancia"],
-        reverse=True,
-    )
-
-    # Comparación interanual (solo si hay 2+ años reales).
-    por_anio = agrupar(
-        [f for f in discrepancias if f["periodo"] in periodos_set], lambda f: f["periodo"][:4]
-    )
-    interanual = [
-        {
-            "anio": anio,
-            "pct_conciliado": promedio_ponderado(filas, "pct_conciliado", "total_registros") or 0.0,
-            "total_registros": sum(f["total_registros"] for f in filas),
-        }
-        for anio, filas in sorted(por_anio.items())
-    ]
-    if len(interanual) < 2:
-        interanual = []
+    tendencia_conciliacion = _tendencia_conciliacion(discrepancias, periodos)
+    tendencia_margen = _tendencia_margen(margen, periodos)
+    interanual = _comparacion_interanual(discrepancias)
+    pct_conciliado, variacion_conciliado = _valor_y_variacion(tendencia_conciliacion, "pct_conciliado")
+    tasa_discrepancias, variacion_discrepancias = _valor_y_variacion(tendencia_conciliacion, "pct_discrepancia")
+    # Los dos porcentajes salen de la misma fila, así que comparten el mismo n.
+    registros_previos = tendencia_conciliacion[-2]["total_registros"] if len(tendencia_conciliacion) > 1 else None
 
     return {
         "kpis": {
-            "pct_conciliado": conc_actual,
-            "variacion_conciliado_pct": variacion_pct(conc_actual, conc_previo),
-            "tasa_discrepancias": disc_actual,
-            "variacion_discrepancias_pct": variacion_pct(disc_actual, disc_previo),
-            # Cierre Tier 1-2, punto 2.3 (C5): antes era una media aritmética
-            # simple entre periodos -- un mes con 3 liquidaciones pesaba igual
-            # que uno con 300. `promedio_ponderado` por `bruto_total` (ya
-            # usado más arriba para construir cada punto de `tendencia_margen`
-            # a nivel de fila individual) le da a cada mes el peso real de su
-            # volumen recaudado.
+            "pct_conciliado": pct_conciliado,
+            "variacion_conciliado_pct": variacion_conciliado,
+            "tasa_discrepancias": tasa_discrepancias,
+            "variacion_discrepancias_pct": variacion_discrepancias,
+            # Ponderado por lo recaudado: un mes con 3 liquidaciones no debe
+            # pesar igual que uno con 300.
             "margen_comision_promedio": promedio_ponderado(tendencia_margen, "margen", "bruto_total"),
         },
         "tendencia_conciliacion": tendencia_conciliacion,
         "tendencia_margen": tendencia_margen,
-        "periodos_con_discrepancia": periodos_con_discrepancia,
+        # Periodos con discrepancia relevante (> 0), del más alto al más bajo.
+        "periodos_con_discrepancia": sorted(
+            (p for p in tendencia_conciliacion if p["pct_discrepancia"] > 0),
+            key=lambda p: p["pct_discrepancia"],
+            reverse=True,
+        ),
         "interanual": interanual,
         "metadata": {
             "meses": meses,
             "interanual_disponible": bool(interanual),
             "dataset_mixto": len({p[:4] for p in periodos}) > 1,
             "registros_previos": {
-                "variacion_conciliado_pct": registros_previos_conciliacion,
-                "variacion_discrepancias_pct": registros_previos_conciliacion,
+                "variacion_conciliado_pct": registros_previos,
+                "variacion_discrepancias_pct": registros_previos,
             },
             "fuentes": ["rpt_tasa_discrepancias", "rpt_margen_comision"],
         },
