@@ -16,6 +16,8 @@ import {
   trayectoViaje,
   useSwr,
   type ModoPanel,
+  finDelDia,
+  inicioDelDia,
 } from "@urbanflet/shared-ui";
 import { useState } from "react";
 
@@ -96,8 +98,8 @@ export function SeccionHistorialGlobal() {
     const params = new URLSearchParams();
     if (filtroEstado) params.set("estado", filtroEstado);
     if (filtroTexto) params.set("texto", filtroTexto);
-    if (desde) params.set("desde", new Date(desde).toISOString());
-    if (hasta) params.set("hasta", new Date(hasta).toISOString());
+    if (desde) params.set("desde", inicioDelDia(desde));
+    if (hasta) params.set("hasta", finDelDia(hasta));
     params.set("limite", String(pageSize));
     params.set("pagina", String(page + 1));
     return `${RECURSO_HISTORIAL_GLOBAL}?${params.toString()}`;

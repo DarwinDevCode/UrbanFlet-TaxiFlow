@@ -10,7 +10,9 @@ def get_mongo_client() -> AsyncIOMotorClient:
     if _client is None:
         # w="majority" a nivel de conexión: sostiene el contrato de write-ahead
         # de la bitácora (CU-O17) sin depender de una opción por-llamada.
-        _client = AsyncIOMotorClient(get_settings().mongo_uri, w="majority")
+        # tz_aware: las fechas se leen con zona UTC y así llegan a los portales;
+        # sin zona, el navegador las toma como hora local (5 horas de diferencia).
+        _client = AsyncIOMotorClient(get_settings().mongo_uri, w="majority", tz_aware=True)
     return _client
 
 

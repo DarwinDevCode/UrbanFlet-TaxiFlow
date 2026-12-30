@@ -19,7 +19,7 @@ def _reset_backing_stores(monkeypatch):
     (no en Mongo, que sí se resetea arriba) y "contamina" un test posterior
     que depende de que ese parámetro NO exista — un caso real encontrado al
     escribir tests/recaudacion/test_pago.py."""
-    mock_client = AsyncMongoMockClient()
+    mock_client = AsyncMongoMockClient(tz_aware=True)
     monkeypatch.setattr(db_mongo, "_client", mock_client)
 
     fake_redis = fakeredis.aioredis.FakeRedis(decode_responses=True)

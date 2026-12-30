@@ -12,6 +12,7 @@ import {
   TextField,
   TrendLineChart,
   useSwr,
+  diaLocal,
 } from "@urbanflet/shared-ui";
 import { useMemo, useState } from "react";
 
@@ -93,7 +94,7 @@ export function PanelConciliacion() {
   const discrepanciasFiltradas = useMemo(() => {
     return bandeja.discrepancias.filter((p) => {
       if (filtroMetodo && p.metodo !== filtroMetodo) return false;
-      const fecha = p.ts_registro.slice(0, 10);
+      const fecha = diaLocal(p.ts_registro);
       if (filtroDesde && fecha < filtroDesde) return false;
       if (filtroHasta && fecha > filtroHasta) return false;
       return true;
@@ -101,7 +102,7 @@ export function PanelConciliacion() {
   }, [bandeja.discrepancias, filtroMetodo, filtroDesde, filtroHasta]);
   const sinPagoFiltrados = useMemo(() => {
     return bandeja.viajes_sin_pago.filter((v) => {
-      const fecha = v.ts_fin.slice(0, 10);
+      const fecha = diaLocal(v.ts_fin);
       if (filtroDesde && fecha < filtroDesde) return false;
       if (filtroHasta && fecha > filtroHasta) return false;
       return true;

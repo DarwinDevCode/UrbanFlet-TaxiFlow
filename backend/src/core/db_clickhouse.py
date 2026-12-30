@@ -12,6 +12,7 @@ from __future__ import annotations
 import clickhouse_connect
 
 from src.core.config import get_settings
+from src.core.tiempo import como_utc
 
 
 def get_clickhouse_client():
@@ -45,7 +46,7 @@ def fetch_latest_snapshot(client, tabla: str) -> list[dict]:
     filas = [dict(zip(resultado.column_names, fila, strict=True)) for fila in resultado.result_rows]
     for fila in filas:
         if "actualizado_en" in fila:
-            fila["actualizado_en"] = fila["actualizado_en"].isoformat()
+            fila["actualizado_en"] = como_utc(fila["actualizado_en"]).isoformat()
         if "fecha_datos" in fila and hasattr(fila["fecha_datos"], "isoformat"):
             fila["fecha_datos"] = fila["fecha_datos"].isoformat()
     return filas
@@ -84,7 +85,7 @@ def fetch_snapshot_history(client, tabla: str, limite_dias: int = 6) -> list[dic
     filas = [dict(zip(resultado.column_names, fila, strict=True)) for fila in resultado.result_rows]
     for fila in filas:
         if "actualizado_en" in fila:
-            fila["actualizado_en"] = fila["actualizado_en"].isoformat()
+            fila["actualizado_en"] = como_utc(fila["actualizado_en"]).isoformat()
         if "fecha_datos" in fila and hasattr(fila["fecha_datos"], "isoformat"):
             fila["fecha_datos"] = fila["fecha_datos"].isoformat()
     return filas

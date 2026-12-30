@@ -30,6 +30,7 @@ from datetime import date
 
 from src.core.agregacion_estrategica import agrupar, variacion_pct
 from src.core.db_clickhouse import fetch_latest_snapshot, fetch_snapshot_history, get_clickhouse_client
+from src.core.tiempo import como_utc
 
 # (id_informe, nombre_visible, tabla)
 _CATALOGO: list[tuple[str, str, str]] = [
@@ -66,7 +67,7 @@ def _snapshot_informe(client, id_informe: str, nombre: str, tabla: str) -> dict:
     for fila in filas:
         fila.pop("fecha_datos", None)
         if "actualizado_en" in fila:
-            fila["actualizado_en"] = fila["actualizado_en"].isoformat()
+            fila["actualizado_en"] = como_utc(fila["actualizado_en"]).isoformat()
 
     # Excepción justificada en la auditoría de orden de tablas: acá NO aplica
     # "más reciente primero" -- la consulta filtra por UN `actualizado_en`
@@ -124,6 +125,9 @@ def listar_corridas(*, dominio: str | None = None, fecha_logica: date | None = N
         for fila in filas:
             extraidos = fila["registros_extraidos"]
             fila["pct_cuarentena"] = fila["registros_cuarentena"] / extraidos if extraidos > 0 else 0.0
+            fila["iniciado_en"] = como_utc(fila["iniciado_en"])
+            if fila["finalizado_en"] is not None:
+                fila["finalizado_en"] = como_utc(fila["finalizado_en"])
         return filas
     finally:
         client.close()

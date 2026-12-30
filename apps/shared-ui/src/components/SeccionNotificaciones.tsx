@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { useAuth } from "../auth/AuthProvider";
 import { apiFetch } from "../api/client";
+import { finDelDia, inicioDelDia } from "../fechas";
 import { invalidateSwrPrefix, useSwr } from "../api/swrCache";
 import { camposLegibles, ETIQUETA_POR_TIPO, etiquetaNotificacion, type NotificacionOut } from "../notificacionesCatalogo";
 import { Badge } from "./Badge";
@@ -69,8 +70,8 @@ export function SeccionNotificaciones({ tiposRelevantes, resolverAccionRapida }:
     params.set("limite", "100");
     if (filtroTipo) params.set("tipo", filtroTipo);
     if (filtroLeida) params.set("leida", filtroLeida);
-    if (filtroDesde) params.set("desde", new Date(filtroDesde).toISOString());
-    if (filtroHasta) params.set("hasta", new Date(filtroHasta + "T23:59:59").toISOString());
+    if (filtroDesde) params.set("desde", inicioDelDia(filtroDesde));
+    if (filtroHasta) params.set("hasta", finDelDia(filtroHasta));
     return params.toString();
   }, [filtroTipo, filtroLeida, filtroDesde, filtroHasta]);
 

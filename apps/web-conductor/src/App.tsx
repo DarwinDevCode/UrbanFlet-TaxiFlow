@@ -37,6 +37,8 @@ import {
   type DesgloseTarifaValores,
   type PreguntaFrecuente,
   FileField,
+  finDelDia,
+  inicioDelDia,
 } from "@urbanflet/shared-ui";
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { DriverMap } from "./DriverMap";
@@ -1677,8 +1679,8 @@ function HistorialView({ onVolver }: { onVolver: () => void }) {
     // CU-O14 paso 2: rango de fechas — el backend espera datetimes ISO en
     // desde/hasta; a partir de un <input type="date"> (YYYY-MM-DD) se arma
     // el inicio y el fin del día para no perder ninguno de los dos extremos.
-    if (desde) params.set("desde", `${desde}T00:00:00`);
-    if (hasta) params.set("hasta", `${hasta}T23:59:59`);
+    if (desde) params.set("desde", inicioDelDia(desde));
+    if (hasta) params.set("hasta", finDelDia(hasta));
     apiFetch<{ viajes: HistorialItem[]; total: number }>(`/viajes?${params}`)
       .then((r) => {
         setItems(r.viajes);

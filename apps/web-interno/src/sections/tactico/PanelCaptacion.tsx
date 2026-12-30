@@ -12,6 +12,7 @@ import {
   TextField,
   TrendLineChart,
   useSwr,
+  diaLocal,
 } from "@urbanflet/shared-ui";
 import { useMemo, useState } from "react";
 
@@ -128,7 +129,7 @@ export function PanelCaptacion() {
   const pendientesFiltrados = useMemo(() => {
     return pendientes.filter((s) => {
       if (filtroCanal && s.canal !== filtroCanal) return false;
-      const fecha = s.fecha_envio?.slice(0, 10);
+      const fecha = s.fecha_envio && diaLocal(s.fecha_envio);
       if (filtroDesde && (!fecha || fecha < filtroDesde)) return false;
       if (filtroHasta && (!fecha || fecha > filtroHasta)) return false;
       return true;
@@ -138,7 +139,7 @@ export function PanelCaptacion() {
   const referidosFiltrados = useMemo(() => {
     return referidos.filter((r) => {
       if (filtroCanal && r.canal !== filtroCanal) return false;
-      const fecha = r.fecha_referido.slice(0, 10);
+      const fecha = diaLocal(r.fecha_referido);
       if (filtroDesde && fecha < filtroDesde) return false;
       if (filtroHasta && fecha > filtroHasta) return false;
       return true;
