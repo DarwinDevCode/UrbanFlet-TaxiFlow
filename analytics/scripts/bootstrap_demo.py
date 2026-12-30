@@ -15,9 +15,12 @@ scheduler y sin el TriggerDagRunOperator. Al final se corre una vez cada
 tarea de `dag_publicar_indicadores` (publica los `rpt_*`) y se despausan
 los DAGs para que el scheduler siga con la operación diaria normal.
 
-Idempotente: si `corridas` (ClickHouse) ya tiene filas, no hace nada.
+Idempotente: si `corridas` (ClickHouse) ya tiene filas, no hace nada, salvo
+que se indiquen los DAGs que se quieren volver a procesar (p. ej. después de
+asignar zonas a los viajes antiguos).
 
-Uso (dentro de un contenedor de Airflow): python /opt/airflow/scripts/bootstrap_demo.py
+Uso (dentro de un contenedor de Airflow):
+    python /opt/airflow/scripts/bootstrap_demo.py [dag_viajes_core ...]
 """
 
 from __future__ import annotations
@@ -80,6 +83,7 @@ def _ejecutar(dag, ds: str) -> None:
 
 
 def main() -> None:
+    pedidos = sys.argv[1:]
     # Base y tablas Gold (idempotente, CREATE ... IF NOT EXISTS): en un
     # ClickHouse recién creado `urbanflet_gold` todavía no existe.
     medallion.ensure_schema()
@@ -88,7 +92,7 @@ def main() -> None:
         ya = cliente.query("SELECT count() FROM corridas").result_rows[0][0]
     except Exception:  # noqa: BLE001 -- la tabla aún no existe
         ya = 0
-    if ya:
+    if ya and not pedidos:
         print(f"La capa Gold ya tiene {ya} corridas registradas; bootstrap omitido.")
         return
 
@@ -99,7 +103,7 @@ def main() -> None:
 
     hoy = date.today()
     inicio = time.monotonic()
-    for dag_id in DAGS_DOMINIO:
+    for dag_id in pedidos or DAGS_DOMINIO:
         dag = bag.get_dag(dag_id)
         t = time.monotonic()
         for d in range(DIAS, -1, -1):

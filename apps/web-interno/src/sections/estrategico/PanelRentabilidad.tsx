@@ -128,10 +128,9 @@ export function PanelRentabilidad() {
       </KpiRow>
       {!zonaDisponible && (
         <NotaLimitacion>
-          Dimensión <strong>zona</strong> no disponible: <code>viajes.zona_origen_id</code> nunca se
-          resuelve en la operación, así que la matriz que la spec pide como zona × franja se construye
-          como <strong>mes × franja</strong>. La decisión de "dónde reforzar flota" queda sin soporte de
-          datos; la de "cuándo" sí.
+          Ningún viaje del último informe tiene <strong>zona</strong> asignada, así que la matriz que
+          la spec pide como zona × franja se construye como <strong>mes × franja</strong>. La decisión
+          de "dónde reforzar flota" queda sin soporte de datos; la de "cuándo" sí.
         </NotaLimitacion>
       )}
     </>

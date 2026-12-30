@@ -3,12 +3,9 @@
 en slices posteriores de esta misma fase — ver ítem A3 del plan: es un solo
 paquete, no dos módulos separados.
 
-Cortes de alcance explícitos en este slice:
-- Resolución de zona_origen_id/zona_destino_id: el formato de `geometria` en
-  ZONA nunca quedó especificado (ni siquiera si es GeoJSON) — implementar un
-  point-in-polygon real sobre un formato no definido sería inventar spec, no
-  seguirla. Se deja `zona_origen_id`/`zona_destino_id` en None; alimenta
-  reportes tácticos/BI (Fase 5), no el flujo operativo en sí.
+`zona_origen_id`/`zona_destino_id` se asignan al crear el viaje con el
+catálogo de `viajes/zonas.py`; alimentan los reportes por sector, no el flujo
+operativo.
 """
 
 import uuid
@@ -27,7 +24,7 @@ from src.core.geo import distancia_km
 from src.core.tiempo import como_utc
 from src.parametros import service as parametros_service
 from src.parametros.service import ParametroNoVigenteError
-from src.viajes import schemas, service_dispatch
+from src.viajes import schemas, service_dispatch, zonas
 
 # Sección 1.5 de ux_complementaria.md: un viaje PROGRAMADO cuenta como
 # "activo" (el pasajero no puede tener dos a la vez, aparece en GET
@@ -169,8 +166,8 @@ async def solicitar_viaje(db: AsyncIOMotorDatabase, *, pasajero_id: str, body: s
         "destino_lat": body.destino_lat,
         "destino_lon": body.destino_lon,
         "destino_direccion": body.destino_direccion,
-        "zona_origen_id": None,
-        "zona_destino_id": None,
+        "zona_origen_id": zonas.resolver_zona(body.origen_lat, body.origen_lon),
+        "zona_destino_id": zonas.resolver_zona(body.destino_lat, body.destino_lon),
         "franja": franja,
         "tarifa_version_id": tarifa_version_id,
         "ts_programado": ts_programado,
@@ -460,7 +457,9 @@ def obtener_tiempo_asignacion() -> list[dict]:
         filas = fetch_latest_snapshot(client, "rpt_tiempo_asignacion")
     finally:
         client.close()
-    return sorted(filas, key=lambda f: (f["zona_origen_id"], f["franja"]))
+    for fila in filas:
+        fila["zona_nombre"] = zonas.nombre_zona(fila["zona_origen_id"])
+    return sorted(filas, key=lambda f: (f["zona_nombre"], f["franja"]))
 
 
 def obtener_tasa_cancelacion() -> list[dict]:
@@ -915,13 +914,12 @@ def obtener_panel_confiabilidad(*, meses: int = 6, cortes: int = 12) -> dict:
         reverse=True,
     )
 
-    # La dimensión zona sigue sin dato real (`viajes.zona_origen_id` nunca se
-    # resuelve, ver docstring de este módulo): las filas Gold la traen como
-    # cadena vacía / literal "SIN_ZONA". Se declara explícitamente en vez de
+    # Los viajes fuera de cobertura llegan como "SIN_ZONA" (ver
+    # `viajes/zonas.py`). Si ninguno tiene zona, se declara explícitamente en vez de
     # ofrecer un filtro que no filtraría nada -- mismo criterio que el Panel
     # de Flota táctico ya usa para su propio gap de zona.
-    zonas = {str(f.get("zona_origen_id") or "").strip() for f in asignacion}
-    zona_disponible = bool(zonas - {"", "SIN_ZONA", "None"})
+    zonas_con_dato = {str(f.get("zona_origen_id") or "").strip() for f in asignacion}
+    zona_disponible = bool(zonas_con_dato - {"", "SIN_ZONA", "None"})
 
     return {
         "kpis": {

@@ -228,10 +228,8 @@ export function PanelConfiabilidad() {
         />
         {!zonaDisponible && (
           <NotaLimitacion>
-            Filtro y desglose por <strong>zona</strong> no disponibles:{" "}
-            <code>viajes.zona_origen_id</code>/<code>zona_destino_id</code> nunca se resuelven en la
-            operación (0 de ~1,3 M de viajes), así que no existe esa dimensión en ninguna vista{" "}
-            <code>rpt_*</code>. La cobertura se analiza solo por franja horaria.
+            Ningún viaje del último informe tiene <strong>zona</strong> asignada. La cobertura se
+            analiza solo por franja horaria.
           </NotaLimitacion>
         )}
       </Card>

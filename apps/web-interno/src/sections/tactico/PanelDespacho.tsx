@@ -33,6 +33,7 @@ interface ViajeSinConductorCancelado {
 
 interface TiempoAsignacion {
   zona_origen_id: string;
+  zona_nombre: string;
   franja: string;
   segundos_promedio: number;
   segundos_p95: number;
@@ -90,7 +91,7 @@ export function PanelDespacho() {
     : null;
   const tasaCancelacionGlobal = useMemo(() => calcularTasaCancelacion(tasaCancelacion), [tasaCancelacion]);
 
-  const zonasDisponibles = useMemo(() => Array.from(new Set(tiempoAsignacion.map((t) => t.zona_origen_id))).sort(), [tiempoAsignacion]);
+  const zonasDisponibles = useMemo(() => [...new Map(tiempoAsignacion.map((t) => [t.zona_origen_id, t.zona_nombre]))], [tiempoAsignacion]);
   const tiempoFiltrado = useMemo(() => {
     return tiempoAsignacion.filter((t) => {
       if (filtroZona && t.zona_origen_id !== filtroZona) return false;
@@ -98,6 +99,16 @@ export function PanelDespacho() {
       return true;
     });
   }, [tiempoAsignacion, filtroZona, filtroFranja]);
+
+  // Una barra por franja dentro de cada zona.
+  const tiempoPorZona = useMemo(() => {
+    const porZona = new Map<string, { zona: string; DIURNA?: number; NOCTURNA?: number }>();
+    for (const t of tiempoFiltrado) {
+      const fila = porZona.get(t.zona_nombre) ?? { zona: t.zona_nombre };
+      porZona.set(t.zona_nombre, { ...fila, [t.franja]: t.segundos_promedio });
+    }
+    return [...porZona.values()];
+  }, [tiempoFiltrado]);
 
   const dentroDeRango = useMemo(() => {
     return (ts: string): boolean => {
@@ -137,7 +148,7 @@ export function PanelDespacho() {
             label="Zona"
             value={filtroZona}
             onChange={(e) => setFiltroZona(e.target.value)}
-            options={[{ value: "", label: "Todas" }, ...zonasDisponibles.map((z) => ({ value: z, label: z }))]}
+            options={[{ value: "", label: "Todas" }, ...zonasDisponibles.map(([value, label]) => ({ value, label }))]}
           />
         </div>
         <div style={{ minWidth: 160 }}>
@@ -154,9 +165,12 @@ export function PanelDespacho() {
         </div>
       </div>
       <CategoryBarChart
-        datos={tiempoFiltrado.map((t) => ({ etiqueta: `${t.zona_origen_id} · ${t.franja}`, segundos: t.segundos_promedio }))}
-        categoria="etiqueta"
-        series={[{ key: "segundos", label: "Tiempo promedio" }]}
+        datos={tiempoPorZona}
+        categoria="zona"
+        series={[
+          { key: "DIURNA", label: "Diurna" },
+          { key: "NOCTURNA", label: "Nocturna" },
+        ]}
         formatoValor={(v) => `${v.toFixed(0)}s`}
         vacio="Sin datos publicados todavía de tiempo de asignación."
       />

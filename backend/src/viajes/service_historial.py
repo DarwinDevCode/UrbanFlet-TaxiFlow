@@ -100,11 +100,8 @@ async def listar_historial_global(
     nombre de pasajero (resuelto vía `usuarios`, ya que `pasajero_nombre`
     no vive en el propio documento del viaje -- a diferencia de
     `conductor_nombre`, que sí se snapshotea al asignar) o por nombre de
-    conductor (directo sobre el snapshot). Filtro por zona: **gap
-    conocido, no implementado** -- `viajes.zona_origen_id`/`zona_destino_id`
-    existen en el schema pero nunca se resuelven (mismo límite ya
-    documentado para el panel táctico de Flota), así que no se ofrece un
-    parámetro que prometería un filtro que no funciona.
+    conductor (directo sobre el snapshot). No se ofrece filtro
+    por zona.
     """
     filtro: dict = {"estado": {"$in": list(ESTADOS_HISTORIAL)}}
     if estado:

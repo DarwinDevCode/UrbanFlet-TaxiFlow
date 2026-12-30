@@ -29,18 +29,13 @@ max_active_runs=1: es la lectura legítima del "sensor de no-concurrencia" de
 A4 -- Airflow ya garantiza nativamente que no haya dos dag runs del mismo DAG
 ejecutándose a la vez; no se requiere un sensor custom adicional.
 
-dim_zona: no existe catálogo de zonas geográficas en el dominio (backend/src
-no tiene un concepto de zona/geocerca, ver grep de "zona|geocerca" -- solo
-aparece en config/nombres de servicio, no como catálogo). Se define aquí un
-catálogo estático razonable de zonas de Quito (Ecuador, mercado del dominio)
-y se resuelve cada viaje a la zona más cercana por distancia euclidiana
-lat/lon a su centroide -- suficiente para demo/dev, documentado como
-simplificación.
+Zonas: el backend asigna la zona al crear el viaje (backend/src/viajes/zonas.py)
+y publica el catálogo en la colección `zonas`. Este proceso solo usa esos
+datos; un viaje sin zona se reporta como SIN_ZONA, nunca se le inventa una.
 """
 from __future__ import annotations
 
 import logging
-import math
 import sys
 import time
 from datetime import datetime, timedelta
@@ -57,25 +52,7 @@ DAG_ID = "dag_viajes_core"
 DURACION_MAX_MIN = 1440
 MONTO_TOLERANCIA = 0.01
 
-# Catálogo estático de zonas (Quito, Ecuador) -- ver docstring del módulo.
-ZONAS = [
-    {"zona_id": "Z-NORTE", "nombre": "Quito Norte", "ciudad": "Quito", "lat_centro": -0.1500, "lon_centro": -78.4800},
-    {"zona_id": "Z-CENTRO", "nombre": "Quito Centro", "ciudad": "Quito", "lat_centro": -0.2200, "lon_centro": -78.5120},
-    {"zona_id": "Z-SUR", "nombre": "Quito Sur", "ciudad": "Quito", "lat_centro": -0.2800, "lon_centro": -78.5400},
-    {"zona_id": "Z-VALLES", "nombre": "Valles (Cumbayá/Tumbaco)", "ciudad": "Quito", "lat_centro": -0.1950, "lon_centro": -78.4300},
-    {"zona_id": "Z-AEROPUERTO", "nombre": "Aeropuerto Tababela", "ciudad": "Quito", "lat_centro": -0.1290, "lon_centro": -78.3580},
-]
-
-
-def _zona_mas_cercana(lat, lon):
-    if lat is None or lon is None:
-        return None
-    mejor, mejor_d = None, float("inf")
-    for z in ZONAS:
-        d = math.hypot(z["lat_centro"] - lat, z["lon_centro"] - lon)
-        if d < mejor_d:
-            mejor, mejor_d = z["zona_id"], d
-    return mejor
+SIN_ZONA = "SIN_ZONA"
 
 
 def _extraer(**context):
@@ -104,7 +81,9 @@ def _extraer(**context):
     pagos_por_viaje = {p["viaje_id"]: p for p in db.pagos.find({"viaje_id": {"$in": viaje_ids}})} if viaje_ids else {}
 
     ciclo_viajes = list(db.viajes.find({"ts_solicitud": {"$gte": inicio, "$lt": fin}}))
+    zonas = [[z["_id"], z["nombre"], z["ciudad"], z["lat"], z["lon"]] for z in db.zonas.find().sort("_id", 1)]
     cliente.close()
+    ti.xcom_push(key="zonas", value=zonas)
 
     crudos = []
     for v in viajes:
@@ -133,7 +112,7 @@ def _extraer(**context):
     crudos_ciclo = [{
         "viaje_id": str(v.get("_id")),
         "estado": v.get("estado"),
-        "zona_origen_id": _zona_mas_cercana(v.get("origen_lat"), v.get("origen_lon")),
+        "zona_origen_id": v.get("zona_origen_id") or SIN_ZONA,
         "franja": v.get("franja") or "",
         "ts_solicitud": v.get("ts_solicitud"),
         "ts_asignacion": v.get("ts_asignacion"),
@@ -146,6 +125,9 @@ def _extraer(**context):
     } for v in ciclo_viajes]
 
     n = medallion.insertar_bronze("bronze_viajes", crudos, lote_id)
+    for crudo, v in zip(crudos, viajes):
+        crudo["_zona_origen"] = v.get("zona_origen_id") or SIN_ZONA
+        crudo["_zona_destino"] = v.get("zona_destino_id") or SIN_ZONA
     n_ciclo = medallion.insertar_bronze("bronze_ciclo_viaje", crudos_ciclo, lote_id)
     dur = time.time() - t0
     ti.xcom_push(key="crudos", value=crudos)
@@ -204,13 +186,8 @@ def _silver_y_cuarentena(**context):
                 flag = "ERROR_MONTO"
 
         if flag is None:
-            zona_o = _zona_mas_cercana(r.get("origen_lat"), r.get("origen_lon"))
-            zona_d = _zona_mas_cercana(r.get("destino_lat"), r.get("destino_lon"))
-            if zona_o is None or zona_d is None:
+            if any(r.get(c) is None for c in ("origen_lat", "origen_lon", "destino_lat", "destino_lon")):
                 flag = "ZONA_INVALIDA"
-            else:
-                r["_zona_origen"] = zona_o
-                r["_zona_destino"] = zona_d
 
         if flag is None:
             if r["viaje_id"] in vistos or r["viaje_id"] in existentes:
@@ -285,11 +262,12 @@ def _gold(**context):
     n_ciclo = medallion.cargar_gold_idempotente("fact_ciclo_viaje", filas_ciclo, fecha_logica, lote_id)
     LOGGER.info("Gold viajes: %d filas en fact_ciclo_viaje (fecha=%s)", n_ciclo, fecha_logica)
 
-    # dim_zona: catálogo completo (ReplacingMergeTree, sin partición por fecha -- se repuebla siempre).
+    # dim_zona: copia completa del catálogo del sistema en cada corrida.
     client = medallion.get_client()
-    client.insert("urbanflet_gold.dim_zona", [
-        [z["zona_id"], z["nombre"], z["ciudad"], z["lat_centro"], z["lon_centro"]] for z in ZONAS
-    ], column_names=["zona_id", "nombre", "ciudad", "lat_centro", "lon_centro"])
+    zonas = ti.xcom_pull(task_ids="extraer", key="zonas")
+    if zonas:
+        client.command("TRUNCATE TABLE urbanflet_gold.dim_zona")
+        client.insert("urbanflet_gold.dim_zona", zonas, column_names=["zona_id", "nombre", "ciudad", "lat_centro", "lon_centro"])
 
     # dim_tiempo: una fila por la fecha lógica de esta corrida (ReplacingMergeTree dedup por fecha).
     d = datetime.fromisoformat(fecha_logica).date()
