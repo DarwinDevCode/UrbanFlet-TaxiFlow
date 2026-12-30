@@ -1,0 +1,15 @@
+Versiones instaladas en tres imágenes del backend construidas en fechas distintas con el mismo pyproject.toml
+
+19-dic-2026:
+fakeredis==2.41.0 fastapi==0.168.3 mongomock==4.3.0 passlib==1.9.6 pydantic==2.14.4 pymongo==4.20.3 redis==8.2.1 starlette==1.11.2 uvicorn==0.58.0 8 passed in 1.45s
+
+21-dic-2026:
+fakeredis==2.41.0 fastapi==0.168.4 mongomock==4.3.0 passlib==1.9.6 pydantic==2.14.4 pymongo==4.20.3 redis==8.2.1 starlette==1.11.2 uvicorn==0.58.0 8 passed in 1.70s
+
+30-dic-2026:
+fakeredis==2.42.1 fastapi==0.170.8 mongomock==4.3.0 passlib==1.10.0 pydantic==2.14.4 pymongo==4.20.3 redis==8.2.1 starlette==1.11.2 uvicorn==0.58.0 E       assert True is False
+FAILED tests/sistema/test_monitoreo.py::test_indicadores_degradan_a_no_disponible_cuando_el_driver_no_soporta_el_comando
+1 failed, 7 passed in 1.25s
+
+Después: dos construcciones sin caché con requirements.lock (pip freeze, 71 líneas)
+Sin diferencias entre ambas.
