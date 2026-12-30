@@ -26,10 +26,16 @@ conjunto de filas de UN refresco, nunca una mezcla de dos.
 
 from __future__ import annotations
 
+from contextlib import closing
 from datetime import date
 
 from src.core.agregacion_estrategica import agrupar, variacion_pct
-from src.core.db_clickhouse import fetch_latest_snapshot, fetch_snapshot_history, get_clickhouse_client
+from src.core.db_clickhouse import (
+    fetch_latest_snapshot,
+    fetch_snapshot_history,
+    get_clickhouse_client,
+    read_latest_snapshot,
+)
 
 # (id_informe, nombre_visible, tabla)
 _CATALOGO: list[tuple[str, str, str]] = [
@@ -73,11 +79,8 @@ def _snapshot_informe(client, id_informe: str, nombre: str, tabla: str) -> dict:
 
 
 def obtener_catalogo_indicadores() -> list[dict]:
-    client = get_clickhouse_client()
-    try:
+    with closing(get_clickhouse_client()) as client:
         return [_snapshot_informe(client, id_informe, nombre, tabla) for id_informe, nombre, tabla in _CATALOGO]
-    finally:
-        client.close()
 
 
 def listar_corridas(*, dominio: str | None = None, fecha_logica: date | None = None, limite: int = 50) -> list[dict]:
@@ -85,8 +88,7 @@ def listar_corridas(*, dominio: str | None = None, fecha_logica: date | None = N
 
     Lee directo de `corridas` (ClickHouse) -- decisión del usuario, ver
     docstring de `schemas.CorridaOut`."""
-    client = get_clickhouse_client()
-    try:
+    with closing(get_clickhouse_client()) as client:
         condiciones = []
         parametros: dict = {}
         if dominio:
@@ -113,17 +115,11 @@ def listar_corridas(*, dominio: str | None = None, fecha_logica: date | None = N
             extraidos = fila["registros_extraidos"]
             fila["pct_cuarentena"] = fila["registros_cuarentena"] / extraidos if extraidos > 0 else 0.0
         return filas
-    finally:
-        client.close()
 
 
 def obtener_cuarentena_dominio() -> list[dict]:
     """Informe compuesto (ClickHouse) del panel táctico de Plataforma -- CU-T14/OT8.1."""
-    client = get_clickhouse_client()
-    try:
-        filas = fetch_latest_snapshot(client, "rpt_cuarentena_dominio")
-    finally:
-        client.close()
+    filas = read_latest_snapshot("rpt_cuarentena_dominio")
     return sorted(filas, key=lambda f: f["dag_id"])
 
 
@@ -151,8 +147,7 @@ def obtener_panel_capacidades(*, cortes: int = 12) -> dict:
     documentado en el nivel táctico). Se declara
     `capacitacion_disponible=false` en metadata en vez de fabricar el dato.
     """
-    client = get_clickhouse_client()
-    try:
+    with closing(get_clickhouse_client()) as client:
         actual = fetch_latest_snapshot(client, "rpt_cuarentena_dominio")
         historial = fetch_snapshot_history(client, "rpt_cuarentena_dominio", limite_dias=cortes)
         corridas = client.query(
@@ -162,8 +157,6 @@ def obtener_panel_capacidades(*, cortes: int = 12) -> dict:
             GROUP BY estado
             """
         ).result_rows
-    finally:
-        client.close()
 
     por_estado = {str(estado): int(total) for estado, total in corridas}
     corridas_ok = por_estado.get("OK", 0) + por_estado.get("WARN", 0)
