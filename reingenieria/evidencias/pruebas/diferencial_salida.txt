@@ -1,0 +1,39 @@
+== código antes
+periodos: 14 | liquidaciones: 381 {'APROBADA': 64, 'EMITIDA': 189, 'OBSERVADA': 64, 'PAGADA': 64}
+con ajuste: 93 | movimientos enlazados: 3211
+eventos de bitácora: 934 | ofertas respondidas: 30
+    64  aprobar dos veces: LiquidacionEstadoInvalidoError 409 LIQUIDACION_ESTADO_INVALIDO La liquidación debe estar en estado EMITIDA para esta acción
+   128  aprobar: ok
+     1  inexistente: LiquidacionNoEncontradaError 404 LIQUIDACION_NO_ENCONTRADA No existe una liquidación con ese id
+    64  observar ajena: LiquidacionNoEncontradaError 404 LIQUIDACION_NO_ENCONTRADA No existe una liquidación con ese id
+    64  observar pagada: LiquidacionEstadoInvalidoError 409 LIQUIDACION_ESTADO_INVALIDO La liquidación debe estar en estado EMITIDA para esta acción
+   190  observar: ok
+    15  oferta aceptada: ok
+    15  oferta rechazada: ok
+    64  pagar sin aprobar: LiquidacionEstadoInvalidoError 409 LIQUIDACION_ESTADO_INVALIDO La liquidación debe estar en estado APROBADA para esta acción
+    64  pagar: ok
+    63  ratificar: ok
+    63  responder con ajuste: ok
+    30  responder de nuevo: SinOfertaActivaError 404 SIN_OFERTA_ACTIVA No tienes una oferta de viaje pendiente
+    63  responder no observada: LiquidacionEstadoInvalidoError 409 LIQUIDACION_ESTADO_INVALIDO La liquidación debe estar en estado OBSERVADA para esta acción
+    63  responder sin monto: AjusteMontoRequeridoError 422 AJUSTE_MONTO_REQUERIDO Se requiere un monto de ajuste cuando la respuesta no ratifica la liquidación
+== código despues
+periodos: 14 | liquidaciones: 381 {'APROBADA': 64, 'EMITIDA': 189, 'OBSERVADA': 64, 'PAGADA': 64}
+con ajuste: 93 | movimientos enlazados: 3211
+eventos de bitácora: 934 | ofertas respondidas: 30
+    64  aprobar dos veces: LiquidacionEstadoInvalidoError 409 LIQUIDACION_ESTADO_INVALIDO La liquidación debe estar en estado EMITIDA para esta acción
+   128  aprobar: ok
+     1  inexistente: LiquidacionNoEncontradaError 404 LIQUIDACION_NO_ENCONTRADA No existe una liquidación con ese id
+    64  observar ajena: LiquidacionNoEncontradaError 404 LIQUIDACION_NO_ENCONTRADA No existe una liquidación con ese id
+    64  observar pagada: LiquidacionEstadoInvalidoError 409 LIQUIDACION_ESTADO_INVALIDO La liquidación debe estar en estado EMITIDA para esta acción
+   190  observar: ok
+    15  oferta aceptada: ok
+    15  oferta rechazada: ok
+    64  pagar sin aprobar: LiquidacionEstadoInvalidoError 409 LIQUIDACION_ESTADO_INVALIDO La liquidación debe estar en estado APROBADA para esta acción
+    64  pagar: ok
+    63  ratificar: ok
+    63  responder con ajuste: ok
+    30  responder de nuevo: SinOfertaActivaError 404 SIN_OFERTA_ACTIVA No tienes una oferta de viaje pendiente
+    63  responder no observada: LiquidacionEstadoInvalidoError 409 LIQUIDACION_ESTADO_INVALIDO La liquidación debe estar en estado OBSERVADA para esta acción
+    63  responder sin monto: AjusteMontoRequeridoError 422 AJUSTE_MONTO_REQUERIDO Se requiere un monto de ajuste cuando la respuesta no ratifica la liquidación
+RESULTADO: idénticos byte a byte (1528046 bytes, sha256 d16e6fbba846183d / d16e6fbba846183d)
