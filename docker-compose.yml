@@ -342,7 +342,15 @@ services:
       - ./data/nyc_taxi:/opt/airflow/nyc_data:ro
     ports:
       - "8080:8080"
-    command: webserver
+    # Al reiniciar el contenedor queda el archivo .pid de la ejecución anterior
+    # y Airflow se niega a arrancar; se borra antes de iniciar.
+    command: ["bash", "-c", "rm -f /opt/airflow/airflow-webserver.pid && exec airflow webserver"]
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:8080/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 90s
 
   airflow-scheduler:
     image: apache/airflow:2.9.3-python3.11
