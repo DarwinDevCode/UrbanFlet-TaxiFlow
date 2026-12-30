@@ -1,0 +1,8 @@
+Resultados de los procesos para la fecha 2026-12-20 en Airflow 2.9.3 y 3.4.1 (hechos del día y último corte de cada informe)
+Comparación con tolerancia relativa de 1e-9 para decimales:
+tablas 23 filas 435 tablas distintas 0
+
+Reinicios de la interfaz con Airflow 3.4.1:
+reinicio 1: OK en 14 s
+reinicio 2: OK en 13 s
+reinicio 3: OK en 13 s
