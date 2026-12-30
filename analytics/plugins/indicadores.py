@@ -27,9 +27,9 @@ Por que esto resuelve A1/A3 sin lógica extra:
     en cualquier momento (dag_publicar_indicadores) sin volver a extraer de
     las fuentes transaccionales.
 
-Cada tabla rpt_* es MergeTree simple (no ReplacingMergeTree): se conservan
-todos los refrescos historicos (auditable), el lector siempre filtra por el
-fecha_datos maximo.
+Cada tabla rpt_* conserva una sola version por dia: `publicar()` inserta la
+version nueva y despues borra las anteriores de ese mismo `fecha_datos`. El
+lector toma la de `actualizado_en` mas reciente, asi que nunca ve un hueco.
 """
 
 from __future__ import annotations
@@ -38,6 +38,7 @@ import logging
 from datetime import date, datetime
 
 import medallion
+from airflow.exceptions import AirflowSkipException
 
 LOGGER = logging.getLogger("airflow.task")
 
@@ -987,3 +988,45 @@ REFRESCOS = {
     "desempeno_conductor": refrescar_desempeno_conductor,
     "ingreso_conductor": refrescar_ingreso_conductor,
 }
+
+# Informes que publica cada proceso de dominio al terminar. `cuarentena_dominio`
+# no aparece porque resume todos los procesos: se publica siempre.
+INFORMES_POR_DOMINIO = {
+    "dag_viajes_core": {"tiempo_asignacion", "tasa_cancelacion", "desempeno_conductor"},
+    "dag_finanzas_gold": {"tasa_discrepancias", "margen_comision", "ingreso_conductor"},
+    "dag_captacion_gold": {"conversion_onboarding", "conversion_captacion", "altas_retencion_canal"},
+    "dag_cumplimiento_gold": {"documentacion_vigente", "uso_integraciones"},
+    "dag_mantenimiento_gold": {"cumplimiento_plan_preventivo", "costo_mantenimiento_vehiculo"},
+    "dag_flota_gold": {"flota_activa_franja"},
+}
+
+
+def corresponde_publicar(informe: str, dominio: str | None) -> bool:
+    """Sin dominio (publicacion manual) se publican todos los informes."""
+    if dominio is None or informe == "cuarentena_dominio":
+        return True
+    return informe in INFORMES_POR_DOMINIO.get(dominio, set())
+
+
+def conservar_ultima_version(client, tabla: str) -> None:
+    """Deja una sola version del informe por cada `fecha_datos`."""
+    client.command(
+        f"DELETE FROM urbanflet_gold.{tabla} WHERE (fecha_datos, actualizado_en) NOT IN "
+        f"(SELECT fecha_datos, max(actualizado_en) FROM urbanflet_gold.{tabla} GROUP BY fecha_datos)"
+    )
+
+
+def publicar(informe: str, **context) -> bool:
+    """Tarea de dag_publicar_indicadores: publica `informe` si le corresponde al
+    proceso que disparo la corrida (`conf={"dominio": ...}`)."""
+    conf = getattr(context.get("dag_run"), "conf", None) or {}
+    if not corresponde_publicar(informe, conf.get("dominio")):
+        raise AirflowSkipException(f"{informe} no pertenece a {conf['dominio']}")
+    publicado = REFRESCOS[informe]()
+    if publicado:
+        client = medallion.get_client()
+        try:
+            conservar_ultima_version(client, f"rpt_{informe}")
+        finally:
+            client.close()
+    return publicado
