@@ -16,49 +16,55 @@ import {
   useAuth,
   type PreguntaFrecuente,
 } from "@urbanflet/shared-ui";
-import { useEffect, useMemo, useState } from "react";
-import { SeccionAuditoriaAdmin } from "./sections/AuditoriaAdmin";
-import { SeccionCatalogos } from "./sections/Catalogos";
-import { SeccionComision } from "./sections/Comision";
-import { SeccionConfiguracionAlertas } from "./sections/ConfiguracionAlertas";
-import { SeccionCumplimiento } from "./sections/Cumplimiento";
-import { SeccionFeatureFlags } from "./sections/FeatureFlags";
-import { SeccionFinanzas } from "./sections/Finanzas";
-import { SeccionFlota } from "./sections/Flota";
-import { SeccionGobernanzaDatos } from "./sections/GobernanzaDatos";
-import { SeccionHistorialGlobal } from "./sections/HistorialGlobal";
-import { SeccionIndicadores } from "./sections/Indicadores";
-import { SeccionIntegraciones } from "./sections/Integraciones";
-import { SeccionMantenimiento } from "./sections/Mantenimiento";
-import { SeccionMonitoreo } from "./sections/Monitoreo";
-import { SeccionParametrosGlobales } from "./sections/ParametrosGlobales";
-import { SeccionPoliticasAuth } from "./sections/PoliticasAuth";
-import { SeccionPoliticasSeguridad } from "./sections/PoliticasSeguridad";
-import { SeccionRespaldosYContinuidad } from "./sections/Respaldos";
-import { SeccionSolicitudes } from "./sections/Solicitudes";
-import { SeccionUsuarios } from "./sections/Usuarios";
-import { SeccionVersionSistema } from "./sections/VersionSistema";
-import { PanelAuditoria } from "./sections/tactico/PanelAuditoria";
-import { PanelCaptacion } from "./sections/tactico/PanelCaptacion";
-import { PanelConciliacion } from "./sections/tactico/PanelConciliacion";
-import { PanelDespacho } from "./sections/tactico/PanelDespacho";
-import { PanelRendimientoConductores } from "./sections/tactico/PanelRendimientoConductores";
-import { PanelDocumentacion } from "./sections/tactico/PanelDocumentacion";
-import { PanelLiquidacion } from "./sections/tactico/PanelLiquidacion";
-import { PanelPlataforma } from "./sections/tactico/PanelPlataforma";
-import { PanelFlota } from "./sections/tactico/PanelFlota";
-import { PanelMantenimiento } from "./sections/tactico/PanelMantenimiento";
-import { PanelCapacidades } from "./sections/estrategico/PanelCapacidades";
-import { PanelConfiabilidad } from "./sections/estrategico/PanelConfiabilidad";
-import { PanelCrecimiento } from "./sections/estrategico/PanelCrecimiento";
-import { PanelCumplimientoNormativo } from "./sections/estrategico/PanelCumplimientoNormativo";
-import { PanelDesempenoConductores } from "./sections/estrategico/PanelDesempenoConductores";
-import { PanelEstadoCostoFlota } from "./sections/estrategico/PanelEstadoCostoFlota";
-import { PanelGobernanza } from "./sections/estrategico/PanelGobernanza";
-import { PanelIntegridadFinanciera } from "./sections/estrategico/PanelIntegridadFinanciera";
-import { PanelRentabilidad } from "./sections/estrategico/PanelRentabilidad";
-import { TableroEjecutivo } from "./sections/estrategico/TableroEjecutivo";
+import { lazy, Suspense, useEffect, useMemo, useState, type ComponentType } from "react";
 import { NavegacionSeccionProvider, useIrASeccion } from "./navegacion";
+
+/** Pantalla que se descarga recién cuando el usuario la abre. */
+function alAbrir<N extends string>(cargar: () => Promise<Record<N, ComponentType>>, nombre: N) {
+  return lazy(async () => ({ default: (await cargar())[nombre] }));
+}
+
+const SeccionAuditoriaAdmin = alAbrir(() => import("./sections/AuditoriaAdmin"), "SeccionAuditoriaAdmin");
+const SeccionCatalogos = alAbrir(() => import("./sections/Catalogos"), "SeccionCatalogos");
+const SeccionComision = alAbrir(() => import("./sections/Comision"), "SeccionComision");
+const SeccionConfiguracionAlertas = alAbrir(() => import("./sections/ConfiguracionAlertas"), "SeccionConfiguracionAlertas");
+const SeccionCumplimiento = alAbrir(() => import("./sections/Cumplimiento"), "SeccionCumplimiento");
+const SeccionFeatureFlags = alAbrir(() => import("./sections/FeatureFlags"), "SeccionFeatureFlags");
+const SeccionFinanzas = alAbrir(() => import("./sections/Finanzas"), "SeccionFinanzas");
+const SeccionFlota = alAbrir(() => import("./sections/Flota"), "SeccionFlota");
+const SeccionGobernanzaDatos = alAbrir(() => import("./sections/GobernanzaDatos"), "SeccionGobernanzaDatos");
+const SeccionHistorialGlobal = alAbrir(() => import("./sections/HistorialGlobal"), "SeccionHistorialGlobal");
+const SeccionIndicadores = alAbrir(() => import("./sections/Indicadores"), "SeccionIndicadores");
+const SeccionIntegraciones = alAbrir(() => import("./sections/Integraciones"), "SeccionIntegraciones");
+const SeccionMantenimiento = alAbrir(() => import("./sections/Mantenimiento"), "SeccionMantenimiento");
+const SeccionMonitoreo = alAbrir(() => import("./sections/Monitoreo"), "SeccionMonitoreo");
+const SeccionParametrosGlobales = alAbrir(() => import("./sections/ParametrosGlobales"), "SeccionParametrosGlobales");
+const SeccionPoliticasAuth = alAbrir(() => import("./sections/PoliticasAuth"), "SeccionPoliticasAuth");
+const SeccionPoliticasSeguridad = alAbrir(() => import("./sections/PoliticasSeguridad"), "SeccionPoliticasSeguridad");
+const SeccionRespaldosYContinuidad = alAbrir(() => import("./sections/Respaldos"), "SeccionRespaldosYContinuidad");
+const SeccionSolicitudes = alAbrir(() => import("./sections/Solicitudes"), "SeccionSolicitudes");
+const SeccionUsuarios = alAbrir(() => import("./sections/Usuarios"), "SeccionUsuarios");
+const SeccionVersionSistema = alAbrir(() => import("./sections/VersionSistema"), "SeccionVersionSistema");
+const PanelAuditoria = alAbrir(() => import("./sections/tactico/PanelAuditoria"), "PanelAuditoria");
+const PanelCaptacion = alAbrir(() => import("./sections/tactico/PanelCaptacion"), "PanelCaptacion");
+const PanelConciliacion = alAbrir(() => import("./sections/tactico/PanelConciliacion"), "PanelConciliacion");
+const PanelDespacho = alAbrir(() => import("./sections/tactico/PanelDespacho"), "PanelDespacho");
+const PanelRendimientoConductores = alAbrir(() => import("./sections/tactico/PanelRendimientoConductores"), "PanelRendimientoConductores");
+const PanelDocumentacion = alAbrir(() => import("./sections/tactico/PanelDocumentacion"), "PanelDocumentacion");
+const PanelLiquidacion = alAbrir(() => import("./sections/tactico/PanelLiquidacion"), "PanelLiquidacion");
+const PanelPlataforma = alAbrir(() => import("./sections/tactico/PanelPlataforma"), "PanelPlataforma");
+const PanelFlota = alAbrir(() => import("./sections/tactico/PanelFlota"), "PanelFlota");
+const PanelMantenimiento = alAbrir(() => import("./sections/tactico/PanelMantenimiento"), "PanelMantenimiento");
+const PanelCapacidades = alAbrir(() => import("./sections/estrategico/PanelCapacidades"), "PanelCapacidades");
+const PanelConfiabilidad = alAbrir(() => import("./sections/estrategico/PanelConfiabilidad"), "PanelConfiabilidad");
+const PanelCrecimiento = alAbrir(() => import("./sections/estrategico/PanelCrecimiento"), "PanelCrecimiento");
+const PanelCumplimientoNormativo = alAbrir(() => import("./sections/estrategico/PanelCumplimientoNormativo"), "PanelCumplimientoNormativo");
+const PanelDesempenoConductores = alAbrir(() => import("./sections/estrategico/PanelDesempenoConductores"), "PanelDesempenoConductores");
+const PanelEstadoCostoFlota = alAbrir(() => import("./sections/estrategico/PanelEstadoCostoFlota"), "PanelEstadoCostoFlota");
+const PanelGobernanza = alAbrir(() => import("./sections/estrategico/PanelGobernanza"), "PanelGobernanza");
+const PanelIntegridadFinanciera = alAbrir(() => import("./sections/estrategico/PanelIntegridadFinanciera"), "PanelIntegridadFinanciera");
+const PanelRentabilidad = alAbrir(() => import("./sections/estrategico/PanelRentabilidad"), "PanelRentabilidad");
+const TableroEjecutivo = alAbrir(() => import("./sections/estrategico/TableroEjecutivo"), "TableroEjecutivo");
 
 function LoginCard() {
   const { login } = useAuth();
@@ -651,7 +657,7 @@ function Panel() {
             </p>
           </Card>
         ) : (
-          seccion?.render()
+          <Suspense fallback={<p style={{ color: "var(--color-text-muted)" }}>Cargando…</p>}>{seccion?.render()}</Suspense>
         )}
       </AppShell>
     </NavegacionSeccionProvider>

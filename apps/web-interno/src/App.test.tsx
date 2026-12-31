@@ -1001,7 +1001,11 @@ describe("web-interno — Administración → Gobernanza de datos (Módulo 8.2 d
       </AuthProvider>,
     );
 
+    // Las pantallas se descargan al abrirlas: se espera a que la primera haga
+    // su consulta y luego a que aparezca la segunda, para escribir en ella.
+    await waitFor(() => expect(llamadas.some((c) => c.path.startsWith("/usuarios"))).toBe(true));
     await user.click(await screen.findByRole("button", { name: "Gobernanza de datos" }));
+    await screen.findByText("Anonimizar una cuenta");
     await user.type(await screen.findByLabelText("Nombre, teléfono o correo"), "Persona");
     await user.click(screen.getByRole("button", { name: "Buscar" }));
 
