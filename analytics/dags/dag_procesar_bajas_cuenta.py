@@ -32,8 +32,8 @@ import os
 from datetime import datetime, timedelta
 
 import requests
-from airflow import DAG
-from airflow.operators.python import PythonOperator
+from airflow.sdk import DAG
+from airflow.providers.standard.operators.python import PythonOperator
 
 LOGGER = logging.getLogger("airflow.task")
 DAG_ID = "dag_procesar_bajas_cuenta"
@@ -72,7 +72,7 @@ default_args = {
 with DAG(
     dag_id=DAG_ID,
     description="Aplica la baja lógica a las cuentas cuyo periodo de gracia de 30 días venció sin cancelarse.",
-    schedule_interval="0 6 * * *",
+    schedule="0 6 * * *",
     start_date=datetime(2024, 1, 1),
     catchup=False,
     max_active_runs=1,

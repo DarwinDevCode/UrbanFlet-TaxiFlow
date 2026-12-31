@@ -25,6 +25,7 @@ from __future__ import annotations
 import inspect
 import logging
 import os
+import subprocess
 import sys
 import time
 from datetime import date, datetime, timedelta
@@ -32,7 +33,7 @@ from datetime import date, datetime, timedelta
 sys.path.insert(0, "/opt/airflow/plugins")
 
 from airflow.models import DagBag, DagModel  # noqa: E402
-from airflow.operators.python import PythonOperator  # noqa: E402
+from airflow.providers.standard.operators.python import PythonOperator  # noqa: E402
 from airflow.utils.session import create_session  # noqa: E402
 
 import medallion  # noqa: E402
@@ -92,7 +93,7 @@ def main() -> None:
         print(f"La capa Gold ya tiene {ya} corridas registradas; bootstrap omitido.")
         return
 
-    bag = DagBag("/opt/airflow/dags", include_examples=False)
+    bag = DagBag("/opt/airflow/dags")
     if bag.import_errors:
         print(f"Errores de importación de DAGs: {bag.import_errors}")
         sys.exit(1)
@@ -109,9 +110,9 @@ def main() -> None:
     _ejecutar(bag.get_dag("dag_publicar_indicadores"), hoy.isoformat())
     print("dag_publicar_indicadores: rpt_* publicados", flush=True)
 
-    # Registra los DAGs en el metastore (por si el scheduler aún no los
-    # parseó) antes de despausarlos.
-    bag.sync_to_db()
+    # Registra los DAGs en el metastore (por si todavía no se leyeron) antes de
+    # despausarlos.
+    subprocess.run(["airflow", "dags", "reserialize"], check=True)
     with create_session() as session:
         for dag_id in bag.dag_ids:
             if dag_id in NO_DESPAUSAR:

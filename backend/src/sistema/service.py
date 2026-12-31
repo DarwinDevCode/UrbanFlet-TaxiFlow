@@ -137,7 +137,7 @@ async def _ping_clickhouse() -> None:
 
 async def _ping_airflow() -> None:
     async with httpx.AsyncClient(timeout=5.0) as client:
-        resp = await client.get(f"{get_settings().airflow_url}/health")
+        resp = await client.get(f"{get_settings().airflow_url}/api/v2/monitor/health")
         resp.raise_for_status()
 
 

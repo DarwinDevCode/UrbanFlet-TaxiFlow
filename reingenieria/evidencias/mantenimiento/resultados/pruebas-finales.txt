@@ -1,0 +1,18 @@
+Versión con las cuatro reingenierías y los diez mantenimientos (30 de diciembre de 2026)
+
+Backend, Linux, MongoDB 7 con replica set, sin Motor instalado: 524 passed
+  Cobertura: viajes 89.3 %, recaudacion 95.0 %, auditoria 94.9 % (mínimo 80 %)
+Aplicaciones web:
+web-conductor  Test Files  1 passed (1)
+web-conductor       Tests  8 passed (8)
+web-interno  Test Files  4 passed (4)
+web-interno       Tests  35 passed (35)
+web-pasajero  Test Files  1 passed (1)
+web-pasajero       Tests  10 passed (10)
+Analítica (Airflow 3.4.1 y ClickHouse 24): 30 passed in 10.23s
+
+Pasos de backend-ci con un usuario sin privilegios
+  Antes:   14 failed, 498 passed
+  Después: 524 passed
+Recorrido de pantallas del portal interno: 66 de 66 sin errores (28, 18 y 20 según el rol)
+Siembra completa desde una base vacía: 1875 viajes, todos con zona; 0 fallidos

@@ -30,8 +30,8 @@ import os
 from datetime import datetime, timedelta
 
 import requests
-from airflow import DAG
-from airflow.operators.python import PythonOperator
+from airflow.sdk import DAG
+from airflow.providers.standard.operators.python import PythonOperator
 
 LOGGER = logging.getLogger("airflow.task")
 DAG_ID = "dag_disparar_viajes_programados"
@@ -97,7 +97,7 @@ default_args = {
 with DAG(
     dag_id=DAG_ID,
     description="Sección 1.5 ux_complementaria.md: dispara el auto-despacho de viajes PROGRAMADO cuya hora ya llegó.",
-    schedule_interval="*/2 * * * *",
+    schedule="*/2 * * * *",
     start_date=datetime(2024, 1, 1),
     catchup=False,
     max_active_runs=1,

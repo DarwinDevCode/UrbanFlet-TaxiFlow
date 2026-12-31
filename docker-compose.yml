@@ -278,29 +278,31 @@ services:
       retries: 5
 
   airflow-init:
-    image: apache/airflow:2.9.3-python3.11
-    # One-shot (db migrate + crear usuario admin, sale) -- límite bajo
-    # defensivo, no cuenta contra el presupuesto de 7.5GB.
-    mem_limit: 400m
+    image: apache/airflow:3.4.1-python3.11
+    # One-shot (db migrate + crear usuario admin, sale): no cuenta contra el
+    # presupuesto de memoria.
+    mem_limit: 1000m
     depends_on:
       airflow-db:
         condition: service_healthy
     environment: &airflow-env
       AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      # Tareas simultáneas. En Airflow 3 cada una ocupa un proceso que permanece
+      # activo; con el valor por defecto (32) se agota la memoria del contenedor.
+      AIRFLOW__CORE__PARALLELISM: "4"
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${AIRFLOW_DB_USER:-airflow}:${AIRFLOW_DB_PASSWORD:-airflow}@airflow-db/${AIRFLOW_DB_NAME:-airflow}
       AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW__CORE__FERNET_KEY:-}
-      AIRFLOW__WEBSERVER__SECRET_KEY: ${AIRFLOW__WEBSERVER__SECRET_KEY:-change-me}
+      # Mismos usuarios y roles que en Airflow 2 (admin/admin).
+      AIRFLOW__CORE__AUTH_MANAGER: airflow.providers.fab.auth_manager.fab_auth_manager.FabAuthManager
+      # En Airflow 3 las tareas ya no escriben en la base de datos: informan su
+      # estado a este servicio, con una clave que comparten todos los procesos.
+      AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://airflow-webserver:8080/execution/
+      AIRFLOW__API_AUTH__JWT_SECRET: ${AIRFLOW__WEBSERVER__SECRET_KEY:-change-me-in-every-environment}
+      AIRFLOW__API__SECRET_KEY: ${AIRFLOW__WEBSERVER__SECRET_KEY:-change-me-in-every-environment}
+      # Cada corrida diaria procesa el día anterior completo, como en Airflow 2.
+      # Con el valor por defecto de Airflow 3 procesaría el día recién iniciado.
+      AIRFLOW__SCHEDULER__CREATE_CRON_DATA_INTERVALS: "true"
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
-      # Default de Airflow es 4 workers gunicorn -- cada uno carga su propia
-      # copia completa del DAG bag en memoria. Con un solo usuario real
-      # (nunca concurrencia real de navegador), 4 workers solo multiplican
-      # el consumo base sin ningún beneficio -- confirmado real: el
-      # webserver llegó a 88.8% de un mem_limit de 1200m con solo login +
-      # Grid view + un trigger manual. Bajado a 2, suficiente para servir
-      # una sesión de navegador sin bloquearse mientras gunicorn recicla un
-      # worker. Sin efecto en airflow-init/airflow-scheduler (no corren
-      # gunicorn), la variable solo la lee el proceso `webserver`.
-      AIRFLOW__WEBSERVER__WORKERS: "2"
       MONGO_URI: mongodb://mongo:27017
       POCKETBASE_URL: http://pocketbase:8090
       CLICKHOUSE_HOST: clickhouse
@@ -318,17 +320,11 @@ services:
     # Entrypoint por defecto de la imagen: es el que instala
     # _PIP_ADDITIONAL_REQUIREMENTS (sin él, cargar analytics/plugins falla en
     # `import clickhouse_connect`).
-    command: ["bash", "-c", "airflow db migrate && airflow users create --username admin --password admin --firstname Admin --lastname Plataforma --role Admin --email admin@urbanflet.local || true"]
+    command: ["bash", "-c", "airflow db migrate && (airflow users create --username admin --password admin --firstname Admin --lastname Plataforma --role Admin --email admin@urbanflet.local || true)"]
 
   airflow-webserver:
-    image: apache/airflow:2.9.3-python3.11
+    image: apache/airflow:3.4.1-python3.11
     restart: unless-stopped
-    # 1000m: bajar de 4 a 2 workers gunicorn (AIRFLOW__WEBSERVER__WORKERS
-    # arriba) sí redujo el uso (de 1.04GB a ~794MB), pero 800m dejaba el
-    # proceso estable en 99.3% de uso real -- sin OOM-kill en la prueba,
-    # pero sin ningún margen de verdad (una pestaña más, un DAG más pesado
-    # al parsear, y se cae). 1000m es el primer nivel que deja un margen
-    # real verificado (~80%) con la misma carga.
     mem_limit: 1000m
     depends_on:
       airflow-init:
@@ -342,10 +338,18 @@ services:
       - ./data/nyc_taxi:/opt/airflow/nyc_data:ro
     ports:
       - "8080:8080"
-    command: webserver
+    # `api-server` reemplaza a `webserver` desde Airflow 3 y no deja archivo .pid,
+    # así que un reinicio ya no lo bloquea.
+    command: api-server
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:8080/api/v2/monitor/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 90s
 
   airflow-scheduler:
-    image: apache/airflow:2.9.3-python3.11
+    image: apache/airflow:3.4.1-python3.11
     restart: unless-stopped
     # Con LocalExecutor las tareas de los DAGs corren por fork() DENTRO de
     # este mismo contenedor (ver CLAUDE.md) -- es el componente de Airflow
@@ -373,13 +377,28 @@ services:
       - ./analytics/exports:/opt/airflow/exports
     command: scheduler
 
+  # Desde Airflow 3 la lectura de los DAGs corre en su propio proceso.
+  airflow-dag-processor:
+    image: apache/airflow:3.4.1-python3.11
+    restart: unless-stopped
+    mem_limit: 700m
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+    environment: *airflow-env
+    volumes:
+      - ./analytics/dags:/opt/airflow/dags
+      - ./analytics/logs:/opt/airflow/logs
+      - ./analytics/plugins:/opt/airflow/plugins
+    command: dag-processor
+
   # --- Primera carga de la capa Gold para la demo (una sola vez) ---
   # Ejecuta las tareas reales de los DAGs de dominio día por día sobre los
   # ~3 meses sembrados, publica los rpt_* que leen los paneles táctico y
   # estratégico, y despausa los DAGs. Idempotente: si ClickHouse ya tiene
   # corridas, sale sin hacer nada. Ver analytics/scripts/bootstrap_demo.py.
   airflow-bootstrap:
-    image: apache/airflow:2.9.3-python3.11
+    image: apache/airflow:3.4.1-python3.11
     restart: "no"
     mem_limit: 1000m
     depends_on:

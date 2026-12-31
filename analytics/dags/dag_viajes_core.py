@@ -45,9 +45,9 @@ import sys
 import time
 from datetime import datetime, timedelta
 
-from airflow import DAG
-from airflow.operators.python import PythonOperator
-from airflow.operators.trigger_dagrun import TriggerDagRunOperator
+from airflow.sdk import DAG
+from airflow.providers.standard.operators.python import PythonOperator
+from airflow.providers.standard.operators.trigger_dagrun import TriggerDagRunOperator
 
 sys.path.append("/opt/airflow/plugins")
 import medallion  # noqa: E402
@@ -334,7 +334,7 @@ default_args = {
 with DAG(
     dag_id=DAG_ID,
     description="CU-O15: Bronze->Silver->Gold diario de viajes finalizados (fact_viaje, dim_zona, dim_tiempo).",
-    schedule_interval="0 2 * * *",
+    schedule="0 2 * * *",
     # start_date bajado a 2020 (antes 2024) para permitir backfill manual de
     # fechas históricas (ej. siembra NYC 2021, ver CLAUDE.md cambio de
     # arquitectura) -- con catchup=False esto NO dispara una avalancha de

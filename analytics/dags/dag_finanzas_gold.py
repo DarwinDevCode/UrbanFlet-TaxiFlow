@@ -17,9 +17,9 @@ import sys
 import time
 from datetime import datetime, timedelta
 
-from airflow import DAG
-from airflow.operators.python import PythonOperator
-from airflow.operators.trigger_dagrun import TriggerDagRunOperator
+from airflow.sdk import DAG
+from airflow.providers.standard.operators.python import PythonOperator
+from airflow.providers.standard.operators.trigger_dagrun import TriggerDagRunOperator
 
 sys.path.append("/opt/airflow/plugins")
 import medallion  # noqa: E402
@@ -199,7 +199,7 @@ default_args = {
 with DAG(
     dag_id=DAG_ID,
     description="CU-O15: Bronze->Silver->Gold diario de recaudación y liquidaciones (fact_recaudacion, fact_liquidacion).",
-    schedule_interval="0 3 * * *",
+    schedule="0 3 * * *",
     # start_date bajado a 2020 (antes 2024) -- ver mismo comentario en
     # dag_viajes_core.py: permite backfill manual de fechas históricas sin
     # que el scheduler cierre el DagRun como "success" con 0 TaskInstances.
