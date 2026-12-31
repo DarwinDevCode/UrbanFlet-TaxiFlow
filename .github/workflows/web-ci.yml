@@ -1,0 +1,44 @@
+name: web-ci
+
+on:
+  push:
+    paths:
+      - "apps/**"
+      - "package.json"
+      - "package-lock.json"
+      - "eslint.config.js"
+      - ".github/workflows/web-ci.yml"
+  pull_request:
+    paths:
+      - "apps/**"
+      - "package.json"
+      - "package-lock.json"
+      - "eslint.config.js"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [web-pasajero, web-conductor, web-interno]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      # Mismo modo de instalación que docker/frontend.Dockerfile.
+      - name: Instalar dependencias
+        run: npm ci --legacy-peer-deps
+
+      - name: Tipos y compilación
+        run: npm run build -w @urbanflet/${{ matrix.app }}
+
+      - name: Análisis de código
+        run: npm run lint -w @urbanflet/${{ matrix.app }} -w @urbanflet/shared-ui
+
+      - name: Pruebas
+        run: npm run test -w @urbanflet/${{ matrix.app }}

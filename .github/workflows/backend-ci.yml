@@ -73,6 +73,9 @@ jobs:
       - name: Pruebas + cobertura
         env:
           MONGO_URI: mongodb://localhost:27017/?replicaSet=rs0
+          # El valor por defecto (/app) solo existe dentro del contenedor.
+          ARCHIVOS_DIR: ${{ runner.temp }}/archivos
+          RESPALDOS_DIR: ${{ runner.temp }}/respaldos
         run: pytest --cov --cov-report=json --cov-report=term-missing
 
       - name: Gate de cobertura ≥80% en viajes/recaudacion/auditoria
