@@ -250,6 +250,7 @@ with DAG(
     disparar_publicacion = TriggerDagRunOperator(
         task_id="disparar_publicacion_indicadores",
         trigger_dag_id="dag_publicar_indicadores",
+        conf={"dominio": DAG_ID},
         wait_for_completion=False,
     )
 

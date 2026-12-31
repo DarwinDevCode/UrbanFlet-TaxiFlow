@@ -69,9 +69,7 @@ interface HistorialOut {
 /** Sección 3.3 de `specs/specs-administrativas/ux_complementaria.md` —
  * historial navegable de todos los viajes de la cooperativa (no solo
  * los propios). Patrón WorkPanel estándar, solo lectura (sin verbos de
- * edición: un viaje ya cerrado no se modifica desde acá). Sin filtro de
- * zona -- gap ya conocido, `viajes.zona_origen_id`/`zona_destino_id`
- * nunca se resuelven (mismo límite documentado en el Panel de Flota). */
+ * edición: un viaje ya cerrado no se modifica desde acá). */
 export function SeccionHistorialGlobal() {
   const [filtroEstado, setFiltroEstado] = useState("");
   const [filtroTexto, setFiltroTexto] = useState("");

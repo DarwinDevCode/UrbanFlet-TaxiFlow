@@ -131,12 +131,8 @@ def obtener_panel_rentabilidad(*, meses: int = 12) -> dict:
     **Limitaciones declaradas en `metadata`, no disimuladas:**
       · `zona_disponible` — **calculado real** (cierre Tier 1-2, punto 2.2),
         mismo cálculo que ya usa Confiabilidad sobre la MISMA tabla
-        (`rpt_tiempo_asignacion`). Hoy sigue dando `false` en la práctica
-        porque `viajes.zona_origen_id` no se resuelve (0 de 1.3M documentos),
-        así que la matriz sigue siendo mes  *  franja y no zona  *  franja
-        como pide la spec -- pero ya no es un valor fijo en el código: si el
-        dato de zona llegara a resolverse, este panel lo reflejaría solo, sin
-        esperar un despliegue nuevo (antes sí lo requería).
+        (`rpt_tiempo_asignacion`). La matriz es mes  *  franja y no zona
+        *  franja, porque los informes de finanzas no se publican por zona.
       · `demanda_viajes_disponible=false` — la "tendencia de demanda de largo
         plazo" se sirve como recaudación bruta por trimestre
         (`rpt_margen_comision`), no como conteo de viajes solicitados por

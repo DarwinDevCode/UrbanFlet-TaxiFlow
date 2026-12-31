@@ -19,14 +19,11 @@ dos caminos posibles para dispararlo:
    DAG [fuente]" -- disparo manual desde la UI o API de Airflow, exactamente
    igual que el camino automático (misma DAG, mismas tareas).
 
-Las 8 tareas son independientes entre sí (sin `>>`): cada una vuelve a
-calcular su informe desde el estado actual de Gold y hace un nuevo INSERT de
-snapshot en su tabla `rpt_*` (ver analytics/plugins/indicadores.py para el
-porqué ese INSERT es el "swap atómico" de A3). Por diseño, disparar este DAG
-de más (p. ej. el trigger de un dominio que no toca un informe en particular)
-es inofensivo: cada tarea vuelve a chequear la precondición OK/WARN de SU
-PROPIO dominio (`indicadores._ultima_corrida_ok_o_warn`) antes de escribir
--- si esa corrida no cambió, el nuevo snapshot es idéntico al anterior.
+Cada tarea publica un informe y son independientes entre sí. Cuando la corrida
+la dispara un proceso de dominio, este indica su nombre en `conf["dominio"]` y
+solo se publican sus informes; el resto queda como omitido (skipped). Sin
+`conf` (disparo manual) se publican todos. Cada informe conserva una sola
+versión por día (ver `indicadores.publicar`).
 """
 from __future__ import annotations
 
@@ -51,22 +48,5 @@ with DAG(
     tags=["cu-o16", "indicadores", "trigger-driven"],
 ) as dag:
 
-    PythonOperator(task_id="flota_activa_franja", python_callable=indicadores.refrescar_flota_activa)
-    PythonOperator(task_id="tasa_discrepancias", python_callable=indicadores.refrescar_tasa_discrepancias)
-    PythonOperator(task_id="margen_comision", python_callable=indicadores.refrescar_margen_comision)
-    PythonOperator(task_id="conversion_onboarding", python_callable=indicadores.refrescar_conversion_onboarding)
-    PythonOperator(task_id="documentacion_vigente", python_callable=indicadores.refrescar_documentacion_vigente)
-    PythonOperator(task_id="uso_integraciones", python_callable=indicadores.refrescar_uso_integraciones)
-    PythonOperator(
-        task_id="cumplimiento_plan_preventivo", python_callable=indicadores.refrescar_cumplimiento_plan_preventivo
-    )
-    PythonOperator(
-        task_id="costo_mantenimiento_vehiculo", python_callable=indicadores.refrescar_costo_mantenimiento_vehiculo
-    )
-    PythonOperator(task_id="conversion_captacion", python_callable=indicadores.refrescar_conversion_captacion)
-    PythonOperator(task_id="altas_retencion_canal", python_callable=indicadores.refrescar_altas_retencion_canal)
-    PythonOperator(task_id="tiempo_asignacion", python_callable=indicadores.refrescar_tiempo_asignacion)
-    PythonOperator(task_id="tasa_cancelacion", python_callable=indicadores.refrescar_tasa_cancelacion)
-    PythonOperator(task_id="cuarentena_dominio", python_callable=indicadores.refrescar_cuarentena_dominio)
-    PythonOperator(task_id="desempeno_conductor", python_callable=indicadores.refrescar_desempeno_conductor)
-    PythonOperator(task_id="ingreso_conductor", python_callable=indicadores.refrescar_ingreso_conductor)
+    for informe in indicadores.REFRESCOS:
+        PythonOperator(task_id=informe, python_callable=indicadores.publicar, op_args=[informe])

@@ -228,6 +228,7 @@ class TiempoAsignacionOut(BaseModel):
     """Fila del informe compuesto (ClickHouse) `rpt_tiempo_asignacion` -- CU-T07/OT4.1."""
 
     zona_origen_id: str
+    zona_nombre: str
     franja: str
     segundos_promedio: float
     segundos_p95: float

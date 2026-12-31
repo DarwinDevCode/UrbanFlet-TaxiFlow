@@ -20,7 +20,7 @@ from src.catalogos.router import router as catalogos_router
 from src.configuracion.router import router as configuracion_router
 from src.core.config import get_settings
 from src.integraciones.router import router as integraciones_router
-from src.core.db_mongo import close_mongo_client, ensure_indexes
+from src.core.db_mongo import close_mongo_client, ensure_indexes, get_database
 from src.core.db_redis import close_redis
 from src.core.exceptions import DomainError
 from src.core.validation import validation_error_handler
@@ -48,6 +48,7 @@ from src.viajes.router_ejecucion import router as viajes_ejecucion_router
 from src.viajes.router_finalizacion import router as viajes_finalizacion_router
 from src.viajes.router_publico import router as viajes_publico_router
 from src.viajes.router_trips import router as viajes_trips_router
+from src.viajes.zonas import publicar_catalogo
 
 
 # Sin esto, logger.info()/warning() en cualquier módulo (p. ej.
@@ -60,6 +61,7 @@ logging.basicConfig(level=logging.INFO, format="%(name)s: %(message)s")
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await ensure_indexes()
+    await publicar_catalogo(get_database())
     app.state.notification_dispatcher = NotificationService()
     yield
     await close_mongo_client()
