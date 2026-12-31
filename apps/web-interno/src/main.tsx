@@ -10,6 +10,10 @@ aplicarTamanoTextoInicial();
 aplicarDensidadInicial();
 aplicarSidebarTonoInicial();
 
+// Si se publica una versión nueva con el portal abierto, los archivos de las
+// pantallas aún no abiertas cambian de nombre: se recarga para obtenerlos.
+window.addEventListener("vite:preloadError", () => window.location.reload());
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <AuthProvider>

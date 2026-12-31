@@ -1,0 +1,9 @@
+Portal interno, pantalla de acceso, sin caché, conexión simulada de 1,6 Mbit/s y 150 ms, cinco mediciones por versión
+
+                                    Antes                          Después
+Formulario visible (s)              2.54 2.58 2.56 2.56 2.59       1.05 1.03 1.03 1.05 1.03
+Mediana (s)                         2.56                           1.03
+Último archivo descargado (s)       4.93                           2.02
+Datos descargados (KB)              793                            243
+Archivo de JavaScript más grande    1024,87 kB                     373,81 kB
+JavaScript de la primera pantalla   1024,87 kB                     211,51 kB

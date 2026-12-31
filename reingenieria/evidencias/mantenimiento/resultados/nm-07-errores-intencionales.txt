@@ -1,0 +1,19 @@
+Errores introducidos a propósito en una copia para comprobar la detección
+
+analytics-ci (bash analytics/tests/ejecutar.sh): columna inexistente en una consulta e import inexistente en un DAG
+FAILED ../../analytics/tests/test_consultas_indicadores.py::test_la_consulta_del_informe_es_valida[tasa_cancelacion]
+FAILED ../../analytics/tests/test_consultas_indicadores.py::test_tasa_de_cancelacion
+FAILED ../../analytics/tests/test_dags.py::test_ningun_dag_falla_al_cargar - ...
+FAILED ../../analytics/tests/test_dags.py::test_estan_todos_los_dags - Assert...
+FAILED ../../analytics/tests/test_dags.py::test_cada_proceso_de_dominio_termina_publicando[dag_flota_gold]
+5 failed, 21 passed in 11.79s
+
+web-ci, compilación: tipo de dato equivocado
+src/sections/tactico/tasaCancelacion.ts(19,10): error TS2365: Operator '>' cannot be applied to types 'string' and 'number'.
+src/sections/tactico/tasaCancelacion.ts(19,41): error TS2363: The right-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
+
+web-ci, pruebas: cálculo anterior de la tasa de cancelación
+   × calcularTasaCancelacion > con 10 viajes y 2 cancelaciones por motivos distintos muestra 20 % 8ms
+   × calcularTasaCancelacion > suma los viajes de cada mes y de cada zona por separado 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 33 passed (35)
