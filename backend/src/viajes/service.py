@@ -16,7 +16,7 @@ from datetime import UTC, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 import httpx
-from motor.motor_asyncio import AsyncIOMotorDatabase
+from pymongo.asynchronous.database import AsyncDatabase as AsyncIOMotorDatabase
 
 from src.core.audit import AccionAuditoria, ResultadoAuditoria, write_audit_event
 from src.core.config import get_settings
@@ -24,7 +24,7 @@ from src.core.agregacion_estrategica import agrupar, promedio_ponderado, ultimos
 from src.core.db_clickhouse import fetch_latest_snapshot, fetch_snapshot_history, get_clickhouse_client
 from src.core.exceptions import DomainError
 from src.core.geo import distancia_km
-from src.core.tiempo import como_utc
+from src.core.tiempo import como_utc, inicio_del_dia_local
 from src.parametros import service as parametros_service
 from src.parametros.service import ParametroNoVigenteError
 from src.viajes import schemas, service_dispatch
@@ -446,7 +446,7 @@ async def listar_viajes_activos(db: AsyncIOMotorDatabase) -> list[dict]:
 
 async def listar_sin_conductor_y_cancelados_hoy(db: AsyncIOMotorDatabase) -> list[dict]:
     """Informe simple (MongoDB) -- SIN_CONDUCTOR/CANCELADO solicitados hoy."""
-    inicio_dia = datetime.now(UTC).replace(hour=0, minute=0, second=0, microsecond=0)
+    inicio_dia = inicio_del_dia_local(datetime.now(UTC))
     cursor = db.viajes.find(
         {"estado": {"$in": ["SIN_CONDUCTOR", "CANCELADO"]}, "ts_solicitud": {"$gte": inicio_dia}}
     ).sort("ts_solicitud", -1)

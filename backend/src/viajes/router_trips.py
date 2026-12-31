@@ -2,7 +2,7 @@ import secrets
 from datetime import datetime
 
 from fastapi import APIRouter, Depends, Header, Query
-from motor.motor_asyncio import AsyncIOMotorDatabase
+from pymongo.asynchronous.database import AsyncDatabase as AsyncIOMotorDatabase
 
 from src.core.config import get_settings
 from src.core.db_mongo import get_database

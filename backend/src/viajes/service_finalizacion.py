@@ -23,7 +23,7 @@ Cortes de alcance explícitos en este slice:
 import uuid
 from datetime import UTC, datetime, timedelta
 
-from motor.motor_asyncio import AsyncIOMotorDatabase
+from pymongo.asynchronous.database import AsyncDatabase as AsyncIOMotorDatabase
 
 from src.core.audit import AccionAuditoria, ResultadoAuditoria, write_audit_event
 from src.core.db_mongo import get_mongo_client
@@ -192,7 +192,7 @@ async def _recalcular_calificacion_promedio(db: AsyncIOMotorDatabase, *, usuario
     recalcula el promedio de un CONDUCTOR, `calificacion_conductor_a_pasajero`
     cuando se recalcula el de un PASAJERO."""
     filtro_id = "conductor_id" if campo_viaje == "calificacion_pasajero_a_conductor" else "pasajero_id"
-    cursor = db.viajes.aggregate(
+    cursor = await db.viajes.aggregate(
         [
             {"$match": {filtro_id: usuario_id, f"{campo_viaje}.puntaje": {"$exists": True}}},
             {"$group": {"_id": None, "promedio": {"$avg": f"${campo_viaje}.puntaje"}}},

@@ -12,7 +12,7 @@ la primera versión real.
 
 from datetime import datetime, UTC
 
-from motor.motor_asyncio import AsyncIOMotorDatabase
+from pymongo.asynchronous.database import AsyncDatabase as AsyncIOMotorDatabase
 
 from src.parametros.service import ParametroNoVigenteError, _crear_version, obtener_vigente
 

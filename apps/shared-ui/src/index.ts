@@ -4,6 +4,7 @@ export * from "./components/TextField";
 export * from "./components/PasswordField";
 export * from "./components/Riel";
 export * from "./trayectos";
+export * from "./fechas";
 export * from "./components/TextArea";
 export * from "./components/Select";
 export * from "./components/Card";

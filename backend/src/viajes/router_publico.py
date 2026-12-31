@@ -7,7 +7,7 @@ patrón nuevo, no un descuido. La autorización aquí es el propio token
 """
 
 from fastapi import APIRouter, Depends, Request
-from motor.motor_asyncio import AsyncIOMotorDatabase
+from pymongo.asynchronous.database import AsyncDatabase as AsyncIOMotorDatabase
 
 from src.core.db_mongo import get_database
 from src.viajes import schemas, service_compartir

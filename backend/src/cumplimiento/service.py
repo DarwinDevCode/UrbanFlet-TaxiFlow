@@ -15,7 +15,7 @@ bandera de Mantenimiento, CU-O12/O13).
 
 from datetime import date, datetime, timedelta, UTC
 
-from motor.motor_asyncio import AsyncIOMotorDatabase
+from pymongo.asynchronous.database import AsyncDatabase as AsyncIOMotorDatabase
 
 from src.core.audit import AccionAuditoria, ResultadoAuditoria, write_audit_event
 from src.core.agregacion_estrategica import agrupar, promedio_ponderado, variacion_pct

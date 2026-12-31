@@ -16,7 +16,7 @@ reversible.
 
 import uuid
 
-from motor.motor_asyncio import AsyncIOMotorDatabase
+from pymongo.asynchronous.database import AsyncDatabase as AsyncIOMotorDatabase
 from pymongo.errors import DuplicateKeyError
 
 from src.core.audit import AccionAuditoria, ResultadoAuditoria, write_audit_event

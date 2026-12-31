@@ -1,27 +1,30 @@
-from motor.motor_asyncio import AsyncIOMotorClient, AsyncIOMotorDatabase
+from pymongo import AsyncMongoClient
+from pymongo.asynchronous.database import AsyncDatabase
 
 from src.core.config import get_settings
 
-_client: AsyncIOMotorClient | None = None
+_client: AsyncMongoClient | None = None
 
 
-def get_mongo_client() -> AsyncIOMotorClient:
+def get_mongo_client() -> AsyncMongoClient:
     global _client
     if _client is None:
         # w="majority" a nivel de conexión: sostiene el contrato de write-ahead
         # de la bitácora (CU-O17) sin depender de una opción por-llamada.
-        _client = AsyncIOMotorClient(get_settings().mongo_uri, w="majority")
+        # tz_aware: las fechas se leen con zona UTC y así llegan a los portales;
+        # sin zona, el navegador las toma como hora local (5 horas de diferencia).
+        _client = AsyncMongoClient(get_settings().mongo_uri, w="majority", tz_aware=True)
     return _client
 
 
-def get_database() -> AsyncIOMotorDatabase:
+def get_database() -> AsyncDatabase:
     return get_mongo_client()[get_settings().mongo_db_name]
 
 
 async def close_mongo_client() -> None:
     global _client
     if _client is not None:
-        _client.close()
+        await _client.close()
         _client = None
 
 

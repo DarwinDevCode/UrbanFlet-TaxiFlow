@@ -83,7 +83,7 @@ class _FakeClient:
 
 def test_snapshot_informe_hoy_no_esta_retrasado():
     hoy = date.today()
-    ahora = datetime.utcnow()
+    ahora = datetime.utcnow()  # ClickHouse entrega la hora UTC sin zona
     fake = _FakeClient(
         max_fecha=hoy,
         columnas=["franja", "pct_disponible", "total_registros", "fecha_datos", "actualizado_en"],
@@ -96,8 +96,9 @@ def test_snapshot_informe_hoy_no_esta_retrasado():
 
     assert informe["datos_al"] == hoy
     assert informe["retrasado"] is False
+    con_zona = f"{ahora.isoformat()}+00:00"
     assert informe["filas"] == [
-        {"franja": "06-12", "pct_disponible": 0.5, "total_registros": 10, "actualizado_en": ahora.isoformat()}
+        {"franja": "06-12", "pct_disponible": 0.5, "total_registros": 10, "actualizado_en": con_zona}
     ]
 
 

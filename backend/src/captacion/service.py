@@ -13,7 +13,7 @@ llamada — para que el próximo módulo (Fase 2) no tenga que adivinar el patr�
 import uuid
 from datetime import datetime, UTC
 
-from motor.motor_asyncio import AsyncIOMotorDatabase
+from pymongo.asynchronous.database import AsyncDatabase as AsyncIOMotorDatabase
 
 from src.archivos import service as archivos_service
 from src.auth import service as auth_service

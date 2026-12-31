@@ -7,7 +7,7 @@ oferta, hora habitual de turno) -- todas comparten el mismo ciclo de vida
 interfaz, no acciones de seguridad ni de negocio).
 """
 
-from motor.motor_asyncio import AsyncIOMotorDatabase
+from pymongo.asynchronous.database import AsyncDatabase as AsyncIOMotorDatabase
 
 DEFAULTS: dict = {
     "tema": "claro",

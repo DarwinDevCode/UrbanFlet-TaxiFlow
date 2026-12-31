@@ -11,6 +11,7 @@ import {
   KpiRow,
   Select,
   TextField,
+  diaLocal,
 } from "@urbanflet/shared-ui";
 import { useEffect, useMemo, useState } from "react";
 
@@ -104,7 +105,7 @@ export function PanelDespacho() {
 
   const dentroDeRango = useMemo(() => {
     return (ts: string): boolean => {
-      const fecha = ts.slice(0, 10);
+      const fecha = diaLocal(ts);
       if (filtroDesde && fecha < filtroDesde) return false;
       if (filtroHasta && fecha > filtroHasta) return false;
       return true;

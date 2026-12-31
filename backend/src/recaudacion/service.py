@@ -23,7 +23,7 @@ import uuid
 from datetime import UTC, datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from motor.motor_asyncio import AsyncIOMotorDatabase
+from pymongo.asynchronous.database import AsyncDatabase as AsyncIOMotorDatabase
 
 from src.core.audit import AccionAuditoria, ResultadoAuditoria, write_audit_event
 from src.core.config import get_settings
@@ -743,6 +743,47 @@ async def contar_liquidaciones(
     return await db.liquidaciones.count_documents(filtro)
 
 
+async def _obtener_liquidacion_en_estado(db: AsyncIOMotorDatabase, filtro: dict, *, estado: str) -> dict:
+    """Busca una liquidación y exige que esté en `estado` antes de operar sobre ella."""
+    liquidacion = await db.liquidaciones.find_one(filtro)
+    if liquidacion is None:
+        raise LiquidacionNoEncontradaError()
+    if liquidacion["estado"] != estado:
+        raise LiquidacionEstadoInvalidoError(estado)
+    return liquidacion
+
+
+async def _transicionar_liquidacion(
+    db: AsyncIOMotorDatabase,
+    liquidacion: dict,
+    *,
+    cambios: dict,
+    accion: AccionAuditoria,
+    actor_id: str,
+    rol: str,
+    datos_posteriores: dict,
+) -> dict:
+    """Aplica una transición de estado con su evento de bitácora por delante (write-ahead).
+
+    No usa `with_transaction`: solo cambia este documento, y la transacción se
+    reserva para las cadenas de escrituras que cruzan más de una colección de
+    negocio (mismo criterio que el camino "rechazar" de `resolver_discrepancia`)."""
+    await write_audit_event(
+        db,
+        actor_id=actor_id,
+        rol=rol,
+        accion=accion,
+        entidad="liquidaciones",
+        entidad_id=liquidacion["_id"],
+        resultado=ResultadoAuditoria.OK,
+        datos_previos={"estado": liquidacion["estado"]},
+        datos_posteriores=datos_posteriores,
+    )
+    await db.liquidaciones.update_one({"_id": liquidacion["_id"]}, {"$set": cambios})
+    liquidacion.update(cambios)
+    return liquidacion
+
+
 async def aprobar_liquidacion(db: AsyncIOMotorDatabase, *, liquidacion_id: str, aprobador_id: str) -> dict:
     """CU-O11 paso 3, primera mitad: "el Administrador Financiero revisa el
     lote del periodo y lo aprueba; las liquidaciones pasan a APROBADA".
@@ -751,36 +792,17 @@ async def aprobar_liquidacion(db: AsyncIOMotorDatabase, *, liquidacion_id: str, 
     el "lote" en la UI es la tabla completa de liquidaciones EMITIDA del
     periodo, y "revisar" cada una antes de aprobarla es justamente lo que
     ese flujo permite — igual que el patrón ya usado en Cumplimiento para
-    aprobar/observar renovaciones una por una.
-
-    No toca `movimientos` ni ninguna otra colección — solo cambia el estado
-    de este documento — por eso no usa `with_transaction` (mismo criterio
-    que el camino "rechazar" de `resolver_discrepancia`: transacción solo
-    cuando la cadena de escrituras cruza más de una colección de negocio)."""
-    liquidacion = await db.liquidaciones.find_one({"_id": liquidacion_id})
-    if liquidacion is None:
-        raise LiquidacionNoEncontradaError()
-    if liquidacion["estado"] != "EMITIDA":
-        raise LiquidacionEstadoInvalidoError("EMITIDA")
-
-    ahora = datetime.now(UTC)
-    await write_audit_event(
+    aprobar/observar renovaciones una por una."""
+    liquidacion = await _obtener_liquidacion_en_estado(db, {"_id": liquidacion_id}, estado="EMITIDA")
+    return await _transicionar_liquidacion(
         db,
+        liquidacion,
+        cambios={"estado": "APROBADA", "ts_aprobacion": datetime.now(UTC), "aprobador_id": aprobador_id},
+        accion=AccionAuditoria.LIQUIDACION_APROBACION,
         actor_id=aprobador_id,
         rol="admin_financiero",
-        accion=AccionAuditoria.LIQUIDACION_APROBACION,
-        entidad="liquidaciones",
-        entidad_id=liquidacion_id,
-        resultado=ResultadoAuditoria.OK,
-        datos_previos={"estado": "EMITIDA"},
         datos_posteriores={"estado": "APROBADA"},
     )
-    await db.liquidaciones.update_one(
-        {"_id": liquidacion_id},
-        {"$set": {"estado": "APROBADA", "ts_aprobacion": ahora, "aprobador_id": aprobador_id}},
-    )
-    liquidacion.update({"estado": "APROBADA", "ts_aprobacion": ahora, "aprobador_id": aprobador_id})
-    return liquidacion
 
 
 async def pagar_liquidacion(db: AsyncIOMotorDatabase, *, liquidacion_id: str, autorizador_id: str) -> dict:
@@ -798,27 +820,16 @@ async def pagar_liquidacion(db: AsyncIOMotorDatabase, *, liquidacion_id: str, au
     El comprobante descargable del paso 4 queda fuera de alcance de este
     slice (mismo corte ya aplicado a CU-O09: generación de PDF diferida por
     falta de datos fiscales de la cooperativa)."""
-    liquidacion = await db.liquidaciones.find_one({"_id": liquidacion_id})
-    if liquidacion is None:
-        raise LiquidacionNoEncontradaError()
-    if liquidacion["estado"] != "APROBADA":
-        raise LiquidacionEstadoInvalidoError("APROBADA")
-
-    ahora = datetime.now(UTC)
-    await write_audit_event(
+    liquidacion = await _obtener_liquidacion_en_estado(db, {"_id": liquidacion_id}, estado="APROBADA")
+    return await _transicionar_liquidacion(
         db,
+        liquidacion,
+        cambios={"estado": "PAGADA", "ts_pago": datetime.now(UTC)},
+        accion=AccionAuditoria.LIQUIDACION_PAGO,
         actor_id=autorizador_id,
         rol="admin_financiero",
-        accion=AccionAuditoria.LIQUIDACION_PAGO,
-        entidad="liquidaciones",
-        entidad_id=liquidacion_id,
-        resultado=ResultadoAuditoria.OK,
-        datos_previos={"estado": "APROBADA"},
         datos_posteriores={"estado": "PAGADA"},
     )
-    await db.liquidaciones.update_one({"_id": liquidacion_id}, {"$set": {"estado": "PAGADA", "ts_pago": ahora}})
-    liquidacion.update({"estado": "PAGADA", "ts_pago": ahora})
-    return liquidacion
 
 
 async def observar_liquidacion(
@@ -835,30 +846,18 @@ async def observar_liquidacion(
     (Slice 1, hueco señalado por el cliente): el conductor solo puede
     observar SU PROPIA liquidación, nunca una ajena por id — de ahí que el
     filtro incluya `conductor_id`, no solo `_id`."""
-    liquidacion = await db.liquidaciones.find_one({"_id": liquidacion_id, "conductor_id": conductor_id})
-    if liquidacion is None:
-        raise LiquidacionNoEncontradaError()
-    if liquidacion["estado"] != "EMITIDA":
-        raise LiquidacionEstadoInvalidoError("EMITIDA")
-
-    ahora = datetime.now(UTC)
-    await write_audit_event(
+    liquidacion = await _obtener_liquidacion_en_estado(
+        db, {"_id": liquidacion_id, "conductor_id": conductor_id}, estado="EMITIDA"
+    )
+    return await _transicionar_liquidacion(
         db,
+        liquidacion,
+        cambios={"estado": "OBSERVADA", "observacion_motivo": motivo, "observacion_ts": datetime.now(UTC)},
+        accion=AccionAuditoria.LIQUIDACION_OBSERVACION,
         actor_id=conductor_id,
         rol="conductor",
-        accion=AccionAuditoria.LIQUIDACION_OBSERVACION,
-        entidad="liquidaciones",
-        entidad_id=liquidacion_id,
-        resultado=ResultadoAuditoria.OK,
-        datos_previos={"estado": "EMITIDA"},
         datos_posteriores={"estado": "OBSERVADA", "motivo": motivo},
     )
-    await db.liquidaciones.update_one(
-        {"_id": liquidacion_id},
-        {"$set": {"estado": "OBSERVADA", "observacion_motivo": motivo, "observacion_ts": ahora}},
-    )
-    liquidacion.update({"estado": "OBSERVADA", "observacion_motivo": motivo, "observacion_ts": ahora})
-    return liquidacion
 
 
 async def responder_observacion(
@@ -885,11 +884,7 @@ async def responder_observacion(
       los montos ya corregidos. Tocar `ajustes`/`saldo` aquí es seguro
       porque la liquidación TODAVÍA no llegó a PAGADA — CU-O11 A4 prohíbe
       editar liquidaciones ya pagadas, no las que siguen en flujo previo."""
-    liquidacion = await db.liquidaciones.find_one({"_id": liquidacion_id})
-    if liquidacion is None:
-        raise LiquidacionNoEncontradaError()
-    if liquidacion["estado"] != "OBSERVADA":
-        raise LiquidacionEstadoInvalidoError("OBSERVADA")
+    liquidacion = await _obtener_liquidacion_en_estado(db, {"_id": liquidacion_id}, estado="OBSERVADA")
     if not ratificar and ajuste_monto is None:
         raise AjusteMontoRequeridoError()
 
@@ -898,20 +893,15 @@ async def responder_observacion(
         cambios["ajustes"] = round(liquidacion["ajustes"] + ajuste_monto, 2)
         cambios["saldo"] = round(liquidacion["saldo"] + ajuste_monto, 2)
 
-    await write_audit_event(
+    return await _transicionar_liquidacion(
         db,
+        liquidacion,
+        cambios=cambios,
+        accion=AccionAuditoria.LIQUIDACION_OBSERVACION,
         actor_id=autorizador_id,
         rol="admin_financiero",
-        accion=AccionAuditoria.LIQUIDACION_OBSERVACION,
-        entidad="liquidaciones",
-        entidad_id=liquidacion_id,
-        resultado=ResultadoAuditoria.OK,
-        datos_previos={"estado": "OBSERVADA"},
         datos_posteriores={"ratificar": ratificar, "motivo": motivo, "ajuste_monto": ajuste_monto, **cambios},
     )
-    await db.liquidaciones.update_one({"_id": liquidacion_id}, {"$set": cambios})
-    liquidacion.update(cambios)
-    return liquidacion
 
 
 async def listar_alertas_saldo_negativo(db: AsyncIOMotorDatabase) -> list[dict]:

@@ -28,13 +28,14 @@ tests/core/test_db_transaction_integration.py, contra un Mongo de verdad
 from collections.abc import Awaitable, Callable
 from typing import TypeVar
 
-from motor.motor_asyncio import AsyncIOMotorClient, AsyncIOMotorClientSession
+from pymongo import AsyncMongoClient
+from pymongo.asynchronous.client_session import AsyncClientSession
 
 T = TypeVar("T")
 
 
 async def with_transaction(
-    client: AsyncIOMotorClient, callback: Callable[[AsyncIOMotorClientSession | None], Awaitable[T]]
+    client: AsyncMongoClient, callback: Callable[[AsyncClientSession | None], Awaitable[T]]
 ) -> T:
     """Ejecuta `callback(session)` dentro de una transacción multi-documento.
 
@@ -42,11 +43,11 @@ async def with_transaction(
     quiera participar en la transacción (incluyendo las de
     `core/audit.write_audit_event`, que ya acepta ese parámetro). Si
     `session` es `None` (backend sin soporte de sesiones), simplemente no se
-    pasa `session=` a esas llamadas — Motor/mongomock lo tratan como
+    pasa `session=` a esas llamadas — PyMongo/mongomock lo tratan como
     "sin sesión", el comportamiento normal.
     """
     try:
-        session = await client.start_session()
+        session = client.start_session()
     except NotImplementedError:
         return await callback(None)
 

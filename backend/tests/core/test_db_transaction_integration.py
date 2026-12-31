@@ -16,7 +16,7 @@ Se salta automáticamente si no hay Mongo alcanzable.
 """
 
 import pytest
-from motor.motor_asyncio import AsyncIOMotorClient
+from pymongo import AsyncMongoClient
 
 from src.core.config import get_settings
 from src.core.db_transaction import with_transaction
@@ -27,7 +27,7 @@ _DB_NAME = "urbanflet_test_transaccion_helper"
 @pytest.fixture
 async def real_client():
     uri = get_settings().mongo_uri
-    client = AsyncIOMotorClient(uri, serverSelectionTimeoutMS=2000)
+    client = AsyncMongoClient(uri, serverSelectionTimeoutMS=2000)
     try:
         await client.admin.command("ping")
     except Exception:  # noqa: BLE001 — cualquier fallo de conexión debe saltar la prueba, no propagar
@@ -38,7 +38,7 @@ async def real_client():
         )
     yield client
     await client[_DB_NAME].cosa.delete_many({})
-    client.close()
+    await client.close()
 
 
 async def test_with_transaction_hace_rollback_real_si_el_callback_falla(real_client):

@@ -1,4 +1,4 @@
-import { ApiError, Badge, Card, DataTable, DetailPanel, Select, TextField, apiFetch } from "@urbanflet/shared-ui";
+import { ApiError, Badge, Card, DataTable, DetailPanel, Select, TextField, apiFetch, finDelDia, inicioDelDia } from "@urbanflet/shared-ui";
 import { useEffect, useState } from "react";
 
 interface EventoAuditoria {
@@ -47,8 +47,8 @@ export function SeccionAuditoriaAdmin() {
     const acciones = filtroAccion ? [filtroAccion] : accionesAdministrativas;
     for (const a of acciones) params.append("accion", a);
     if (filtroActor) params.set("actor_id", filtroActor);
-    if (filtroDesde) params.set("desde", new Date(filtroDesde).toISOString());
-    if (filtroHasta) params.set("hasta", new Date(filtroHasta + "T23:59:59").toISOString());
+    if (filtroDesde) params.set("desde", inicioDelDia(filtroDesde));
+    if (filtroHasta) params.set("hasta", finDelDia(filtroHasta));
     params.set("tamanio_pagina", "100");
 
     const datos = await apiFetch<EventosPage>(`/auditoria/eventos?${params.toString()}`);

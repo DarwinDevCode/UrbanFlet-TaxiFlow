@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, Request
-from motor.motor_asyncio import AsyncIOMotorDatabase
+from pymongo.asynchronous.database import AsyncDatabase as AsyncIOMotorDatabase
 
 from src.auth import schemas, service
 from src.core.db_mongo import get_database

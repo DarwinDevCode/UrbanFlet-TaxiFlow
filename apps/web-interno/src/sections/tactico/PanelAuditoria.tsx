@@ -12,6 +12,8 @@ import {
   Select,
   TextField,
   useSwr,
+  finDelDia,
+  inicioDelDia,
 } from "@urbanflet/shared-ui";
 import { useMemo, useState } from "react";
 
@@ -76,8 +78,8 @@ export function PanelAuditoria() {
     if (filtroActor) params.set("actor_id", filtroActor);
     if (filtroResultado) params.set("resultado", filtroResultado);
     if (filtroAccion) params.set("accion", filtroAccion);
-    if (filtroDesde) params.set("desde", new Date(filtroDesde).toISOString());
-    if (filtroHasta) params.set("hasta", new Date(filtroHasta + "T23:59:59").toISOString());
+    if (filtroDesde) params.set("desde", inicioDelDia(filtroDesde));
+    if (filtroHasta) params.set("hasta", finDelDia(filtroHasta));
     params.set("tamanio_pagina", "100");
 
     // Redondeado a medianoche local de hoy -- estable durante todo el día

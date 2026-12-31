@@ -1,10 +1,18 @@
 import fakeredis.aioredis
 import pytest
 from httpx import ASGITransport, AsyncClient
-from mongomock_motor import AsyncMongoMockClient
+from mongomock_motor import AsyncMongoMockClient, AsyncMongoMockCollection
 
 from src.core import db_mongo, db_redis
 from src.parametros import service as parametros_service
+
+
+_aggregate_mongomock = AsyncMongoMockCollection.aggregate
+
+
+async def _aggregate(self, *args, **kwargs):
+    """`mongomock_motor` imita a Motor; en PyMongo Async `aggregate` lleva `await`."""
+    return _aggregate_mongomock(self, *args, **kwargs)
 
 
 @pytest.fixture(autouse=True)
@@ -19,7 +27,8 @@ def _reset_backing_stores(monkeypatch):
     (no en Mongo, que sí se resetea arriba) y "contamina" un test posterior
     que depende de que ese parámetro NO exista — un caso real encontrado al
     escribir tests/recaudacion/test_pago.py."""
-    mock_client = AsyncMongoMockClient()
+    monkeypatch.setattr(AsyncMongoMockCollection, "aggregate", _aggregate)
+    mock_client = AsyncMongoMockClient(tz_aware=True)
     monkeypatch.setattr(db_mongo, "_client", mock_client)
 
     fake_redis = fakeredis.aioredis.FakeRedis(decode_responses=True)

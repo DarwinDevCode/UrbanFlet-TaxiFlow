@@ -28,7 +28,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from fastapi import UploadFile
-from motor.motor_asyncio import AsyncIOMotorDatabase
+from pymongo.asynchronous.database import AsyncDatabase as AsyncIOMotorDatabase
 
 from src.core.config import get_settings
 from src.core.exceptions import DomainError

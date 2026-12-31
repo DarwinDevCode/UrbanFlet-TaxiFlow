@@ -7,7 +7,7 @@ sugiere `mongodump`/`clickhouse-client` como herramientas -- verificado
 que **ninguna de las dos está instalada** en la imagen del backend
 (`python:3.11-slim`, sin `mongodb-database-tools` ni `clickhouse-client`) y
 que agregarlas requeriría reconstruir la imagen. Se optó por exportación
-vía los drivers que el backend YA usa en producción (`motor` para Mongo,
+vía los drivers que el backend YA usa en producción (`pymongo` para Mongo,
 `clickhouse_connect` para ClickHouse) en vez de instalar binarios nuevos
 solo para esta función -- el respaldo resultante es real y restaurable,
 solo que con un formato propio (JSONL para Mongo, pickle para ClickHouse)
@@ -49,7 +49,7 @@ from datetime import datetime, UTC
 from pathlib import Path
 
 from bson import json_util
-from motor.motor_asyncio import AsyncIOMotorDatabase
+from pymongo.asynchronous.database import AsyncDatabase as AsyncIOMotorDatabase
 
 from src.core.audit import AccionAuditoria, ResultadoAuditoria, write_audit_event
 from src.core.config import get_settings

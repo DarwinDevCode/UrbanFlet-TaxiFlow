@@ -33,7 +33,7 @@ flujos alternos que ameritan su propio slice — no son huecos de la spec):
 import re
 from datetime import UTC, datetime
 
-from motor.motor_asyncio import AsyncIOMotorDatabase
+from pymongo.asynchronous.database import AsyncDatabase as AsyncIOMotorDatabase
 
 from src.core.audit import AccionAuditoria, ResultadoAuditoria, write_audit_event
 from src.core.db_mongo import get_mongo_client

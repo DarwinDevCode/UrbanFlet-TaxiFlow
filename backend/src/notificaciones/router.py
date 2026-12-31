@@ -11,7 +11,7 @@ from datetime import datetime
 
 import jwt
 from fastapi import APIRouter, Depends, Query, WebSocket, WebSocketDisconnect
-from motor.motor_asyncio import AsyncIOMotorDatabase
+from pymongo.asynchronous.database import AsyncDatabase as AsyncIOMotorDatabase
 from pydantic import BaseModel
 
 from src.core.db_mongo import get_database

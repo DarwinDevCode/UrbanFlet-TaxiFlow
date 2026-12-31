@@ -32,7 +32,7 @@ async def backfill_km_acumulado() -> None:
         {"$match": {"estado": {"$in": ESTADOS_CERRADOS}, "vehiculo_id": {"$ne": None}}},
         {"$group": {"_id": "$vehiculo_id", "km_total": {"$sum": {"$ifNull": ["$km_recorridos", 0]}}}},
     ]
-    totales = {doc["_id"]: doc["km_total"] async for doc in db.viajes.aggregate(pipeline)}
+    totales = {doc["_id"]: doc["km_total"] async for doc in await db.viajes.aggregate(pipeline)}
 
     actualizados = 0
     async for vehiculo in db.vehiculos.find({}, {"_id": 1}):
